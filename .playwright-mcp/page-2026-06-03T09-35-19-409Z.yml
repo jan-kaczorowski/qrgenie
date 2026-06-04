@@ -1,0 +1,166 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "QR Genie QR Genie" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "QR Genie" [ref=e6]
+        - generic [ref=e7]: QR Genie
+      - navigation [ref=e8]:
+        - link "Generator" [ref=e9] [cursor=pointer]:
+          - /url: /qr-code-generator
+        - link "Features" [ref=e10] [cursor=pointer]:
+          - /url: /#features
+        - link "Solutions" [ref=e11] [cursor=pointer]:
+          - /url: /use-cases/restaurants
+        - link "Pricing" [ref=e12] [cursor=pointer]:
+          - /url: /pricing
+        - link "Resources" [ref=e13] [cursor=pointer]:
+          - /url: /static-vs-dynamic-qr
+      - generic [ref=e14]:
+        - link "Log in" [ref=e15] [cursor=pointer]:
+          - /url: /login
+        - link "Create QR code" [ref=e16] [cursor=pointer]:
+          - /url: /qr-code-generator
+          - text: Create QR code
+          - img [ref=e17]
+  - generic [ref=e750]:
+    - generic [ref=e751]: Know the difference
+    - heading "Static vs dynamic QR codes" [level=1] [ref=e753]
+    - paragraph [ref=e754]: One is encoded once and works forever. The other gives you control after the code is already printed. Here's how to choose.
+  - generic [ref=e757]:
+    - generic [ref=e758]:
+      - generic [ref=e759]:
+        - img [ref=e761]
+        - generic [ref=e762]:
+          - generic [ref=e763]: Static QR code
+          - generic [ref=e764]: Free forever
+      - paragraph [ref=e765]: Content is encoded directly into the QR matrix. What's printed is what scans. Nothing can change it — not even us.
+      - generic [ref=e766]:
+        - generic [ref=e767]:
+          - img [ref=e768]
+          - text: Never expires — works for the lifetime of the paper
+        - generic [ref=e769]:
+          - img [ref=e770]
+          - text: No account or subscription needed
+        - generic [ref=e771]:
+          - img [ref=e772]
+          - text: Higher QR density = can encode more data
+        - generic [ref=e773]:
+          - img [ref=e774]
+          - text: Destination cannot be changed after printing
+        - generic [ref=e775]:
+          - img [ref=e776]
+          - text: No scan analytics
+        - generic [ref=e777]:
+          - img [ref=e778]
+          - text: No hosted landing page
+      - generic [ref=e779]: "Best for: Wi-Fi passwords, vCards, one-off events, product packaging with permanent links."
+    - generic [ref=e780]:
+      - generic [ref=e781]:
+        - img [ref=e783]
+        - generic [ref=e784]:
+          - generic [ref=e785]:
+            - generic [ref=e786]: Dynamic QR code
+            - generic [ref=e787]: Recommended
+          - generic [ref=e788]: From €7/month
+      - paragraph [ref=e789]: The printed code encodes a short URL you own. Change the destination any time — the printed QR never changes.
+      - generic [ref=e790]:
+        - generic [ref=e791]:
+          - img [ref=e792]
+          - text: Update destination after printing — no reprint
+        - generic [ref=e793]:
+          - img [ref=e794]
+          - text: Real-time scan analytics (country, device, time)
+        - generic [ref=e795]:
+          - img [ref=e796]
+          - text: Hosted landing pages (menu, vCard, payment…)
+        - generic [ref=e797]:
+          - img [ref=e798]
+          - text: Schedule redirects, pause/unpause codes
+        - generic [ref=e799]:
+          - img [ref=e800]
+          - text: Safe mode if you cancel — code keeps working
+        - generic [ref=e801]:
+          - img [ref=e802]
+          - text: Lifetime redirect lock available (€49 one-time)
+      - generic [ref=e803]: "Best for: Menus, campaigns, posters, packaging, business cards — anything that might change."
+  - generic [ref=e805]:
+    - generic [ref=e806]:
+      - generic [ref=e807]: Real scenarios
+      - heading "When does it actually matter?" [level=2] [ref=e809]
+    - generic [ref=e810]:
+      - generic [ref=e811]:
+        - img [ref=e813]
+        - generic [ref=e814]: Restaurant menu
+        - paragraph [ref=e815]: Prices change. Dishes rotate. A dynamic code on table cards means you update the menu once in the dashboard — not on every printed card.
+        - text: Use dynamic
+      - generic [ref=e816]:
+        - img [ref=e818]
+        - generic [ref=e819]: Print campaign
+        - paragraph [ref=e820]: You printed 5,000 flyers pointing to your spring promotion. It ends. A dynamic code redirects to the new offer immediately.
+        - text: Use dynamic
+      - generic [ref=e821]:
+        - img [ref=e823]
+        - generic [ref=e824]: Wi-Fi access
+        - paragraph [ref=e825]: The password is what it is. A static code encoded once will still work in 10 years, and never requires a subscription.
+        - text: Use static
+  - generic [ref=e827]:
+    - heading "Start with a static code. Upgrade when ready." [level=2] [ref=e828]
+    - paragraph [ref=e829]: Free forever for static codes. No credit card for the first two dynamic codes either.
+    - generic [ref=e830]:
+      - link "Create free QR code" [ref=e831] [cursor=pointer]:
+        - /url: /qr-code-generator
+        - text: Create free QR code
+        - img [ref=e832]
+      - link "See pricing" [ref=e833] [cursor=pointer]:
+        - /url: /pricing
+  - contentinfo [ref=e595]:
+    - generic [ref=e596]:
+      - generic [ref=e597]:
+        - generic [ref=e598]:
+          - generic [ref=e599]:
+            - img "QR Genie" [ref=e600]
+            - generic [ref=e601]: QR Genie
+          - paragraph [ref=e602]: QR codes that keep working — dynamic codes, hosted pages, and honest analytics for real-world business.
+        - generic [ref=e603]:
+          - generic [ref=e604]: Product
+          - link "Generator" [ref=e605] [cursor=pointer]:
+            - /url: /qr-code-generator
+          - link "Dynamic codes" [ref=e606] [cursor=pointer]:
+            - /url: /static-vs-dynamic-qr
+          - link "Landing pages" [ref=e607] [cursor=pointer]:
+            - /url: /#features
+          - link "Analytics" [ref=e608] [cursor=pointer]:
+            - /url: /#analytics
+          - link "Pricing" [ref=e609] [cursor=pointer]:
+            - /url: /pricing
+        - generic [ref=e610]:
+          - generic [ref=e611]: QR types
+          - link "URL" [ref=e612] [cursor=pointer]:
+            - /url: /qr-code-generator/url
+          - link "Menu" [ref=e613] [cursor=pointer]:
+            - /url: /qr-code-generator/menu
+          - link "vCard" [ref=e614] [cursor=pointer]:
+            - /url: /qr-code-generator/vcard
+          - link "Payment" [ref=e615] [cursor=pointer]:
+            - /url: /qr-code-generator/payment
+          - link "Event" [ref=e616] [cursor=pointer]:
+            - /url: /qr-code-generator/event
+        - generic [ref=e617]:
+          - generic [ref=e618]: Company
+          - generic [ref=e619] [cursor=pointer]: About
+          - link "Cancellation policy" [ref=e620] [cursor=pointer]:
+            - /url: /what-happens-if-i-cancel
+          - generic [ref=e621] [cursor=pointer]: GDPR & privacy
+          - generic [ref=e622] [cursor=pointer]: Contact
+        - generic [ref=e623]:
+          - generic [ref=e624]: Resources
+          - link "Static vs dynamic" [ref=e625] [cursor=pointer]:
+            - /url: /static-vs-dynamic-qr
+          - generic [ref=e626] [cursor=pointer]: Help center
+          - generic [ref=e627] [cursor=pointer]: Print guide
+          - generic [ref=e628] [cursor=pointer]: Status
+      - generic [ref=e629]:
+        - generic [ref=e630]: © 2025 QR Genie. All rights reserved.
+        - generic [ref=e631]: Create once. Change anytime. Never lose control.
+  - generic [ref=e632]: Static vs Dynamic QR Codes — QR Genie

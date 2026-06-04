@@ -1,0 +1,17 @@
+.DS_Store
+.ruby-lsp/
+*.log
+node_modules/
+/frontend/build/
+/frontend/.svelte-kit/
+/backend/tmp/
+/backend/log/
+/backend/storage/*.sqlite3
+/backend/storage/*.sqlite3-*
+# SPA build artifacts copied into Rails public/ at image build time (not committed)
+/backend/public/_app/
+/backend/public/index.html
+/backend/public/qr-mark.svg
+# Playwright fidelity screenshots
+/*.png
+/frontend/.playwright-mcp/

@@ -1,0 +1,27 @@
+# Build context is the repo root. Keep the image lean and the build fast.
+.git/
+.gitignore
+.DS_Store
+**/.DS_Store
+.ruby-lsp/
+conceptual/
+docs/
+*.md
+home-*.png
+app-*.png
+
+# Frontend: never ship local deps or prior builds (rebuilt in the bun stage)
+frontend/node_modules/
+frontend/build/
+frontend/.svelte-kit/
+frontend/.playwright-mcp/
+
+# Backend transient state
+backend/.bundle/
+backend/log/*
+backend/tmp/*
+backend/storage/*.sqlite3
+backend/storage/*.sqlite3-*
+backend/config/master.key
+backend/config/credentials/*.key
+backend/spec/

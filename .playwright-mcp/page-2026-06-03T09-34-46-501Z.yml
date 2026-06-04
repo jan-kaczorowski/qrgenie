@@ -1,0 +1,583 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "QR Genie QR Genie" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "QR Genie" [ref=e6]
+        - generic [ref=e7]: QR Genie
+      - navigation [ref=e8]:
+        - link "Generator" [ref=e9] [cursor=pointer]:
+          - /url: /qr-code-generator
+        - link "Features" [ref=e10] [cursor=pointer]:
+          - /url: /#features
+        - link "Solutions" [ref=e11] [cursor=pointer]:
+          - /url: /use-cases/restaurants
+        - link "Pricing" [ref=e12] [cursor=pointer]:
+          - /url: /pricing
+        - link "Resources" [ref=e13] [cursor=pointer]:
+          - /url: /static-vs-dynamic-qr
+      - generic [ref=e14]:
+        - link "Log in" [ref=e15] [cursor=pointer]:
+          - /url: /login
+        - link "Create QR code" [ref=e16] [cursor=pointer]:
+          - /url: /qr-code-generator
+          - text: Create QR code
+          - img [ref=e17]
+  - generic [ref=e18]:
+    - generic:
+      - img
+    - generic [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e22]: Dynamic QR platform for business
+        - heading "QR codes that keep working." [level=1] [ref=e24]
+        - paragraph [ref=e25]: Create beautiful static and dynamic QR codes, change where they point after they're printed, track every scan, and host clean mobile pages — all from one calm dashboard.
+        - generic [ref=e26]:
+          - link "Create QR code" [ref=e27] [cursor=pointer]:
+            - /url: /qr-code-generator
+            - text: Create QR code
+            - img [ref=e28]
+          - button "See dynamic demo" [ref=e29] [cursor=pointer]:
+            - img [ref=e30]
+            - text: See dynamic demo
+        - generic [ref=e31]:
+          - generic [ref=e32]:
+            - img [ref=e33]
+            - text: No credit card required
+          - generic [ref=e34]:
+            - img [ref=e35]
+            - text: Static codes never expire
+          - generic [ref=e36]:
+            - img [ref=e37]
+            - text: Transparent cancellation policy
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]:
+            - img [ref=e41]
+            - text: Instant builder
+          - generic [ref=e43]: Live preview
+        - generic [ref=e45]:
+          - button "URL" [ref=e46] [cursor=pointer]:
+            - img [ref=e47]
+            - text: URL
+          - button "Menu" [ref=e48] [cursor=pointer]:
+            - img [ref=e49]
+            - text: Menu
+          - button "vCard" [ref=e50] [cursor=pointer]:
+            - img [ref=e51]
+            - text: vCard
+          - button "WiFi" [ref=e52] [cursor=pointer]:
+            - img [ref=e53]
+            - text: WiFi
+          - button "PDF" [ref=e54] [cursor=pointer]:
+            - img [ref=e55]
+            - text: PDF
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - generic [ref=e58]:
+              - generic [ref=e59]: Destination URL
+              - textbox [ref=e60]: https://qrgenie.io/spring-menu
+            - generic [ref=e61]:
+              - generic [ref=e62]: Frame label
+              - textbox [ref=e63]: SCAN TO VIEW
+            - generic [ref=e64]:
+              - generic [ref=e65]: Color
+              - generic [ref=e66]:
+                - button [ref=e67] [cursor=pointer]
+                - button [ref=e68] [cursor=pointer]
+                - button [ref=e69] [cursor=pointer]
+                - button [ref=e70] [cursor=pointer]
+                - button [ref=e71] [cursor=pointer]
+            - generic [ref=e72]:
+              - generic [ref=e73]: Module style
+              - generic [ref=e74]:
+                - button "Square" [ref=e75] [cursor=pointer]:
+                  - img [ref=e76]
+                - button "Rounded" [ref=e82] [cursor=pointer]:
+                  - img [ref=e83]
+                - button "Dots" [ref=e89] [cursor=pointer]:
+                  - img [ref=e90]
+          - generic [ref=e96]:
+            - img [ref=e99]
+            - generic [ref=e108]:
+              - link "PNG" [ref=e109] [cursor=pointer]:
+                - /url: /api/v1/qr.png?data=https%3A%2F%2Fqrgenie.io%2Fspring-menu&style=square&fg=gradient
+                - img [ref=e110]
+                - text: PNG
+              - link "SVG" [ref=e111] [cursor=pointer]:
+                - /url: /api/v1/qr.svg?data=https%3A%2F%2Fqrgenie.io%2Fspring-menu&style=square&fg=gradient
+            - generic [ref=e112]: Make it editable after printing →
+  - generic [ref=e114]:
+    - generic [ref=e115]: Trusted for real-world print campaigns
+    - generic [ref=e116]:
+      - generic [ref=e117]:
+        - generic [ref=e118]: 2.4M+
+        - generic [ref=e119]: QR codes generated
+      - generic [ref=e120]:
+        - generic [ref=e121]: 180+
+        - generic [ref=e122]: countries scanning
+      - generic [ref=e123]:
+        - generic [ref=e124]: 99.99%
+        - generic [ref=e125]: redirect uptime
+      - generic [ref=e126]:
+        - generic [ref=e127]: 4.9/5
+        - generic [ref=e128]: average rating
+  - generic [ref=e131]:
+    - generic [ref=e132]:
+      - generic [ref=e133]: Editable after printing
+      - heading "Printed 5,000 flyers? Change the link, not the print run." [level=3] [ref=e135]
+      - paragraph [ref=e136]: A dynamic QR code points to a destination you control. Update it any time — the printed code stays exactly the same, and every scan follows your latest link.
+      - generic [ref=e137]:
+        - generic [ref=e138]:
+          - img [ref=e139]
+          - text: Edit the destination after the code is in the wild — no reprint.
+        - generic [ref=e140]:
+          - img [ref=e141]
+          - text: Full redirect history, so you always know where a code has pointed.
+        - generic [ref=e142]:
+          - img [ref=e143]
+          - text: Schedule redirects for launches, seasons, or event days.
+        - generic [ref=e144]:
+          - img [ref=e145]
+          - text: Pause or unpause a code without losing it.
+      - link "Explore dynamic codes" [ref=e146] [cursor=pointer]:
+        - /url: /static-vs-dynamic-qr
+        - text: Explore dynamic codes
+        - img [ref=e147]
+    - generic [ref=e149]:
+      - generic [ref=e150]:
+        - img [ref=e153]
+        - generic [ref=e162]:
+          - generic [ref=e163]:
+            - text: Spring menu — table tents
+            - generic [ref=e164]: Dynamic
+          - generic [ref=e165]: Printed Mar 4 · 1,280 scans · code unchanged
+      - generic [ref=e166]:
+        - generic [ref=e167]:
+          - generic [ref=e168]: Redirect destination
+          - generic [ref=e169]: Updated just now
+        - generic [ref=e170]: qrgenie.io/menu/winter-2024.pdf
+        - img [ref=e172]
+        - generic [ref=e173]:
+          - generic [ref=e174]: qrgenie.io/menu/spring-2025.pdf
+          - img [ref=e175]
+      - generic [ref=e176]:
+        - img [ref=e177]
+        - text: Same printed code · live in under a second
+  - generic [ref=e179]:
+    - generic [ref=e180]:
+      - generic [ref=e181]: One builder, every format
+      - heading "The QR types real businesses actually use" [level=2] [ref=e183]
+      - paragraph [ref=e184]: No 30-type junk drawer. Ten high-value formats — static or dynamic — each tuned for a real business job.
+    - generic [ref=e185]:
+      - link "Dynamic Website / URL Link to any page" [ref=e186] [cursor=pointer]:
+        - /url: /qr-code-generator/url
+        - generic [ref=e187]: Dynamic
+        - img [ref=e189]
+        - generic [ref=e192]: Website / URL
+        - generic [ref=e193]: Link to any page
+      - link "Dynamic PDF document Menus, manuals, specs" [ref=e194] [cursor=pointer]:
+        - /url: /qr-code-generator/pdf
+        - generic [ref=e195]: Dynamic
+        - img [ref=e197]
+        - generic [ref=e200]: PDF document
+        - generic [ref=e201]: Menus, manuals, specs
+      - link "Dynamic Restaurant menu Hosted, editable page" [ref=e202] [cursor=pointer]:
+        - /url: /qr-code-generator/menu
+        - generic [ref=e203]: Dynamic
+        - img [ref=e205]
+        - generic [ref=e208]: Restaurant menu
+        - generic [ref=e209]: Hosted, editable page
+      - link "Dynamic vCard Save-to-contacts card" [ref=e210] [cursor=pointer]:
+        - /url: /qr-code-generator/vcard
+        - generic [ref=e211]: Dynamic
+        - img [ref=e213]
+        - generic [ref=e216]: vCard
+        - generic [ref=e217]: Save-to-contacts card
+      - link "WiFi One-tap join" [ref=e218] [cursor=pointer]:
+        - /url: /qr-code-generator/wifi
+        - img [ref=e220]
+        - generic [ref=e224]: WiFi
+        - generic [ref=e225]: One-tap join
+      - link "WhatsApp Start a chat" [ref=e226] [cursor=pointer]:
+        - /url: /qr-code-generator/whatsapp
+        - img [ref=e228]
+        - generic [ref=e230]: WhatsApp
+        - generic [ref=e231]: Start a chat
+      - link "Dynamic Event Details + add to calendar" [ref=e232] [cursor=pointer]:
+        - /url: /qr-code-generator/event
+        - generic [ref=e233]: Dynamic
+        - img [ref=e235]
+        - generic [ref=e237]: Event
+        - generic [ref=e238]: Details + add to calendar
+      - link "Dynamic Link page Link-in-bio style" [ref=e239] [cursor=pointer]:
+        - /url: /qr-code-generator/links
+        - generic [ref=e240]: Dynamic
+        - img [ref=e242]
+        - generic [ref=e245]: Link page
+        - generic [ref=e246]: Link-in-bio style
+      - link "Payment Bank transfer QR" [ref=e247] [cursor=pointer]:
+        - /url: /qr-code-generator/payment
+        - img [ref=e249]
+        - generic [ref=e252]: Payment
+        - generic [ref=e253]: Bank transfer QR
+      - link "Plain text Any short message" [ref=e254] [cursor=pointer]:
+        - /url: /qr-code-generator/text
+        - img [ref=e256]
+        - generic [ref=e258]: Plain text
+        - generic [ref=e259]: Any short message
+  - generic [ref=e260]:
+    - generic:
+      - img
+    - generic [ref=e261]:
+      - generic [ref=e262]:
+        - generic [ref=e263]: The honest dynamic QR policy
+        - heading "What happens to my QR codes if I cancel?" [level=2] [ref=e265]
+        - paragraph [ref=e266]: The biggest fear with dynamic QR codes is that they die when a subscription ends. We answer it in plain language — on the page, not in the fine print.
+      - generic [ref=e267]:
+        - generic [ref=e268]:
+          - generic [ref=e269]:
+            - img [ref=e271]
+            - generic [ref=e272]:
+              - generic [ref=e273]: Static codes never expire
+              - generic [ref=e274]: A static QR is encoded once and belongs to you forever. Nothing we do can switch it off.
+          - generic [ref=e275]:
+            - img [ref=e277]
+            - generic [ref=e278]:
+              - generic [ref=e279]: Dynamic codes keep redirecting
+              - generic [ref=e280]: If you cancel, your dynamic codes stay readable and keep pointing to their last destination in safe mode.
+          - generic [ref=e281]:
+            - img [ref=e283]
+            - generic [ref=e284]:
+              - generic [ref=e285]: Export anything, any time
+              - generic [ref=e286]: Download your codes, destinations, and scan history whenever you like. No lock-in, no hostage data.
+        - generic [ref=e287]:
+          - img [ref=e289]
+          - heading "Lifetime redirect lock" [level=4] [ref=e290]
+          - paragraph [ref=e291]: Pay once to permanently guarantee a code's redirect — even if you cancel. Turn the market's biggest fear into a printed code you can trust on packaging and signage.
+          - generic [ref=e292]:
+            - generic [ref=e293]: €49
+            - generic [ref=e294]: one-time, per code
+          - button "Lock a redirect forever" [ref=e295] [cursor=pointer]
+  - generic [ref=e297]:
+    - generic [ref=e298]:
+      - generic [ref=e299]: Hosted business pages
+      - heading "The scan is the start, not the end" [level=2] [ref=e301]
+      - paragraph [ref=e302]: The value isn't the square — it's the mobile experience after it. Fill in a form, and QR Genie renders a clean, fast page. No website required.
+    - generic [ref=e303]:
+      - generic [ref=e304]:
+        - generic [ref=e308]:
+          - generic [ref=e309]:
+            - heading "Café Lumière" [level=5] [ref=e310]
+            - paragraph [ref=e311]: Open today · 8:00 – 18:00
+          - generic [ref=e312]:
+            - generic [ref=e313]: Breakfast
+            - generic [ref=e314]:
+              - generic [ref=e315]:
+                - generic [ref=e316]: Almond croissant
+                - generic [ref=e317]: Stone-baked, double almond
+              - generic [ref=e318]: €4.20
+            - generic [ref=e319]:
+              - generic [ref=e320]:
+                - generic [ref=e321]: Shakshuka
+                - generic [ref=e322]: Two eggs, harissa, sourdough
+              - generic [ref=e323]: €9.50
+            - generic [ref=e324]: Coffee
+            - generic [ref=e325]:
+              - generic [ref=e326]:
+                - generic [ref=e327]: Flat white
+                - generic [ref=e328]: House blend, oat optional
+              - generic [ref=e329]: €3.40
+            - generic [ref=e330]:
+              - generic [ref=e331]:
+                - generic [ref=e332]: Cold brew
+                - generic [ref=e333]: 18-hour steep
+              - generic [ref=e334]: €3.90
+        - generic [ref=e335]: Restaurant menu
+        - generic [ref=e336]: Update prices without reprinting
+      - generic [ref=e337]:
+        - generic [ref=e342]:
+          - generic [ref=e343]: M
+          - generic [ref=e344]: Marta Kowalska
+          - generic [ref=e345]: Founder · Northbridge Studio
+          - generic [ref=e346]:
+            - img [ref=e347]
+            - generic [ref=e349]: +48 600 120 340
+          - generic [ref=e350]:
+            - img [ref=e351]
+            - generic [ref=e354]: marta@northbridge.co
+          - generic [ref=e355]:
+            - img [ref=e356]
+            - generic [ref=e359]: northbridge.co
+          - generic [ref=e360]:
+            - img [ref=e361]
+            - generic [ref=e364]: Warsaw, PL
+          - button "Save to contacts" [ref=e365]
+        - generic [ref=e366]: Digital business card
+        - generic [ref=e367]: One tap to save the contact
+      - generic [ref=e368]:
+        - generic [ref=e373]:
+          - generic [ref=e374]: €128.00
+          - generic [ref=e375]: Pay to Northbridge Studio
+          - generic [ref=e376]:
+            - generic [ref=e377]: Invoice
+            - generic [ref=e378]: "#2025-0418"
+          - generic [ref=e379]:
+            - generic [ref=e380]: IBAN
+            - generic [ref=e381]: PL61 1090 …4321
+          - generic [ref=e382]:
+            - generic [ref=e383]: Reference
+            - generic [ref=e384]: INV-0418
+          - generic [ref=e385]:
+            - generic [ref=e386]: Due
+            - generic [ref=e387]: Jun 14, 2025
+          - generic [ref=e390]: Scan with your banking app
+        - generic [ref=e391]: Payment / invoice
+        - generic [ref=e392]: Bank-transfer QR, copy-ready
+  - generic [ref=e395]:
+    - generic [ref=e396]:
+      - generic [ref=e397]: Campaign analytics
+      - heading "Proof that your printed materials actually work" [level=3] [ref=e399]
+      - paragraph [ref=e400]: Business-readable numbers, not a data science project. See which codes get scanned, where, on what device — and export it all to CSV.
+      - generic [ref=e401]:
+        - generic [ref=e402]:
+          - img [ref=e403]
+          - text: Scans over time, by code and by campaign.
+        - generic [ref=e404]:
+          - img [ref=e405]
+          - text: Country, city, and device breakdowns.
+        - generic [ref=e406]:
+          - img [ref=e407]
+          - text: Email & Slack alerts when a campaign takes off.
+    - generic [ref=e408]:
+      - generic [ref=e413]: Spring campaign · last 14 days
+      - generic [ref=e414]:
+        - generic [ref=e415]:
+          - generic [ref=e416]:
+            - generic [ref=e417]: 8,412
+            - generic [ref=e418]: Total scans
+            - generic [ref=e419]: ▲ 23%
+          - generic [ref=e420]:
+            - generic [ref=e421]: 6,109
+            - generic [ref=e422]: Unique scans
+            - generic [ref=e423]: ▲ 18%
+          - generic [ref=e424]:
+            - generic [ref=e425]: 73%
+            - generic [ref=e426]: Mobile
+            - generic [ref=e427]: iOS leads
+        - generic [ref=e443]:
+          - generic [ref=e444]: Mar 1
+          - generic [ref=e445]: Mar 4
+          - generic [ref=e446]: Mar 7
+          - generic [ref=e447]: Mar 10
+          - generic [ref=e448]: Mar 14
+        - generic [ref=e449]:
+          - generic [ref=e450]:
+            - generic [ref=e451]: Top countries
+            - generic [ref=e452]:
+              - generic [ref=e453]: Poland
+              - generic [ref=e455]: 42%
+            - generic [ref=e456]:
+              - generic [ref=e457]: Germany
+              - generic [ref=e459]: 26%
+            - generic [ref=e460]:
+              - generic [ref=e461]: U.K.
+              - generic [ref=e463]: 16%
+            - generic [ref=e464]:
+              - generic [ref=e465]: Other
+              - generic [ref=e467]: 16%
+          - generic [ref=e468]:
+            - generic [ref=e469]: Device mix
+            - generic [ref=e470]:
+              - img [ref=e471]
+              - generic [ref=e475]:
+                - generic [ref=e476]: Mobile 73%
+                - generic [ref=e478]: Tablet 20%
+                - generic [ref=e480]: Desktop 7%
+  - generic [ref=e483]:
+    - generic [ref=e484]:
+      - generic [ref=e485]: Simple, honest pricing
+      - heading "Plans that scale with your campaigns" [level=2] [ref=e487]
+      - paragraph [ref=e488]: Start free, no card. Upgrade when a printed code needs to be editable. Cancel any time — your codes keep redirecting.
+    - generic [ref=e489]:
+      - generic [ref=e490]:
+        - generic [ref=e491]: Free
+        - generic [ref=e492]: For one-off codes and trying things out.
+        - generic [ref=e493]:
+          - generic [ref=e494]: €0
+          - generic [ref=e495]: /forever
+        - link "Start free" [ref=e496] [cursor=pointer]:
+          - /url: /signup
+        - list [ref=e497]:
+          - listitem [ref=e498]:
+            - img [ref=e499]
+            - text: Unlimited static codes
+          - listitem [ref=e500]:
+            - img [ref=e501]
+            - text: PNG & SVG export
+          - listitem [ref=e502]:
+            - img [ref=e503]
+            - text: Basic customization
+          - listitem [ref=e504]:
+            - img [ref=e505]
+            - text: 2 dynamic codes
+      - generic [ref=e506]:
+        - generic [ref=e507]: Starter
+        - generic [ref=e508]: For freelancers and tiny businesses.
+        - generic [ref=e509]:
+          - generic [ref=e510]: €7
+          - generic [ref=e511]: /month
+        - link "Choose Starter" [ref=e512] [cursor=pointer]:
+          - /url: /signup
+        - list [ref=e513]:
+          - listitem [ref=e514]:
+            - img [ref=e515]
+            - text: 5 dynamic codes
+          - listitem [ref=e516]:
+            - img [ref=e517]
+            - text: 1 hosted landing page
+          - listitem [ref=e518]:
+            - img [ref=e519]
+            - text: Basic analytics
+          - listitem [ref=e520]:
+            - img [ref=e521]
+            - text: Editable destinations
+      - generic [ref=e522]:
+        - generic [ref=e523]: Most popular
+        - generic [ref=e524]: Business
+        - generic [ref=e525]: For teams running real print campaigns.
+        - generic [ref=e526]:
+          - generic [ref=e527]: €19
+          - generic [ref=e528]: /month
+        - link "Choose Business" [ref=e529] [cursor=pointer]:
+          - /url: /signup
+        - list [ref=e530]:
+          - listitem [ref=e531]:
+            - img [ref=e532]
+            - text: 30 dynamic codes
+          - listitem [ref=e533]:
+            - img [ref=e534]
+            - text: 10 landing pages
+          - listitem [ref=e535]:
+            - img [ref=e536]
+            - text: Full analytics & CSV
+          - listitem [ref=e537]:
+            - img [ref=e538]
+            - text: Menu, vCard, payment pages
+          - listitem [ref=e539]:
+            - img [ref=e540]
+            - text: Campaigns & folders
+      - generic [ref=e541]:
+        - generic [ref=e542]: Agency
+        - generic [ref=e543]: For studios managing many clients.
+        - generic [ref=e544]:
+          - generic [ref=e545]: €49
+          - generic [ref=e546]: /month
+        - link "Choose Agency" [ref=e547] [cursor=pointer]:
+          - /url: /signup
+        - list [ref=e548]:
+          - listitem [ref=e549]:
+            - img [ref=e550]
+            - text: 150 dynamic codes
+          - listitem [ref=e551]:
+            - img [ref=e552]
+            - text: Client folders & roles
+          - listitem [ref=e553]:
+            - img [ref=e554]
+            - text: Branded PDF reports
+          - listitem [ref=e555]:
+            - img [ref=e556]
+            - text: Custom domain
+          - listitem [ref=e557]:
+            - img [ref=e558]
+            - text: Bulk CSV creation
+  - generic [ref=e560]:
+    - generic [ref=e561]:
+      - generic [ref=e562]: Good questions
+      - heading "The things people ask before printing" [level=2] [ref=e564]
+    - generic [ref=e565]:
+      - generic [ref=e566]:
+        - button "Will my QR code stop working if I cancel?" [ref=e567] [cursor=pointer]:
+          - text: Will my QR code stop working if I cancel?
+          - img [ref=e568]
+        - paragraph [ref=e570]: No. Static codes never expire. Dynamic codes keep redirecting to their last destination in safe mode after you cancel — editing and analytics simply pause until you reactivate. You can also buy a lifetime redirect lock to guarantee a code forever.
+      - generic [ref=e571]:
+        - button "What's the difference between static and dynamic codes?" [ref=e572] [cursor=pointer]:
+          - text: What's the difference between static and dynamic codes?
+          - img [ref=e573]
+        - paragraph [ref=e574]: A static code encodes your content directly and can't be changed. A dynamic code points to a short link you control, so you can edit the destination, schedule changes, and track scans — all without reprinting the code.
+      - generic [ref=e575]:
+        - button "Do I need an account to download a QR code?" [ref=e576] [cursor=pointer]:
+          - text: Do I need an account to download a QR code?
+          - img [ref=e577]
+        - paragraph [ref=e578]: Not for basic static codes — generate, customize, and download PNG or SVG with no signup. You only create an account when you want a code you can edit after printing.
+      - generic [ref=e579]:
+        - button "Can I host a menu or business card page?" [ref=e580] [cursor=pointer]:
+          - text: Can I host a menu or business card page?
+          - img [ref=e581]
+        - paragraph [ref=e582]: Yes. Fill in a simple form and QR Genie renders a clean, fast mobile page — menu, vCard, PDF, event, or payment. No website or page builder required.
+      - generic [ref=e583]:
+        - button "Will the same printed code work after I change the link?" [ref=e584] [cursor=pointer]:
+          - text: Will the same printed code work after I change the link?
+          - img [ref=e585]
+        - paragraph [ref=e586]: Always. The printed pattern never changes for a dynamic code — only the destination behind it does. Update it as often as you like and every future scan follows the new link.
+  - generic [ref=e587]:
+    - generic:
+      - img
+    - generic [ref=e588]:
+      - heading "Make a QR code your business can trust." [level=2] [ref=e589]
+      - paragraph [ref=e590]: Create one in seconds, make it editable when you're ready, and never lose control of a printed code again.
+      - generic [ref=e591]:
+        - link "Create QR code" [ref=e592] [cursor=pointer]:
+          - /url: /qr-code-generator
+          - text: Create QR code
+          - img [ref=e593]
+        - button "Talk to us" [ref=e594] [cursor=pointer]
+  - contentinfo [ref=e595]:
+    - generic [ref=e596]:
+      - generic [ref=e597]:
+        - generic [ref=e598]:
+          - generic [ref=e599]:
+            - img "QR Genie" [ref=e600]
+            - generic [ref=e601]: QR Genie
+          - paragraph [ref=e602]: QR codes that keep working — dynamic codes, hosted pages, and honest analytics for real-world business.
+        - generic [ref=e603]:
+          - generic [ref=e604]: Product
+          - link "Generator" [ref=e605] [cursor=pointer]:
+            - /url: /qr-code-generator
+          - link "Dynamic codes" [ref=e606] [cursor=pointer]:
+            - /url: /static-vs-dynamic-qr
+          - link "Landing pages" [ref=e607] [cursor=pointer]:
+            - /url: /#features
+          - link "Analytics" [ref=e608] [cursor=pointer]:
+            - /url: /#analytics
+          - link "Pricing" [ref=e609] [cursor=pointer]:
+            - /url: /pricing
+        - generic [ref=e610]:
+          - generic [ref=e611]: QR types
+          - link "URL" [ref=e612] [cursor=pointer]:
+            - /url: /qr-code-generator/url
+          - link "Menu" [ref=e613] [cursor=pointer]:
+            - /url: /qr-code-generator/menu
+          - link "vCard" [ref=e614] [cursor=pointer]:
+            - /url: /qr-code-generator/vcard
+          - link "Payment" [ref=e615] [cursor=pointer]:
+            - /url: /qr-code-generator/payment
+          - link "Event" [ref=e616] [cursor=pointer]:
+            - /url: /qr-code-generator/event
+        - generic [ref=e617]:
+          - generic [ref=e618]: Company
+          - generic [ref=e619] [cursor=pointer]: About
+          - link "Cancellation policy" [ref=e620] [cursor=pointer]:
+            - /url: /what-happens-if-i-cancel
+          - generic [ref=e621] [cursor=pointer]: GDPR & privacy
+          - generic [ref=e622] [cursor=pointer]: Contact
+        - generic [ref=e623]:
+          - generic [ref=e624]: Resources
+          - link "Static vs dynamic" [ref=e625] [cursor=pointer]:
+            - /url: /static-vs-dynamic-qr
+          - generic [ref=e626] [cursor=pointer]: Help center
+          - generic [ref=e627] [cursor=pointer]: Print guide
+          - generic [ref=e628] [cursor=pointer]: Status
+      - generic [ref=e629]:
+        - generic [ref=e630]: © 2025 QR Genie. All rights reserved.
+        - generic [ref=e631]: Create once. Change anytime. Never lose control.

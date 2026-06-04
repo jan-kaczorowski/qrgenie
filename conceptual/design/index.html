@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Genie — QR codes that keep working</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="qrgenie.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html" style="text-decoration:none">
+      <img src="assets/qr-mark.svg" alt="QR Genie">
+      <span class="brand__name">QR <span class="g">Genie</span></span>
+    </a>
+    <nav class="nav">
+      <span class="nav__item">Generator</span>
+      <span class="nav__item">Features</span>
+      <span class="nav__item">Solutions</span>
+      <span class="nav__item">Pricing</span>
+      <span class="nav__item">Resources</span>
+    </nav>
+    <div class="header__actions">
+      <button class="btn btn-ghost btn-sm">Log in</button>
+      <a class="btn btn-gradient btn-sm" href="create.html">Create QR code <i data-lucide="arrow-right" class="ic"></i></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero__decor" aria-hidden="true" id="heroDecor"></div>
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__left">
+        <span class="eyebrow"><span class="bar"></span> Dynamic QR platform for business</span>
+        <h1 class="hero__headline">QR codes that <span class="g">keep working.</span></h1>
+        <p class="hero__sub">Create beautiful static and dynamic QR codes, change where they point after they're printed, track every scan, and host clean mobile pages — all from one calm dashboard.</p>
+        <div class="hero__row">
+          <a class="btn btn-gradient btn-lg" href="create.html">Create QR code <i data-lucide="arrow-right" class="ic"></i></a>
+          <button class="btn btn-secondary btn-lg"><i data-lucide="play" class="ic"></i> See dynamic demo</button>
+        </div>
+        <div class="hero__badges">
+          <span class="hero__badge"><i data-lucide="check" class="ic"></i> No credit card required</span>
+          <span class="hero__badge"><i data-lucide="check" class="ic"></i> Static codes never expire</span>
+          <span class="hero__badge"><i data-lucide="check" class="ic"></i> Transparent cancellation policy</span>
+        </div>
+      </div>
+
+      <!-- BUILDER CARD -->
+      <div class="builder" id="builder">
+        <div class="builder__head">
+          <span class="builder__title"><i data-lucide="sparkles" class="ic" style="width:15px;height:15px;color:var(--accent)"></i> Instant builder</span>
+          <span class="builder__live"><span class="dot"></span> Live preview</span>
+        </div>
+        <div class="builder__tabs" id="builderTabs">
+          <span class="btab is-active" data-type="url"><i data-lucide="link" class="ic"></i> URL</span>
+          <span class="btab" data-type="menu"><i data-lucide="utensils" class="ic"></i> Menu</span>
+          <span class="btab" data-type="vcard"><i data-lucide="contact" class="ic"></i> vCard</span>
+          <span class="btab" data-type="wifi"><i data-lucide="wifi" class="ic"></i> WiFi</span>
+          <span class="btab" data-type="pdf"><i data-lucide="file-text" class="ic"></i> PDF</span>
+        </div>
+        <div class="builder__body">
+          <div class="builder__form">
+            <div class="field" id="dynField">
+              <label class="field__label" id="field1Label">Destination URL</label>
+              <input class="field__input" id="field1Input" value="qrgenie.io/spring-menu" spellcheck="false">
+            </div>
+            <div class="field">
+              <label class="field__label">Frame label</label>
+              <input class="field__input" value="SCAN TO VIEW" spellcheck="false">
+            </div>
+            <div class="cust">
+              <span class="cust__label">Color</span>
+              <div class="swatches" id="swatches">
+                <span class="swatch is-active" data-fg="gradient" style="background:linear-gradient(155deg,#01B5B1,#0066F8)"></span>
+                <span class="swatch" data-fg="#030A17" style="background:#030A17"></span>
+                <span class="swatch" data-fg="#0176E4" style="background:#0176E4"></span>
+                <span class="swatch" data-fg="#00A471" style="background:#00A471"></span>
+                <span class="swatch" data-fg="#C8324B" style="background:#C8324B"></span>
+              </div>
+            </div>
+            <div class="cust">
+              <span class="cust__label">Module style</span>
+              <div class="style-row" id="styleRow">
+                <span class="style-chip is-active" data-style="square" title="Square"><svg viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="5" height="5"/><rect x="10" y="3" width="5" height="5"/><rect x="3" y="10" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/></g></svg></span>
+                <span class="style-chip" data-style="rounded" title="Rounded"><svg viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1.6"/><rect x="10" y="3" width="5" height="5" rx="1.6"/><rect x="3" y="10" width="5" height="5" rx="1.6"/><rect x="16" y="16" width="5" height="5" rx="1.6"/></g></svg></span>
+                <span class="style-chip" data-style="dots" title="Dots"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.5" cy="5.5" r="2.5"/><circle cx="12.5" cy="5.5" r="2.5"/><circle cx="5.5" cy="12.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></g></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="qr-preview">
+            <div class="qr-frame" id="qrFrame"></div>
+            <div class="qr-dl">
+              <button class="btn btn-ink btn-sm" style="flex:1"><i data-lucide="download" class="ic"></i> PNG</button>
+              <button class="btn btn-secondary btn-sm" style="flex:1">SVG</button>
+            </div>
+            <span class="qr-cap">Make it editable after printing →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST STRIP ===================== -->
+<div class="strip">
+  <div class="container strip__inner">
+    <span class="strip__lbl">Trusted for real-world print campaigns</span>
+    <div class="strip__stats">
+      <div class="strip__stat"><b>2.4M+</b><span>QR codes generated</span></div>
+      <div class="strip__stat"><b>180+</b><span>countries scanning</span></div>
+      <div class="strip__stat"><b>99.99%</b><span>redirect uptime</span></div>
+      <div class="strip__stat"><b>4.9/5</b><span>average rating</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EDITABLE DYNAMIC QR ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="split reveal">
+      <div class="split__copy">
+        <span class="eyebrow"><span class="bar"></span> Editable after printing</span>
+        <h3>Printed 5,000 flyers? Change the link, not the print run.</h3>
+        <p>A dynamic QR code points to a destination you control. Update it any time — the printed code stays exactly the same, and every scan follows your latest link.</p>
+        <div class="checklist">
+          <div class="checklist__item"><i data-lucide="refresh-cw" class="ic"></i> Edit the destination after the code is in the wild — no reprint.</div>
+          <div class="checklist__item"><i data-lucide="history" class="ic"></i> Full redirect history, so you always know where a code has pointed.</div>
+          <div class="checklist__item"><i data-lucide="calendar-clock" class="ic"></i> Schedule redirects for launches, seasons, or event days.</div>
+          <div class="checklist__item"><i data-lucide="pause" class="ic"></i> Pause or unpause a code without losing it.</div>
+        </div>
+        <button class="btn btn-ink btn-lg">Explore dynamic codes <i data-lucide="arrow-right" class="ic"></i></button>
+      </div>
+      <div class="split__visual">
+        <div class="editcard">
+          <div class="editcard__top">
+            <div class="editcard__qr" id="editQr"></div>
+            <div class="editcard__meta">
+              <div class="editcard__name">Spring menu — table tents <span class="tag-live">Dynamic</span></div>
+              <div class="editcard__sub">Printed Mar 4 · 1,280 scans · code unchanged</div>
+            </div>
+          </div>
+          <div class="redirect-row">
+            <div class="redirect-label"><span>Redirect destination</span><span>Updated just now</span></div>
+            <div class="redirect-old">qrgenie.io/menu/winter-2024.pdf</div>
+            <div class="redirect-arrow"><i data-lucide="arrow-down" class="ic" style="width:16px;height:16px"></i></div>
+            <div class="redirect-new"><span>qrgenie.io/menu/spring-2025.pdf</span><i data-lucide="check" class="ic" style="width:15px;height:15px"></i></div>
+          </div>
+          <div class="editcard__foot"><i data-lucide="shield-check" class="ic"></i> Same printed code · live in under a second</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QR TYPE GRID ===================== -->
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="bar"></span> One builder, every format</span>
+      <h2 class="section-head__title">The QR types real businesses actually use</h2>
+      <p class="section-head__sub">No 30-type junk drawer. Ten high-value formats — static or dynamic — each tuned for a real business job.</p>
+    </div>
+    <div class="type-grid reveal" id="typeGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== LIFECYCLE / TRUST (DARK) ===================== -->
+<section class="section dark-section">
+  <div class="hero__decor" aria-hidden="true" id="darkDecor" style="opacity:.05;right:-120px;top:40px"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="bar"></span> The honest dynamic QR policy</span>
+      <h2 class="section-head__title">What happens to my QR codes if I cancel?</h2>
+      <p class="section-head__sub">The biggest fear with dynamic QR codes is that they die when a subscription ends. We answer it in plain language — on the page, not in the fine print.</p>
+    </div>
+    <div class="lifecycle reveal">
+      <div class="life-states">
+        <div class="life-state">
+          <div class="life-state__ic ic-green"><i data-lucide="infinity" class="ic"></i></div>
+          <div><div class="life-state__title">Static codes never expire</div><div class="life-state__body">A static QR is encoded once and belongs to you forever. Nothing we do can switch it off.</div></div>
+        </div>
+        <div class="life-state">
+          <div class="life-state__ic ic-blue"><i data-lucide="arrow-right-left" class="ic"></i></div>
+          <div><div class="life-state__title">Dynamic codes keep redirecting</div><div class="life-state__body">If you cancel, your dynamic codes stay readable and keep pointing to their last destination in safe mode.</div></div>
+        </div>
+        <div class="life-state">
+          <div class="life-state__ic ic-amber"><i data-lucide="download-cloud" class="ic"></i></div>
+          <div><div class="life-state__title">Export anything, any time</div><div class="life-state__body">Download your codes, destinations, and scan history whenever you like. No lock-in, no hostage data.</div></div>
+        </div>
+      </div>
+      <div class="lock-card">
+        <div class="lock-card__ic"><i data-lucide="lock" class="ic"></i></div>
+        <h4>Lifetime redirect lock</h4>
+        <p>Pay once to permanently guarantee a code's redirect — even if you cancel. Turn the market's biggest fear into a printed code you can trust on packaging and signage.</p>
+        <div class="lock-card__price"><b>€49</b><span>one-time, per code</span></div>
+        <button class="btn btn-on-dark btn-lg" style="width:100%">Lock a redirect forever</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LANDING PAGES (PHONES) ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="bar"></span> Hosted business pages</span>
+      <h2 class="section-head__title">The scan is the start, not the end</h2>
+      <p class="section-head__sub">The value isn't the square — it's the mobile experience after it. Fill in a form, and QR Genie renders a clean, fast page. No website required.</p>
+    </div>
+    <div class="phones reveal">
+      <!-- MENU -->
+      <div class="phone">
+        <div class="phone__device">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="scr">
+              <div class="scr__hero" style="background:var(--gradient-deep)">
+                <h5>Café Lumière</h5>
+                <p>Open today · 8:00 – 18:00</p>
+              </div>
+              <div class="scr__body">
+                <span class="menu-cat">Breakfast</span>
+                <div class="menu-item"><div><div class="menu-item__n">Almond croissant</div><div class="menu-item__d">Stone-baked, double almond</div></div><div class="menu-item__p">€4.20</div></div>
+                <div class="menu-item"><div><div class="menu-item__n">Shakshuka</div><div class="menu-item__d">Two eggs, harissa, sourdough</div></div><div class="menu-item__p">€9.50</div></div>
+                <span class="menu-cat">Coffee</span>
+                <div class="menu-item"><div><div class="menu-item__n">Flat white</div><div class="menu-item__d">House blend, oat optional</div></div><div class="menu-item__p">€3.40</div></div>
+                <div class="menu-item"><div><div class="menu-item__n">Cold brew</div><div class="menu-item__d">18-hour steep</div></div><div class="menu-item__p">€3.90</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone__label">Restaurant menu</div>
+        <div class="phone__sub">Update prices without reprinting</div>
+      </div>
+      <!-- VCARD -->
+      <div class="phone">
+        <div class="phone__device">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="scr">
+              <div class="scr__body" style="padding-top:34px">
+                <div class="vc-avatar">M</div>
+                <div class="vc-name">Marta Kowalska</div>
+                <div class="vc-role">Founder · Northbridge Studio</div>
+                <div class="vc-row"><i data-lucide="phone" class="ic"></i><span>+48 600 120 340</span></div>
+                <div class="vc-row"><i data-lucide="mail" class="ic"></i><span>marta@northbridge.co</span></div>
+                <div class="vc-row"><i data-lucide="globe" class="ic"></i><span>northbridge.co</span></div>
+                <div class="vc-row"><i data-lucide="map-pin" class="ic"></i><span>Warsaw, PL</span></div>
+                <button class="vc-cta">Save to contacts</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone__label">Digital business card</div>
+        <div class="phone__sub">One tap to save the contact</div>
+      </div>
+      <!-- PAYMENT -->
+      <div class="phone">
+        <div class="phone__device">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="scr">
+              <div class="scr__body" style="padding-top:30px">
+                <div class="pay-amt">€128.00</div>
+                <div class="pay-to">Pay to Northbridge Studio</div>
+                <div class="pay-row"><span>Invoice</span><b>#2025-0418</b></div>
+                <div class="pay-row"><span>IBAN</span><b>PL61 1090 …4321</b></div>
+                <div class="pay-row"><span>Reference</span><b>INV-0418</b></div>
+                <div class="pay-row"><span>Due</span><b>Jun 14, 2025</b></div>
+                <div class="pay-qr" id="payQr"></div>
+                <div style="text-align:center;font-size:10.5px;color:var(--fg-4);margin-top:8px">Scan with your banking app</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone__label">Payment / invoice</div>
+        <div class="phone__sub">Bank-transfer QR, copy-ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ANALYTICS ===================== -->
+<section class="section" style="background:rgba(255,255,255,0.5);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)">
+  <div class="container">
+    <div class="analytics reveal">
+      <div class="analytics__copy">
+        <span class="eyebrow"><span class="bar"></span> Campaign analytics</span>
+        <h3 style="font-size:38px;line-height:1.1;letter-spacing:-0.025em;font-weight:600;color:var(--ink);margin:16px 0 18px;text-wrap:balance">Proof that your printed materials actually work</h3>
+        <p style="font-size:17px;line-height:1.6;color:var(--fg-2);margin:0 0 22px;max-width:42ch">Business-readable numbers, not a data science project. See which codes get scanned, where, on what device — and export it all to CSV.</p>
+        <div class="checklist">
+          <div class="checklist__item"><i data-lucide="trending-up" class="ic"></i> Scans over time, by code and by campaign.</div>
+          <div class="checklist__item"><i data-lucide="map" class="ic"></i> Country, city, and device breakdowns.</div>
+          <div class="checklist__item"><i data-lucide="bell" class="ic"></i> Email & Slack alerts when a campaign takes off.</div>
+        </div>
+      </div>
+      <div class="dash">
+        <div class="dash__bar">
+          <span class="dash__dot"></span><span class="dash__dot"></span><span class="dash__dot"></span>
+          <span class="dash__title">Spring campaign · last 14 days</span>
+        </div>
+        <div class="dash__body">
+          <div class="dash__kpis">
+            <div class="kpi"><div class="kpi__v">8,412</div><div class="kpi__l">Total scans</div><div class="kpi__d">▲ 23%</div></div>
+            <div class="kpi"><div class="kpi__v">6,109</div><div class="kpi__l">Unique scans</div><div class="kpi__d">▲ 18%</div></div>
+            <div class="kpi"><div class="kpi__v">73%</div><div class="kpi__l">Mobile</div><div class="kpi__d">iOS leads</div></div>
+          </div>
+          <div class="chart" id="chart"></div>
+          <div class="chart-x"><span>Mar 1</span><span>Mar 4</span><span>Mar 7</span><span>Mar 10</span><span>Mar 14</span></div>
+          <div class="dash__split">
+            <div>
+              <div class="cust__label" style="margin-bottom:12px">Top countries</div>
+              <div class="geo-row"><span class="geo-row__n">Poland</span><span class="geo-row__track"><span class="geo-row__fill" style="width:78%"></span></span><span class="geo-row__v">42%</span></div>
+              <div class="geo-row"><span class="geo-row__n">Germany</span><span class="geo-row__track"><span class="geo-row__fill" style="width:48%"></span></span><span class="geo-row__v">26%</span></div>
+              <div class="geo-row"><span class="geo-row__n">U.K.</span><span class="geo-row__track"><span class="geo-row__fill" style="width:30%"></span></span><span class="geo-row__v">16%</span></div>
+              <div class="geo-row"><span class="geo-row__n">Other</span><span class="geo-row__track"><span class="geo-row__fill" style="width:28%"></span></span><span class="geo-row__v">16%</span></div>
+            </div>
+            <div>
+              <div class="cust__label" style="margin-bottom:12px">Device mix</div>
+              <div class="donut-wrap">
+                <svg width="86" height="86" viewBox="0 0 42 42">
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--bg-muted)" stroke-width="6"></circle>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--brand-blue)" stroke-width="6" stroke-dasharray="73 27" stroke-dashoffset="25"></circle>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--brand-teal)" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-48"></circle>
+                </svg>
+                <div class="donut-legend">
+                  <div class="donut-legend__i"><span class="donut-legend__d" style="background:var(--brand-blue)"></span> Mobile 73%</div>
+                  <div class="donut-legend__i"><span class="donut-legend__d" style="background:var(--brand-teal)"></span> Tablet 20%</div>
+                  <div class="donut-legend__i"><span class="donut-legend__d" style="background:var(--bg-muted)"></span> Desktop 7%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="bar"></span> Simple, honest pricing</span>
+      <h2 class="section-head__title">Plans that scale with your campaigns</h2>
+      <p class="section-head__sub">Start free, no card. Upgrade when a printed code needs to be editable. Cancel any time — your codes keep redirecting.</p>
+    </div>
+    <div class="price-grid reveal">
+      <div class="price-card">
+        <div class="price-card__name">Free</div>
+        <div class="price-card__desc">For one-off codes and trying things out.</div>
+        <div class="price-card__price"><b>€0</b><span>/forever</span></div>
+        <button class="btn btn-secondary">Start free</button>
+        <ul class="price-feats">
+          <li><i data-lucide="check" class="ic"></i> Unlimited static codes</li>
+          <li><i data-lucide="check" class="ic"></i> PNG & SVG export</li>
+          <li><i data-lucide="check" class="ic"></i> Basic customization</li>
+          <li><i data-lucide="check" class="ic"></i> 2 dynamic codes</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-card__name">Starter</div>
+        <div class="price-card__desc">For freelancers and tiny businesses.</div>
+        <div class="price-card__price"><b>€7</b><span>/month</span></div>
+        <button class="btn btn-secondary">Choose Starter</button>
+        <ul class="price-feats">
+          <li><i data-lucide="check" class="ic"></i> 5 dynamic codes</li>
+          <li><i data-lucide="check" class="ic"></i> 1 hosted landing page</li>
+          <li><i data-lucide="check" class="ic"></i> Basic analytics</li>
+          <li><i data-lucide="check" class="ic"></i> Editable destinations</li>
+        </ul>
+      </div>
+      <div class="price-card is-featured">
+        <span class="price-badge">Most popular</span>
+        <div class="price-card__name">Business</div>
+        <div class="price-card__desc">For teams running real print campaigns.</div>
+        <div class="price-card__price"><b>€19</b><span>/month</span></div>
+        <button class="btn btn-gradient">Choose Business</button>
+        <ul class="price-feats">
+          <li><i data-lucide="check" class="ic"></i> 30 dynamic codes</li>
+          <li><i data-lucide="check" class="ic"></i> 10 landing pages</li>
+          <li><i data-lucide="check" class="ic"></i> Full analytics & CSV</li>
+          <li><i data-lucide="check" class="ic"></i> Menu, vCard, payment pages</li>
+          <li><i data-lucide="check" class="ic"></i> Campaigns & folders</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-card__name">Agency</div>
+        <div class="price-card__desc">For studios managing many clients.</div>
+        <div class="price-card__price"><b>€49</b><span>/month</span></div>
+        <button class="btn btn-secondary">Choose Agency</button>
+        <ul class="price-feats">
+          <li><i data-lucide="check" class="ic"></i> 150 dynamic codes</li>
+          <li><i data-lucide="check" class="ic"></i> Client folders & roles</li>
+          <li><i data-lucide="check" class="ic"></i> Branded PDF reports</li>
+          <li><i data-lucide="check" class="ic"></i> Custom domain</li>
+          <li><i data-lucide="check" class="ic"></i> Bulk CSV creation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section-tight" style="padding-bottom:104px">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="bar"></span> Good questions</span>
+      <h2 class="section-head__title">The things people ask before printing</h2>
+    </div>
+    <div class="faq reveal" id="faq">
+      <div class="faq__item is-open">
+        <div class="faq__q">Will my QR code stop working if I cancel? <i data-lucide="plus" class="ic"></i></div>
+        <div class="faq__a"><p>No. Static codes never expire. Dynamic codes keep redirecting to their last destination in safe mode after you cancel — editing and analytics simply pause until you reactivate. You can also buy a lifetime redirect lock to guarantee a code forever.</p></div>
+      </div>
+      <div class="faq__item">
+        <div class="faq__q">What's the difference between static and dynamic codes? <i data-lucide="plus" class="ic"></i></div>
+        <div class="faq__a"><p>A static code encodes your content directly and can't be changed. A dynamic code points to a short link you control, so you can edit the destination, schedule changes, and track scans — all without reprinting the code.</p></div>
+      </div>
+      <div class="faq__item">
+        <div class="faq__q">Do I need an account to download a QR code? <i data-lucide="plus" class="ic"></i></div>
+        <div class="faq__a"><p>Not for basic static codes — generate, customize, and download PNG or SVG with no signup. You only create an account when you want a code you can edit after printing.</p></div>
+      </div>
+      <div class="faq__item">
+        <div class="faq__q">Can I host a menu or business card page? <i data-lucide="plus" class="ic"></i></div>
+        <div class="faq__a"><p>Yes. Fill in a simple form and QR Genie renders a clean, fast mobile page — menu, vCard, PDF, event, or payment. No website or page builder required.</p></div>
+      </div>
+      <div class="faq__item">
+        <div class="faq__q">Will the same printed code work after I change the link? <i data-lucide="plus" class="ic"></i></div>
+        <div class="faq__a"><p>Always. The printed pattern never changes for a dynamic code — only the destination behind it does. Update it as often as you like and every future scan follows the new link.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="final">
+  <div class="final__decor" aria-hidden="true" id="finalDecor"></div>
+  <div class="container final__inner">
+    <h2>Make a QR code your business can <span class="g">trust.</span></h2>
+    <p>Create one in seconds, make it editable when you're ready, and never lose control of a printed code again.</p>
+    <div class="final__row">
+      <a class="btn btn-gradient btn-lg" href="create.html">Create QR code <i data-lucide="arrow-right" class="ic"></i></a>
+      <button class="btn btn-ghost-on-dark btn-lg">Talk to us</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__brand-row"><img src="assets/qr-mark.svg" alt=""><span class="footer__brand-name">QR Genie</span></div>
+        <p class="footer__tagline">QR codes that keep working — dynamic codes, hosted pages, and honest analytics for real-world business.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Product</div>
+        <span class="footer__link">Generator</span><span class="footer__link">Dynamic codes</span><span class="footer__link">Landing pages</span><span class="footer__link">Analytics</span><span class="footer__link">Pricing</span>
+      </div>
+      <div>
+        <div class="footer__col-title">QR types</div>
+        <span class="footer__link">URL</span><span class="footer__link">Menu</span><span class="footer__link">vCard</span><span class="footer__link">Payment</span><span class="footer__link">Event</span>
+      </div>
+      <div>
+        <div class="footer__col-title">Company</div>
+        <span class="footer__link">About</span><span class="footer__link">Cancellation policy</span><span class="footer__link">GDPR & privacy</span><span class="footer__link">Contact</span>
+      </div>
+      <div>
+        <div class="footer__col-title">Resources</div>
+        <span class="footer__link">Static vs dynamic</span><span class="footer__link">Help center</span><span class="footer__link">Print guide</span><span class="footer__link">Status</span>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span>© 2025 QR Genie. All rights reserved.</span>
+      <span>Create once. Change anytime. Never lose control.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="qr-engine.js"></script>
+<script src="qr.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><%= @landing_page&.title || brand_name %></title>
+  <style>
+    /* Design tokens inline for self-contained pages */
+    :root {
+      --brand-teal: #01B5B1;
+      --brand-blue: #0176E4;
+      --gradient-brand: linear-gradient(135deg, #00D292 0%, #01B5B1 40%, #0176E4 100%);
+      --ink: #030A17;
+      --paper: #F3F6FB;
+      --fg-2: #1F2A41;
+      --fg-3: #4F5A70;
+      --border: rgba(10,18,36,0.10);
+      --r-lg: 14px;
+      --r-xl: 20px;
+      --shadow-md: 0 2px 4px rgba(10,18,36,0.05), 0 8px 20px rgba(10,18,36,0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+    .phone-wrap {
+      width: 100%;
+      max-width: 400px;
+    }
+    .brand-bar {
+      text-align: center;
+      padding-bottom: 16px;
+      font-size: 12px;
+      color: var(--fg-3);
+    }
+    .brand-bar span {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-wrap">
+    <%= yield %>
+    <div class="brand-bar">Powered by <span><%= brand_name %></span></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<style>
+  .vc-card {
+    background: white;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .vc-header {
+    background: var(--gradient-brand);
+    padding: 36px 24px 24px;
+    color: white;
+    text-align: center;
+  }
+  .vc-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 700; color: white;
+  }
+  .vc-name { font-size: 22px; font-weight: 700; margin: 0 0 4px; color: white; }
+  .vc-role { font-size: 14px; opacity: 0.85; margin: 0; }
+  .vc-body { padding: 0; }
+  .vc-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(10,18,36,0.06);
+    text-decoration: none; color: inherit;
+  }
+  .vc-row:last-child { border-bottom: none; }
+  .vc-row .icon { font-size: 18px; flex-shrink: 0; }
+  .vc-row .label { font-size: 11px; color: var(--fg-3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .vc-row .value { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .vc-save-btn {
+    display: block; margin: 20px;
+    background: var(--gradient-brand);
+    color: white; text-align: center;
+    padding: 14px;
+    border-radius: var(--r-lg);
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(1,118,228,0.3);
+  }
+</style>
+
+<div class="vc-card">
+  <div class="vc-header">
+    <div class="vc-avatar"><%= @data[:name]&.first&.upcase || "?" %></div>
+    <div class="vc-name"><%= @data[:name] %></div>
+    <div class="vc-role"><%= [@data[:role], @data[:company]].compact.join(" · ") %></div>
+  </div>
+  <div class="vc-body">
+    <% if @data[:phone].present? %>
+      <a href="tel:<%= @data[:phone] %>" class="vc-row">
+        <span class="icon">📞</span>
+        <div><div class="label">Phone</div><div class="value"><%= @data[:phone] %></div></div>
+      </a>
+    <% end %>
+    <% if @data[:email].present? %>
+      <a href="mailto:<%= @data[:email] %>" class="vc-row">
+        <span class="icon">✉️</span>
+        <div><div class="label">Email</div><div class="value"><%= @data[:email] %></div></div>
+      </a>
+    <% end %>
+    <% if @data[:website].present? %>
+      <a href="<%= @data[:website] %>" class="vc-row" target="_blank">
+        <span class="icon">🌐</span>
+        <div><div class="label">Website</div><div class="value"><%= @data[:website].sub(/\Ahttps?:\/\//, '') %></div></div>
+      </a>
+    <% end %>
+    <% if @data[:address].present? %>
+      <div class="vc-row">
+        <span class="icon">📍</span>
+        <div><div class="label">Address</div><div class="value"><%= @data[:address] %></div></div>
+      </div>
+    <% end %>
+  </div>
+  <a href="/p/<%= @landing_page.slug %>.vcf" class="vc-save-btn">
+    💾 Save Contact
+  </a>
+</div>

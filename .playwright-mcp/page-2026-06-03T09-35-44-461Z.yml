@@ -1,0 +1,172 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "QR Genie QR Genie" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "QR Genie" [ref=e6]
+        - generic [ref=e7]: QR Genie
+      - navigation [ref=e8]:
+        - link "Generator" [ref=e9] [cursor=pointer]:
+          - /url: /qr-code-generator
+        - link "Features" [ref=e10] [cursor=pointer]:
+          - /url: /#features
+        - link "Solutions" [ref=e11] [cursor=pointer]:
+          - /url: /use-cases/restaurants
+        - link "Pricing" [ref=e12] [cursor=pointer]:
+          - /url: /pricing
+        - link "Resources" [ref=e13] [cursor=pointer]:
+          - /url: /static-vs-dynamic-qr
+      - generic [ref=e14]:
+        - link "Log in" [ref=e15] [cursor=pointer]:
+          - /url: /login
+        - link "Create QR code" [ref=e16] [cursor=pointer]:
+          - /url: /qr-code-generator
+          - text: Create QR code
+          - img [ref=e17]
+  - generic [ref=e710]:
+    - generic [ref=e711]: For restaurants & cafés
+    - heading "Update your menu once. Every table keeps working." [level=1] [ref=e713]
+    - paragraph [ref=e714]: Print table cards once, update prices and dishes any time from your phone. A hosted menu page loads in under a second on any device.
+    - generic [ref=e715]:
+      - link "Create free QR code" [ref=e716] [cursor=pointer]:
+        - /url: /qr-code-generator
+        - text: Create free QR code
+        - img [ref=e717]
+      - link "See pricing" [ref=e718] [cursor=pointer]:
+        - /url: /pricing
+  - generic [ref=e720]:
+    - generic [ref=e721]: Restaurants trust QR Genie
+    - generic [ref=e722]:
+      - generic [ref=e723]:
+        - generic [ref=e724]: 2.4M+
+        - generic [ref=e725]: QR codes generated
+      - generic [ref=e726]:
+        - generic [ref=e727]: 180+
+        - generic [ref=e728]: countries
+      - generic [ref=e729]:
+        - generic [ref=e730]: 99.99%
+        - generic [ref=e731]: uptime
+      - generic [ref=e732]:
+        - generic [ref=e733]: Free
+        - generic [ref=e734]: to start
+  - generic [ref=e737]:
+    - generic [ref=e738]:
+      - generic [ref=e739]: Why restaurants choose QR Genie
+      - heading "Everything you need, nothing you don't." [level=3] [ref=e741]
+      - generic [ref=e742]:
+        - generic [ref=e743]:
+          - img [ref=e744]
+          - text: Hosted menu page — no website needed
+        - generic [ref=e745]:
+          - img [ref=e746]
+          - text: Update prices and dishes without reprinting
+        - generic [ref=e747]:
+          - img [ref=e748]
+          - text: Schedule seasonal menu swaps
+        - generic [ref=e749]:
+          - img [ref=e750]
+          - text: Track which codes get the most scans
+        - generic [ref=e751]:
+          - img [ref=e752]
+          - text: No app required for customers
+      - link "Start for free" [ref=e753] [cursor=pointer]:
+        - /url: /signup
+        - text: Start for free
+        - img [ref=e754]
+    - generic [ref=e756]:
+      - generic [ref=e757]: "\""
+      - paragraph [ref=e758]: We used to reprint the table cards every month. Now we update the menu on Tuesday morning and it's live by lunch.
+      - generic [ref=e759]:
+        - generic [ref=e760]: T
+        - generic [ref=e761]:
+          - generic [ref=e762]: Tomasz B.
+          - generic [ref=e763]: Owner, Café Lumière
+  - generic [ref=e765]:
+    - generic [ref=e766]:
+      - generic [ref=e767]: QR types for restaurants
+      - heading "The formats that matter for your use case" [level=2] [ref=e769]
+    - generic [ref=e770]:
+      - link "Dynamic Website / URL Link to any page" [ref=e771] [cursor=pointer]:
+        - /url: /qr-code-generator/url
+        - generic [ref=e772]: Dynamic
+        - img [ref=e774]
+        - generic [ref=e777]: Website / URL
+        - generic [ref=e778]: Link to any page
+      - link "Dynamic PDF document Menus, manuals, specs" [ref=e779] [cursor=pointer]:
+        - /url: /qr-code-generator/pdf
+        - generic [ref=e780]: Dynamic
+        - img [ref=e782]
+        - generic [ref=e785]: PDF document
+        - generic [ref=e786]: Menus, manuals, specs
+      - link "Dynamic Restaurant menu Hosted, editable page" [ref=e787] [cursor=pointer]:
+        - /url: /qr-code-generator/menu
+        - generic [ref=e788]: Dynamic
+        - img [ref=e790]
+        - generic [ref=e793]: Restaurant menu
+        - generic [ref=e794]: Hosted, editable page
+      - link "Dynamic vCard Save-to-contacts card" [ref=e795] [cursor=pointer]:
+        - /url: /qr-code-generator/vcard
+        - generic [ref=e796]: Dynamic
+        - img [ref=e798]
+        - generic [ref=e801]: vCard
+        - generic [ref=e802]: Save-to-contacts card
+  - generic [ref=e804]:
+    - heading "Ready to create QR codes that keep working?" [level=2] [ref=e805]
+    - paragraph [ref=e806]: Free forever for static codes. No credit card required to start.
+    - generic [ref=e807]:
+      - link "Create free QR code" [ref=e808] [cursor=pointer]:
+        - /url: /qr-code-generator
+        - text: Create free QR code
+        - img [ref=e809]
+      - link "View pricing" [ref=e810] [cursor=pointer]:
+        - /url: /pricing
+  - contentinfo [ref=e595]:
+    - generic [ref=e596]:
+      - generic [ref=e597]:
+        - generic [ref=e598]:
+          - generic [ref=e599]:
+            - img "QR Genie" [ref=e600]
+            - generic [ref=e601]: QR Genie
+          - paragraph [ref=e602]: QR codes that keep working — dynamic codes, hosted pages, and honest analytics for real-world business.
+        - generic [ref=e603]:
+          - generic [ref=e604]: Product
+          - link "Generator" [ref=e605] [cursor=pointer]:
+            - /url: /qr-code-generator
+          - link "Dynamic codes" [ref=e606] [cursor=pointer]:
+            - /url: /static-vs-dynamic-qr
+          - link "Landing pages" [ref=e607] [cursor=pointer]:
+            - /url: /#features
+          - link "Analytics" [ref=e608] [cursor=pointer]:
+            - /url: /#analytics
+          - link "Pricing" [ref=e609] [cursor=pointer]:
+            - /url: /pricing
+        - generic [ref=e610]:
+          - generic [ref=e611]: QR types
+          - link "URL" [ref=e612] [cursor=pointer]:
+            - /url: /qr-code-generator/url
+          - link "Menu" [ref=e613] [cursor=pointer]:
+            - /url: /qr-code-generator/menu
+          - link "vCard" [ref=e614] [cursor=pointer]:
+            - /url: /qr-code-generator/vcard
+          - link "Payment" [ref=e615] [cursor=pointer]:
+            - /url: /qr-code-generator/payment
+          - link "Event" [ref=e616] [cursor=pointer]:
+            - /url: /qr-code-generator/event
+        - generic [ref=e617]:
+          - generic [ref=e618]: Company
+          - generic [ref=e619] [cursor=pointer]: About
+          - link "Cancellation policy" [ref=e620] [cursor=pointer]:
+            - /url: /what-happens-if-i-cancel
+          - generic [ref=e621] [cursor=pointer]: GDPR & privacy
+          - generic [ref=e622] [cursor=pointer]: Contact
+        - generic [ref=e623]:
+          - generic [ref=e624]: Resources
+          - link "Static vs dynamic" [ref=e625] [cursor=pointer]:
+            - /url: /static-vs-dynamic-qr
+          - generic [ref=e626] [cursor=pointer]: Help center
+          - generic [ref=e627] [cursor=pointer]: Print guide
+          - generic [ref=e628] [cursor=pointer]: Status
+      - generic [ref=e629]:
+        - generic [ref=e630]: © 2025 QR Genie. All rights reserved.
+        - generic [ref=e631]: Create once. Change anytime. Never lose control.
+  - generic [ref=e632]: QR Genie for Restaurants — QR codes for real business

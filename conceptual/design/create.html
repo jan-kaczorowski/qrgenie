@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a QR code — QR Genie</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="qrgenie.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html" style="text-decoration:none">
+      <img src="assets/qr-mark.svg" alt="QR Genie">
+      <span class="brand__name">QR <span class="g">Genie</span></span>
+    </a>
+    <nav class="nav">
+      <a class="nav__item" href="index.html#" style="text-decoration:none">Generator</a>
+      <a class="nav__item" href="index.html" style="text-decoration:none">Features</a>
+      <a class="nav__item" href="index.html" style="text-decoration:none">Solutions</a>
+      <a class="nav__item" href="index.html" style="text-decoration:none">Pricing</a>
+      <a class="nav__item" href="index.html" style="text-decoration:none">Resources</a>
+    </nav>
+    <div class="header__actions">
+      <button class="btn btn-ghost btn-sm">Log in</button>
+      <button class="btn btn-gradient btn-sm">Save to dashboard <i data-lucide="arrow-right" class="ic"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== CREATE WORKSPACE ===================== -->
+<main class="create-main">
+  <div class="container">
+    <div class="create-head">
+      <div>
+        <h1 class="create-head__title">Create a QR code</h1>
+        <p class="create-head__sub">Pick a type, add your content, make it yours — then download or make it editable after printing.</p>
+      </div>
+      <div class="mode-toggle" id="modeToggle">
+        <span class="mode-toggle__opt is-active" data-mode="static"><i data-lucide="infinity" class="ic"></i> Static · free forever</span>
+        <span class="mode-toggle__opt" data-mode="dynamic"><i data-lucide="refresh-cw" class="ic"></i> Dynamic · editable</span>
+      </div>
+    </div>
+
+    <div class="create-grid">
+      <!-- LEFT: controls -->
+      <div class="create-controls">
+        <!-- 1. TYPE -->
+        <div class="panel">
+          <div class="panel__head">
+            <span class="panel__num">1</span>
+            <span class="panel__title">Choose a type</span>
+            <span class="panel__hint">· dot = supports dynamic</span>
+          </div>
+          <div class="panel__body">
+            <div class="type-choose" id="typeChoose"></div>
+          </div>
+        </div>
+
+        <!-- 2. CONTENT -->
+        <div class="panel">
+          <div class="panel__head">
+            <span class="panel__num">2</span>
+            <span class="panel__title">Add your content</span>
+            <span class="panel__hint" id="contentHint">URL</span>
+          </div>
+          <div class="panel__body">
+            <div class="cform" id="contentForm"></div>
+          </div>
+        </div>
+
+        <!-- 3. DESIGN -->
+        <div class="panel">
+          <div class="panel__head">
+            <span class="panel__num">3</span>
+            <span class="panel__title">Design it</span>
+            <span class="panel__hint">optional</span>
+          </div>
+          <div class="panel__body">
+            <div class="design-block">
+              <div class="design-row">
+                <span class="design-row__label">Code color</span>
+                <div class="color-presets" id="colorPresets">
+                  <span class="cpreset is-active" data-fg="gradient" style="background:linear-gradient(155deg,#01B5B1,#0066F8)"></span>
+                  <span class="cpreset" data-fg="#030A17" style="background:#030A17"></span>
+                  <span class="cpreset" data-fg="#0176E4" style="background:#0176E4"></span>
+                  <span class="cpreset" data-fg="#00A471" style="background:#00A471"></span>
+                  <span class="cpreset" data-fg="#C8324B" style="background:#C8324B"></span>
+                  <span class="cpreset" data-fg="#6B4FD8" style="background:#6B4FD8"></span>
+                  <span class="cpreset" data-fg="#E1A85B" style="background:#E1A85B"></span>
+                </div>
+              </div>
+              <div class="design-row">
+                <span class="design-row__label">Module style</span>
+                <div class="style-grid" id="styleGrid">
+                  <span class="style-opt is-active" data-style="square">
+                    <svg viewBox="0 0 28 28"><g fill="currentColor"><rect x="3" y="3" width="6" height="6"/><rect x="11" y="3" width="6" height="6"/><rect x="3" y="11" width="6" height="6"/><rect x="19" y="19" width="6" height="6"/></g></svg>
+                    <span>Square</span>
+                  </span>
+                  <span class="style-opt" data-style="rounded">
+                    <svg viewBox="0 0 28 28"><g fill="currentColor"><rect x="3" y="3" width="6" height="6" rx="2"/><rect x="11" y="3" width="6" height="6" rx="2"/><rect x="3" y="11" width="6" height="6" rx="2"/><rect x="19" y="19" width="6" height="6" rx="2"/></g></svg>
+                    <span>Rounded</span>
+                  </span>
+                  <span class="style-opt" data-style="dots">
+                    <svg viewBox="0 0 28 28"><g fill="currentColor"><circle cx="6" cy="6" r="3"/><circle cx="14" cy="6" r="3"/><circle cx="6" cy="14" r="3"/><circle cx="22" cy="22" r="3"/></g></svg>
+                    <span>Dots</span>
+                  </span>
+                </div>
+              </div>
+              <div class="design-row">
+                <span class="design-row__label">Frame label</span>
+                <input class="field__input" id="frameInput" value="SCAN ME" spellcheck="false" maxlength="18">
+                <span class="field__help">Shown under the code to boost scans. Leave blank to hide.</span>
+              </div>
+              <div class="design-row">
+                <span class="design-row__label">Logo</span>
+                <button class="toggle-row" id="logoToggle" type="button" style="text-align:left;cursor:pointer;width:100%;font-family:inherit">
+                  <span class="toggle-row__txt">Place QR Genie mark in the center<small>For demo — upload your own on a paid plan.</small></span>
+                  <span class="switch" id="logoSwitch"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: preview rail -->
+      <aside class="preview-rail">
+        <div class="preview-card">
+          <div class="preview-card__inner">
+            <div class="preview-stage">
+              <div class="preview-qr-wrap">
+                <div id="previewQr" style="flex:1;min-height:0;display:flex"></div>
+                <div class="preview-frame-label" id="previewFrame">SCAN ME</div>
+              </div>
+            </div>
+            <div class="preview-meta" style="justify-content:center;margin-top:16px">
+              <span id="metaTag" class="tag-static">Static</span>
+              <span id="metaText">Encoded once · never expires</span>
+            </div>
+          </div>
+          <div class="preview-card__dl">
+            <div class="dl-row">
+              <button class="btn btn-ink btn-sm"><i data-lucide="download" class="ic"></i> PNG</button>
+              <button class="btn btn-secondary btn-sm">SVG</button>
+              <button class="btn btn-secondary btn-sm">PDF</button>
+            </div>
+            <span class="format-note">High-resolution, print-ready · CMYK on paid plans</span>
+          </div>
+        </div>
+
+        <div class="dyn-upsell" id="dynUpsell">
+          <h4 id="upsellTitle"><i data-lucide="refresh-cw" class="ic"></i> Make it editable after printing</h4>
+          <p id="upsellText">Switch to a dynamic code to change the destination any time, track scans, and never reprint. The printed code stays the same.</p>
+          <button class="btn btn-on-dark btn-sm" id="upsellBtn">Make it dynamic</button>
+        </div>
+
+        <p class="create-foot-note"><i data-lucide="shield-check" class="ic"></i> No account needed to download a static code.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="qr-engine.js"></script>
+<script src="create.js"></script>
+</body>
+</html>

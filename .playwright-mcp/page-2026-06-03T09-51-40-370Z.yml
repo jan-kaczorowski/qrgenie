@@ -1,0 +1,217 @@
+- generic [ref=e2]:
+  - generic [ref=e26]:
+    - complementary [ref=e27]:
+      - link "QR Genie" [ref=e28] [cursor=pointer]:
+        - /url: /app
+        - img [ref=e30]
+        - generic [ref=e31]: QR Genie
+      - navigation [ref=e33]:
+        - link "Dashboard" [ref=e34] [cursor=pointer]:
+          - /url: /app
+          - img [ref=e35]
+          - generic [ref=e36]: Dashboard
+        - link "Create" [ref=e37] [cursor=pointer]:
+          - /url: /app/create
+          - img [ref=e38]
+          - generic [ref=e39]: Create
+        - link "QR Codes" [ref=e40] [cursor=pointer]:
+          - /url: /app/qr-codes
+          - img [ref=e41]
+          - generic [ref=e42]: QR Codes
+        - link "Campaigns" [ref=e43] [cursor=pointer]:
+          - /url: /app/campaigns
+          - img [ref=e44]
+          - generic [ref=e45]: Campaigns
+        - link "Landing Pages" [ref=e46] [cursor=pointer]:
+          - /url: /app/landing-pages
+          - img [ref=e47]
+          - generic [ref=e48]: Landing Pages
+        - link "Analytics" [ref=e49] [cursor=pointer]:
+          - /url: /app/analytics
+          - img [ref=e50]
+          - generic [ref=e51]: Analytics
+        - link "Settings" [ref=e52] [cursor=pointer]:
+          - /url: /app/settings
+          - img [ref=e53]
+          - generic [ref=e54]: Settings
+        - link "Billing" [ref=e55] [cursor=pointer]:
+          - /url: /app/billing
+          - img [ref=e56]
+          - generic [ref=e57]: Billing
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]: D
+          - generic [ref=e61]:
+            - generic [ref=e62]: Demo Studio
+            - generic [ref=e63]: business plan
+        - button "Log out" [ref=e64] [cursor=pointer]:
+          - img [ref=e65]
+    - main [ref=e66]:
+      - generic [ref=e191]:
+        - generic [ref=e192]:
+          - link [ref=e193] [cursor=pointer]:
+            - /url: /app/qr-codes
+            - img [ref=e194]
+          - generic [ref=e195]:
+            - heading "Spring Launch Event" [level=1] [ref=e196]
+            - generic [ref=e197]:
+              - generic [ref=e198]: event
+              - generic [ref=e199]: ·
+              - generic [ref=e200]: Live
+        - generic [ref=e201]:
+          - button "Pause" [ref=e202] [cursor=pointer]:
+            - img [ref=e203]
+            - text: Pause
+          - button "Download" [ref=e205] [cursor=pointer]:
+            - img [ref=e206]
+            - text: Download
+            - img [ref=e207]
+          - button "Delete" [ref=e208] [cursor=pointer]:
+            - img [ref=e209]
+      - generic [ref=e210]:
+        - generic [ref=e211]:
+          - generic [ref=e212]:
+            - generic [ref=e213]:
+              - img [ref=e215]
+              - generic [ref=e224]: RSVP NOW
+            - generic [ref=e225]:
+              - generic [ref=e226]:
+                - generic [ref=e227]: "151"
+                - generic [ref=e228]: Total scans
+              - generic [ref=e229]:
+                - generic [ref=e230]: 3 Jun 2026
+                - generic [ref=e231]: Created
+              - generic [ref=e232]:
+                - generic [ref=e233]: 3 Jun 2026
+                - generic [ref=e234]: Last scan
+            - generic [ref=e235]:
+              - generic [ref=e236]: Short URL
+              - link "https://localhost:3000/r/92m9efi" [ref=e237] [cursor=pointer]:
+                - /url: https://localhost:3000/r/92m9efi
+                - text: https://localhost:3000/r/92m9efi
+                - img [ref=e238]
+          - generic [ref=e239]:
+            - img [ref=e241]
+            - heading "Lifetime Redirect Lock" [level=4] [ref=e242]
+            - paragraph [ref=e243]: Guarantee this code keeps redirecting forever — even if you cancel. A one-time add-on per code.
+            - generic [ref=e244]:
+              - generic [ref=e245]: $19
+              - generic [ref=e246]: one-time per code
+            - button "Lock this code forever" [ref=e247] [cursor=pointer]
+        - generic [ref=e248]:
+          - generic [ref=e249]:
+            - generic [ref=e250]:
+              - img [ref=e253]
+              - generic [ref=e262]:
+                - generic [ref=e263]:
+                  - text: Spring Launch Event
+                  - generic [ref=e264]: Live
+                - generic [ref=e265]: https://localhost:3000/r/92m9efi
+            - generic [ref=e266]:
+              - generic [ref=e267]:
+                - generic [ref=e268]: Update destination
+                - generic [ref=e269]: 1 changes
+              - generic [ref=e375]: https://qrgenie.io/rsvp-2025-final
+              - img [ref=e377]
+              - generic [ref=e379]: https://qrgenie.io/rsvp-2025-finalh
+            - generic [ref=e380]:
+              - generic [ref=e381]:
+                - img [ref=e382]
+                - generic [ref=e383]: Redirect will update instantly
+              - button "Update destination" [ref=e384] [cursor=pointer]:
+                - img [ref=e385]
+                - text: Update destination
+          - generic [ref=e271]:
+            - generic [ref=e272]: Redirect history
+            - generic [ref=e276]:
+              - generic [ref=e277]: 3 Jun 2026 at 11:26
+              - generic [ref=e278]: https://qrgenie.io/rsvp
+              - img [ref=e279]
+              - generic [ref=e280]: https://qrgenie.io/rsvp-2025-final
+          - generic [ref=e281]:
+            - generic [ref=e282]:
+              - img [ref=e283]
+              - text: Scan analytics
+            - generic [ref=e284]:
+              - generic [ref=e285]:
+                - generic [ref=e286]: "151"
+                - generic [ref=e287]: Total scans
+              - generic [ref=e288]:
+                - generic [ref=e289]: "29"
+                - generic [ref=e290]: Unique
+              - generic [ref=e291]:
+                - generic [ref=e292]: 66.2%
+                - generic [ref=e293]: Mobile
+            - generic [ref=e294]:
+              - 'generic "2026-05-05: 0" [ref=e295]'
+              - 'generic "2026-05-06: 0" [ref=e296]'
+              - 'generic "2026-05-07: 0" [ref=e297]'
+              - 'generic "2026-05-08: 0" [ref=e298]'
+              - 'generic "2026-05-09: 0" [ref=e299]'
+              - 'generic "2026-05-10: 0" [ref=e300]'
+              - 'generic "2026-05-11: 0" [ref=e301]'
+              - 'generic "2026-05-12: 0" [ref=e302]'
+              - 'generic "2026-05-13: 0" [ref=e303]'
+              - 'generic "2026-05-14: 0" [ref=e304]'
+              - 'generic "2026-05-15: 0" [ref=e305]'
+              - 'generic "2026-05-16: 0" [ref=e306]'
+              - 'generic "2026-05-17: 0" [ref=e307]'
+              - 'generic "2026-05-18: 0" [ref=e308]'
+              - 'generic "2026-05-19: 0" [ref=e309]'
+              - 'generic "2026-05-20: 5" [ref=e310]'
+              - 'generic "2026-05-21: 9" [ref=e311]'
+              - 'generic "2026-05-22: 9" [ref=e312]'
+              - 'generic "2026-05-23: 18" [ref=e313]'
+              - 'generic "2026-05-24: 13" [ref=e314]'
+              - 'generic "2026-05-25: 14" [ref=e315]'
+              - 'generic "2026-05-26: 5" [ref=e316]'
+              - 'generic "2026-05-27: 9" [ref=e317]'
+              - 'generic "2026-05-28: 9" [ref=e318]'
+              - 'generic "2026-05-29: 15" [ref=e319]'
+              - 'generic "2026-05-30: 11" [ref=e320]'
+              - 'generic "2026-05-31: 12" [ref=e321]'
+              - 'generic "2026-06-01: 6" [ref=e322]'
+              - 'generic "2026-06-02: 11" [ref=e323]'
+              - 'generic "2026-06-03: 5" [ref=e324]'
+            - generic [ref=e325]:
+              - generic [ref=e326]: 05-05
+              - generic [ref=e327]: 05-10
+              - generic [ref=e328]: 05-15
+              - generic [ref=e329]: 05-20
+              - generic [ref=e330]: 05-25
+              - generic [ref=e331]: 05-30
+            - generic [ref=e332]:
+              - generic [ref=e333]:
+                - img [ref=e334]
+                - text: Top countries
+              - generic [ref=e335]:
+                - generic [ref=e336]: Poland
+                - generic [ref=e339]: "64"
+              - generic [ref=e340]:
+                - generic [ref=e341]: Germany
+                - generic [ref=e344]: "29"
+              - generic [ref=e345]:
+                - generic [ref=e346]: United Kingdom
+                - generic [ref=e349]: "22"
+              - generic [ref=e350]:
+                - generic [ref=e351]: France
+                - generic [ref=e354]: "19"
+              - generic [ref=e355]:
+                - generic [ref=e356]: Netherlands
+                - generic [ref=e359]: "8"
+            - generic [ref=e360]:
+              - generic [ref=e361]: Devices
+              - generic [ref=e362]:
+                - generic [ref=e363]:
+                  - img [ref=e364]
+                  - generic [ref=e365]: mobile
+                  - strong [ref=e366]: 66.2%
+                - generic [ref=e367]:
+                  - img [ref=e368]
+                  - generic [ref=e369]: tablet
+                  - strong [ref=e370]: 23.8%
+                - generic [ref=e371]:
+                  - img [ref=e372]
+                  - generic [ref=e373]: desktop
+                  - strong [ref=e374]: 9.9%
+  - generic [ref=e25]: QR Codes · QR Genie

@@ -1,0 +1,80 @@
+<style>
+  .lp-header {
+    background: var(--gradient-brand);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    padding: 32px 24px 24px;
+    color: white;
+  }
+  .lp-header h1 { font-size: 26px; font-weight: 700; margin: 0 0 6px; color: white; }
+  .lp-header .meta { font-size: 13px; opacity: 0.85; }
+  .lp-body { background: white; border-radius: 0 0 var(--r-xl) var(--r-xl); overflow: hidden; }
+  .info-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(10,18,36,0.06);
+    font-size: 14px; color: var(--fg-2);
+  }
+  .info-row .ic { width: 16px; height: 16px; opacity: 0.5; flex-shrink: 0; }
+  .section-title {
+    background: var(--paper);
+    padding: 10px 20px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--fg-3);
+    border-top: 1px solid var(--border);
+  }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(10,18,36,0.05);
+  }
+  .menu-item__name { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .menu-item__desc { font-size: 13px; color: var(--fg-3); margin-top: 2px; }
+  .menu-item__price { font-size: 15px; font-weight: 600; color: var(--brand-teal); white-space: nowrap; margin-left: 12px; }
+  .insta-link {
+    display: block; text-align: center; padding: 14px 20px;
+    font-size: 13px; color: var(--brand-blue); text-decoration: none;
+    border-top: 1px solid var(--border);
+  }
+</style>
+
+<div>
+  <div class="lp-header">
+    <h1><%= @data[:restaurant] || @landing_page.title %></h1>
+    <div class="meta">
+      <% if @data[:hours].present? %><span>🕐 <%= @data[:hours] %></span>&ensp;<% end %>
+    </div>
+  </div>
+  <div class="lp-body">
+    <% if @data[:address].present? %>
+      <div class="info-row">📍 <%= @data[:address] %></div>
+    <% end %>
+    <% if @data[:phone].present? %>
+      <a href="tel:<%= @data[:phone] %>" class="info-row" style="text-decoration:none">📞 <%= @data[:phone] %></a>
+    <% end %>
+
+    <% sections = @data[:sections] || [] %>
+    <% sections.each do |section| %>
+      <div class="section-title"><%= section[:name] || section["name"] %></div>
+      <% items = section[:items] || section["items"] || [] %>
+      <% items.each do |item| %>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item__name"><%= item[:name] || item["name"] %></div>
+            <% desc = item[:desc] || item["desc"] %>
+            <% if desc.present? %>
+              <div class="menu-item__desc"><%= desc %></div>
+            <% end %>
+          </div>
+          <div class="menu-item__price"><%= item[:price] || item["price"] %></div>
+        </div>
+      <% end %>
+    <% end %>
+
+    <% if @data[:instagram].present? %>
+      <a href="https://instagram.com/<%= @data[:instagram].delete('@') %>" class="insta-link" target="_blank">
+        📸 @<%= @data[:instagram].delete('@') %>
+      </a>
+    <% end %>
+  </div>
+</div>

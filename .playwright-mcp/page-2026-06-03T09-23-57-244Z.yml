@@ -1,0 +1,182 @@
+- generic [ref=e2]:
+  - generic [ref=e26]:
+    - complementary [ref=e27]:
+      - link "QR Genie" [ref=e28] [cursor=pointer]:
+        - /url: /app
+        - img [ref=e30]
+        - generic [ref=e31]: QR Genie
+      - navigation [ref=e33]:
+        - link "Dashboard" [ref=e34] [cursor=pointer]:
+          - /url: /app
+          - img [ref=e35]
+          - generic [ref=e36]: Dashboard
+        - link "Create" [ref=e37] [cursor=pointer]:
+          - /url: /app/create
+          - img [ref=e38]
+          - generic [ref=e39]: Create
+        - link "QR Codes" [ref=e40] [cursor=pointer]:
+          - /url: /app/qr-codes
+          - img [ref=e41]
+          - generic [ref=e42]: QR Codes
+        - link "Campaigns" [ref=e43] [cursor=pointer]:
+          - /url: /app/campaigns
+          - img [ref=e44]
+          - generic [ref=e45]: Campaigns
+        - link "Landing Pages" [ref=e46] [cursor=pointer]:
+          - /url: /app/landing-pages
+          - img [ref=e47]
+          - generic [ref=e48]: Landing Pages
+        - link "Analytics" [ref=e49] [cursor=pointer]:
+          - /url: /app/analytics
+          - img [ref=e50]
+          - generic [ref=e51]: Analytics
+        - link "Settings" [ref=e52] [cursor=pointer]:
+          - /url: /app/settings
+          - img [ref=e53]
+          - generic [ref=e54]: Settings
+        - link "Billing" [ref=e55] [cursor=pointer]:
+          - /url: /app/billing
+          - img [ref=e56]
+          - generic [ref=e57]: Billing
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]: D
+          - generic [ref=e61]:
+            - generic [ref=e62]: Demo Studio
+            - generic [ref=e63]: business plan
+        - button "Log out" [ref=e64] [cursor=pointer]:
+          - img [ref=e65]
+    - main [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]:
+          - generic [ref=e69]: Good morning, Demo
+          - generic [ref=e70]: Here's what's happening with your codes.
+        - link "Create QR code" [ref=e71] [cursor=pointer]:
+          - /url: /app/create
+          - img [ref=e72]
+          - text: Create QR code
+      - generic [ref=e73]:
+        - generic [ref=e74]:
+          - img [ref=e76]
+          - generic [ref=e77]: "7"
+          - generic [ref=e78]: Total codes
+        - generic [ref=e79]:
+          - img [ref=e81]
+          - generic [ref=e82]: "283"
+          - generic [ref=e83]: Total scans
+        - generic [ref=e84]:
+          - img [ref=e86]
+          - generic [ref=e87]: "4"
+          - generic [ref=e88]: Dynamic codes
+        - generic [ref=e89]:
+          - img [ref=e91]
+          - generic [ref=e92]: "263"
+          - generic [ref=e93]: Scans this week
+      - generic [ref=e94]:
+        - generic [ref=e95]:
+          - heading "Recent codes" [level=2] [ref=e96]
+          - link "View all" [ref=e97] [cursor=pointer]:
+            - /url: /app/qr-codes
+            - text: View all
+            - img [ref=e98]
+        - generic [ref=e99]:
+          - link "Invoice QR Payment Invoice QR Payment payment Static 0 scans Never" [ref=e100] [cursor=pointer]:
+            - /url: /app/qr-codes/7
+            - img "Invoice QR Payment" [ref=e102]
+            - generic [ref=e103]:
+              - generic [ref=e104]: Invoice QR Payment
+              - generic [ref=e105]:
+                - generic [ref=e106]: payment
+                - generic [ref=e107]: Static
+            - generic [ref=e108]:
+              - img [ref=e109]
+              - text: 0 scans
+            - generic [ref=e110]: Never
+            - img [ref=e111]
+          - link "Spring Launch Event Spring Launch Event event Live 151 scans Just now" [ref=e112] [cursor=pointer]:
+            - /url: /app/qr-codes/6
+            - img "Spring Launch Event" [ref=e114]
+            - generic [ref=e115]:
+              - generic [ref=e116]: Spring Launch Event
+              - generic [ref=e117]:
+                - generic [ref=e118]: event
+                - generic [ref=e119]: Live
+            - generic [ref=e120]:
+              - img [ref=e121]
+              - text: 151 scans
+            - generic [ref=e122]: Just now
+            - img [ref=e123]
+          - link "WhatsApp Contact WhatsApp Contact whatsapp Static 0 scans Never" [ref=e124] [cursor=pointer]:
+            - /url: /app/qr-codes/5
+            - img "WhatsApp Contact" [ref=e126]
+            - generic [ref=e127]:
+              - generic [ref=e128]: WhatsApp Contact
+              - generic [ref=e129]:
+                - generic [ref=e130]: whatsapp
+                - generic [ref=e131]: Static
+            - generic [ref=e132]:
+              - img [ref=e133]
+              - text: 0 scans
+            - generic [ref=e134]: Never
+            - img [ref=e135]
+          - link "Office WiFi Office WiFi wifi Static 0 scans Never" [ref=e136] [cursor=pointer]:
+            - /url: /app/qr-codes/4
+            - img "Office WiFi" [ref=e138]
+            - generic [ref=e139]:
+              - generic [ref=e140]: Office WiFi
+              - generic [ref=e141]:
+                - generic [ref=e142]: wifi
+                - generic [ref=e143]: Static
+            - generic [ref=e144]:
+              - img [ref=e145]
+              - text: 0 scans
+            - generic [ref=e146]: Never
+            - img [ref=e147]
+          - link "Marta Business Card Marta Business Card vcard Live 148 scans 46m ago" [ref=e148] [cursor=pointer]:
+            - /url: /app/qr-codes/3
+            - img "Marta Business Card" [ref=e150]
+            - generic [ref=e151]:
+              - generic [ref=e152]: Marta Business Card
+              - generic [ref=e153]:
+                - generic [ref=e154]: vcard
+                - generic [ref=e155]: Live
+            - generic [ref=e156]:
+              - img [ref=e157]
+              - text: 148 scans
+            - generic [ref=e158]: 46m ago
+            - img [ref=e159]
+          - link "Spring Specials PDF Spring Specials PDF pdf Live 155 scans 1h ago" [ref=e160] [cursor=pointer]:
+            - /url: /app/qr-codes/2
+            - img "Spring Specials PDF" [ref=e162]
+            - generic [ref=e163]:
+              - generic [ref=e164]: Spring Specials PDF
+              - generic [ref=e165]:
+                - generic [ref=e166]: pdf
+                - generic [ref=e167]: Live
+            - generic [ref=e168]:
+              - img [ref=e169]
+              - text: 155 scans
+            - generic [ref=e170]: 1h ago
+            - img [ref=e171]
+      - generic [ref=e172]:
+        - generic [ref=e173]:
+          - heading "Scan activity (7 days)" [level=2] [ref=e174]
+          - link "Full analytics" [ref=e175] [cursor=pointer]:
+            - /url: /app/analytics
+            - text: Full analytics
+            - img [ref=e176]
+        - generic [ref=e177]:
+          - generic [ref=e178]:
+            - 'generic "2026-05-28: 38 scans" [ref=e179]'
+            - 'generic "2026-05-29: 42 scans" [ref=e180]'
+            - 'generic "2026-05-30: 35 scans" [ref=e181]'
+            - 'generic "2026-05-31: 43 scans" [ref=e182]'
+            - 'generic "2026-06-01: 43 scans" [ref=e183]'
+            - 'generic "2026-06-02: 45 scans" [ref=e184]'
+            - 'generic "2026-06-03: 17 scans" [ref=e185]'
+          - generic [ref=e186]:
+            - generic [ref=e187]: 05-28
+            - generic [ref=e188]: 05-30
+            - generic [ref=e189]: 06-01
+            - generic [ref=e190]: 06-03
+  - generic [ref=e25]: Log in — QR Genie

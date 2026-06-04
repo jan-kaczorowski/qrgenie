@@ -1,0 +1,231 @@
+/* ============================================================
+   QR Genie — responsive layer
+   The ported design CSS only adapts at 1000px; this adds the
+   tablet/phone breakpoints so nothing overflows on small screens.
+   ============================================================ */
+
+/* Never allow sideways scroll from a stray wide child. */
+html,
+body {
+	max-width: 100%;
+	overflow-x: hidden;
+}
+
+/* ---------- Mobile nav toggle (hidden on desktop) ---------- */
+.nav__toggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--r-md);
+	border: 1px solid var(--border-default);
+	background: var(--bg-surface);
+	color: var(--ink);
+	cursor: pointer;
+}
+.nav__toggle .ic {
+	width: 20px;
+	height: 20px;
+}
+
+/* ============================ <= 1000px ============================ */
+@media (max-width: 1000px) {
+	.container,
+	.container-narrow {
+		padding-left: 32px;
+		padding-right: 32px;
+	}
+	.section {
+		padding: 72px 0;
+	}
+	.section-tight {
+		padding: 48px 0;
+	}
+	/* Hero builder body stacks */
+	.builder__body {
+		grid-template-columns: 1fr;
+	}
+	.qr-preview {
+		max-width: 280px;
+		margin: 0 auto;
+	}
+	.create-grid {
+		grid-template-columns: 1fr;
+	}
+	.preview-rail {
+		position: static;
+	}
+}
+
+/* ============================ <= 760px (phones/tablets) ============================ */
+@media (max-width: 760px) {
+	.container,
+	.container-narrow {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+
+	/* Header: swap inline links for a toggle menu */
+	.header {
+		height: 64px;
+	}
+	.header__inner {
+		gap: 16px;
+	}
+	.nav {
+		position: fixed;
+		inset: 64px 0 auto 0;
+		flex-direction: column;
+		gap: 0;
+		background: rgba(243, 246, 251, 0.98);
+		backdrop-filter: blur(14px);
+		border-bottom: 1px solid var(--border-subtle);
+		padding: 8px 20px 16px;
+		display: none;
+		z-index: 59;
+	}
+	.nav.is-open {
+		display: flex;
+	}
+	.nav .nav__item {
+		padding: 12px 0;
+		font-size: 15px;
+		border-bottom: 1px solid var(--border-subtle);
+	}
+	.nav__toggle {
+		display: inline-flex;
+		order: 3;
+	}
+	.header__actions {
+		margin-left: auto;
+	}
+	.header__actions .btn-ghost {
+		display: none; /* keep just the primary CTA on tiny screens */
+	}
+
+	/* Typographic scale-down */
+	.hero {
+		padding: 40px 0 64px;
+	}
+	.hero__headline {
+		font-size: 44px;
+	}
+	.hero__sub {
+		font-size: 17px;
+	}
+	.hero__row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.hero__row .btn {
+		width: 100%;
+	}
+	.section-head__title {
+		font-size: 30px;
+	}
+	.split__copy h3 {
+		font-size: 28px;
+	}
+	.final h2 {
+		font-size: 38px;
+	}
+
+	/* Grids → single / double column */
+	.type-grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 10px;
+	}
+	.price-grid {
+		grid-template-columns: 1fr;
+	}
+	.footer__grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 28px;
+	}
+	.type-choose {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.style-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	/* Trust strip + stats stack cleanly */
+	.strip__inner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+	.strip__stats {
+		gap: 24px;
+	}
+
+	/* Analytics / dash internals */
+	.dash__kpis {
+		grid-template-columns: 1fr;
+	}
+	.dash__split {
+		grid-template-columns: 1fr;
+	}
+
+	/* Phones shrink to fit */
+	.phone {
+		width: 200px;
+	}
+
+	/* Footer bottom bar wraps */
+	.footer__bar {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	/* Create page header stacks */
+	.create-head {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* ============================ <= 440px (small phones) ============================ */
+@media (max-width: 440px) {
+	.hero__headline {
+		font-size: 38px;
+	}
+	.type-grid {
+		grid-template-columns: 1fr;
+	}
+	.footer__grid {
+		grid-template-columns: 1fr;
+	}
+	.builder__tabs {
+		gap: 2px;
+	}
+	.btab {
+		padding: 7px 9px;
+		font-size: 12px;
+	}
+	.strip__stats {
+		gap: 18px 24px;
+		flex-wrap: wrap;
+	}
+}
+
+/* ---------- App dashboard: collapse the sidebar into a top bar ---------- */
+@media (max-width: 900px) {
+	.app-sidebar {
+		flex-direction: row;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 14px;
+		overflow-x: auto;
+		border-right: none;
+		border-bottom: 1px solid var(--border-subtle);
+	}
+	.app-nav__item {
+		white-space: nowrap;
+	}
+	.app-main {
+		padding: 20px 16px 64px;
+	}
+}

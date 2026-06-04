@@ -1,0 +1,127 @@
+- generic [ref=e2]:
+  - generic [ref=e26]:
+    - complementary [ref=e27]:
+      - link "QR Genie" [ref=e28] [cursor=pointer]:
+        - /url: /app
+        - img [ref=e30]
+        - generic [ref=e31]: QR Genie
+      - navigation [ref=e33]:
+        - link "Dashboard" [ref=e34] [cursor=pointer]:
+          - /url: /app
+          - img [ref=e35]
+          - generic [ref=e36]: Dashboard
+        - link "Create" [ref=e37] [cursor=pointer]:
+          - /url: /app/create
+          - img [ref=e38]
+          - generic [ref=e39]: Create
+        - link "QR Codes" [ref=e40] [cursor=pointer]:
+          - /url: /app/qr-codes
+          - img [ref=e41]
+          - generic [ref=e42]: QR Codes
+        - link "Campaigns" [ref=e43] [cursor=pointer]:
+          - /url: /app/campaigns
+          - img [ref=e44]
+          - generic [ref=e45]: Campaigns
+        - link "Landing Pages" [ref=e46] [cursor=pointer]:
+          - /url: /app/landing-pages
+          - img [ref=e47]
+          - generic [ref=e48]: Landing Pages
+        - link "Analytics" [ref=e49] [cursor=pointer]:
+          - /url: /app/analytics
+          - img [ref=e50]
+          - generic [ref=e51]: Analytics
+        - link "Settings" [ref=e52] [cursor=pointer]:
+          - /url: /app/settings
+          - img [ref=e53]
+          - generic [ref=e54]: Settings
+        - link "Billing" [ref=e55] [cursor=pointer]:
+          - /url: /app/billing
+          - img [ref=e56]
+          - generic [ref=e57]: Billing
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]: D
+          - generic [ref=e61]:
+            - generic [ref=e62]: Demo Studio
+            - generic [ref=e63]: business plan
+        - button "Log out" [ref=e64] [cursor=pointer]:
+          - img [ref=e65]
+    - main [ref=e66]:
+      - generic [ref=e659]:
+        - generic [ref=e660]:
+          - heading "Landing Pages" [level=1] [ref=e661]
+          - paragraph [ref=e662]: Hosted mobile pages your QR codes can point to.
+        - button "New page" [ref=e663] [cursor=pointer]:
+          - img [ref=e664]
+          - text: New page
+      - generic [ref=e665]:
+        - generic [ref=e666]:
+          - generic [ref=e667]:
+            - img [ref=e669]
+            - generic [ref=e670]:
+              - generic [ref=e671]: Invoice Payment
+              - generic [ref=e672]: payment
+            - generic [ref=e674]: Published
+          - generic [ref=e675]:
+            - img [ref=e676]
+            - link "https://localhost:3000/p/7enzcg7" [ref=e677] [cursor=pointer]:
+              - /url: https://localhost:3000/p/7enzcg7
+            - button "Copy URL" [ref=e678] [cursor=pointer]:
+              - img [ref=e679]
+            - link "Open" [ref=e680] [cursor=pointer]:
+              - /url: https://localhost:3000/p/7enzcg7
+              - img [ref=e681]
+          - generic [ref=e682]:
+            - button "Unpublish" [ref=e683] [cursor=pointer]
+            - button "Edit" [ref=e684] [cursor=pointer]:
+              - img [ref=e685]
+              - text: Edit
+            - button [ref=e686] [cursor=pointer]:
+              - img [ref=e687]
+        - generic [ref=e688]:
+          - generic [ref=e689]:
+            - img [ref=e691]
+            - generic [ref=e692]:
+              - generic [ref=e693]: Marta Kowalska — Business Card
+              - generic [ref=e694]: vcard
+            - generic [ref=e696]: Published
+          - generic [ref=e697]:
+            - img [ref=e698]
+            - link "https://localhost:3000/p/8xcs2gu" [ref=e699] [cursor=pointer]:
+              - /url: https://localhost:3000/p/8xcs2gu
+            - button "Copy URL" [ref=e700] [cursor=pointer]:
+              - img [ref=e701]
+            - link "Open" [ref=e702] [cursor=pointer]:
+              - /url: https://localhost:3000/p/8xcs2gu
+              - img [ref=e703]
+          - generic [ref=e704]:
+            - button "Unpublish" [ref=e705] [cursor=pointer]
+            - button "Edit" [ref=e706] [cursor=pointer]:
+              - img [ref=e707]
+              - text: Edit
+            - button [ref=e708] [cursor=pointer]:
+              - img [ref=e709]
+        - generic [ref=e710]:
+          - generic [ref=e711]:
+            - img [ref=e713]
+            - generic [ref=e714]:
+              - generic [ref=e715]: Café Lumière — Menu
+              - generic [ref=e716]: menu
+            - generic [ref=e718]: Published
+          - generic [ref=e719]:
+            - img [ref=e720]
+            - link "https://localhost:3000/p/oawgomu" [ref=e721] [cursor=pointer]:
+              - /url: https://localhost:3000/p/oawgomu
+            - button "Copy URL" [ref=e722] [cursor=pointer]:
+              - img [ref=e723]
+            - link "Open" [ref=e724] [cursor=pointer]:
+              - /url: https://localhost:3000/p/oawgomu
+              - img [ref=e725]
+          - generic [ref=e726]:
+            - button "Unpublish" [ref=e727] [cursor=pointer]
+            - button "Edit" [ref=e728] [cursor=pointer]:
+              - img [ref=e729]
+              - text: Edit
+            - button [ref=e730] [cursor=pointer]:
+              - img [ref=e731]
+  - generic [ref=e25]: Landing Pages · QR Genie

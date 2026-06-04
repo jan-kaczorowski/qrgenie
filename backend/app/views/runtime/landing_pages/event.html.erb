@@ -1,0 +1,71 @@
+<style>
+  .event-card {
+    background: white;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .event-header {
+    background: var(--gradient-brand);
+    padding: 32px 24px 24px;
+    color: white;
+  }
+  .event-header h1 { font-size: 24px; font-weight: 700; margin: 0 0 8px; color: white; }
+  .event-header .date-chip {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+  .event-body { padding: 4px 0; }
+  .event-row {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(10,18,36,0.06);
+  }
+  .event-row .icon { font-size: 20px; flex-shrink: 0; padding-top: 1px; }
+  .event-row .label { font-size: 11px; color: var(--fg-3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+  .event-row .val { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .register-btn {
+    display: block; margin: 16px 20px 20px;
+    background: var(--gradient-brand);
+    color: white; text-align: center;
+    padding: 14px;
+    border-radius: var(--r-lg);
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+  }
+</style>
+
+<div class="event-card">
+  <div class="event-header">
+    <h1><%= @data[:title] || @landing_page.title %></h1>
+    <% if @data[:starts_at].present? %>
+      <span class="date-chip">📅 <%= Time.parse(@data[:starts_at].to_s).strftime("%d %b %Y, %H:%M") rescue @data[:starts_at] %></span>
+    <% end %>
+  </div>
+  <div class="event-body">
+    <% if @data[:starts_at].present? %>
+      <div class="event-row">
+        <span class="icon">⏰</span>
+        <div>
+          <div class="label">Date & Time</div>
+          <div class="val"><%= @data[:starts_at] %><% if @data[:ends_at].present? %> → <%= @data[:ends_at] %><% end %></div>
+        </div>
+      </div>
+    <% end %>
+    <% if @data[:location].present? %>
+      <div class="event-row">
+        <span class="icon">📍</span>
+        <div>
+          <div class="label">Location</div>
+          <div class="val"><%= @data[:location] %></div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <% if @data[:registration_url].present? %>
+    <a href="<%= @data[:registration_url] %>" class="register-btn" target="_blank">Register now →</a>
+  <% end %>
+</div>

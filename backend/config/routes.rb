@@ -1,0 +1,64 @@
+Rails.application.routes.draw do
+  # Health check
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  # ── Auth (Devise + JWT) ──────────────────────────────────────────────────
+  devise_for :users,
+    path: "",
+    path_names: {
+      sign_in: "api/v1/login",
+      sign_out: "api/v1/logout",
+      registration: "api/v1/signup"
+    },
+    controllers: {
+      sessions: "api/v1/sessions",
+      registrations: "api/v1/registrations"
+    }
+
+  # ── JSON API ─────────────────────────────────────────────────────────────
+  namespace :api do
+    namespace :v1 do
+      get   "me" => "users#me"
+      patch "me" => "users#update_me"
+
+      # QR image rendering (public, no auth)
+      match "qr.svg",  to: "qr_images#svg",  via: [:get, :post]
+      match "qr.png",  to: "qr_images#png",  via: [:get, :post]
+      match "qr.pdf",  to: "qr_images#pdf",  via: [:get, :post]
+
+      # QR codes
+      resources :qr_codes do
+        member do
+          post :duplicate
+          post :pause
+          post :unpause
+          get  :analytics
+        end
+      end
+
+      # Campaigns
+      resources :campaigns
+
+      # Landing pages
+      resources :landing_pages
+
+      # Analytics — CSV must come FIRST so it isn't swallowed by the (.:format) catch-all
+      get  "analytics.csv" => "analytics#csv", format: false, defaults: { format: :csv }
+      get  "analytics"     => "analytics#show"
+    end
+  end
+
+  # ── Runtime (public HTML/redirect) ───────────────────────────────────────
+  get "/r/:slug"     => "runtime/redirects#show",        as: :qr_redirect
+  get "/p/:slug.vcf" => "runtime/landing_pages#vcf",     as: :landing_page_vcf
+  get "/p/:slug"     => "runtime/landing_pages#show",    as: :landing_page
+
+  # ── SPA (built SvelteKit app served from public/) ────────────────────────
+  # Root and any non-API / non-runtime HTML path fall through to the SPA shell,
+  # which then handles client-side routing.
+  root to: "spa#index"
+  get "*path", to: "spa#index", constraints: lambda { |req|
+    req.format.html? &&
+      !req.path.start_with?("/api", "/r/", "/p/", "/up", "/rails", "/cable")
+  }
+end

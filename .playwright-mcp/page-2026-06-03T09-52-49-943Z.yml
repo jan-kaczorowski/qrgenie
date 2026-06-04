@@ -1,0 +1,133 @@
+- generic [ref=e2]:
+  - generic [ref=e26]:
+    - complementary [ref=e27]:
+      - link "QR Genie" [ref=e28] [cursor=pointer]:
+        - /url: /app
+        - img [ref=e30]
+        - generic [ref=e31]: QR Genie
+      - navigation [ref=e33]:
+        - link "Dashboard" [ref=e34] [cursor=pointer]:
+          - /url: /app
+          - img [ref=e35]
+          - generic [ref=e36]: Dashboard
+        - link "Create" [ref=e37] [cursor=pointer]:
+          - /url: /app/create
+          - img [ref=e38]
+          - generic [ref=e39]: Create
+        - link "QR Codes" [ref=e40] [cursor=pointer]:
+          - /url: /app/qr-codes
+          - img [ref=e41]
+          - generic [ref=e42]: QR Codes
+        - link "Campaigns" [ref=e43] [cursor=pointer]:
+          - /url: /app/campaigns
+          - img [ref=e44]
+          - generic [ref=e45]: Campaigns
+        - link "Landing Pages" [ref=e46] [cursor=pointer]:
+          - /url: /app/landing-pages
+          - img [ref=e47]
+          - generic [ref=e48]: Landing Pages
+        - link "Analytics" [ref=e49] [cursor=pointer]:
+          - /url: /app/analytics
+          - img [ref=e50]
+          - generic [ref=e51]: Analytics
+        - link "Settings" [ref=e52] [cursor=pointer]:
+          - /url: /app/settings
+          - img [ref=e53]
+          - generic [ref=e54]: Settings
+        - link "Billing" [ref=e55] [cursor=pointer]:
+          - /url: /app/billing
+          - img [ref=e56]
+          - generic [ref=e57]: Billing
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]: D
+          - generic [ref=e61]:
+            - generic [ref=e62]: Demo Studio
+            - generic [ref=e63]: business plan
+        - button "Log out" [ref=e64] [cursor=pointer]:
+          - img [ref=e65]
+    - main [ref=e66]:
+      - generic [ref=e568]:
+        - generic [ref=e569]:
+          - heading "Campaigns" [level=1] [ref=e570]
+          - paragraph [ref=e571]: Organise your codes into folders for easy management.
+        - button "New campaign" [active] [ref=e572] [cursor=pointer]:
+          - img [ref=e573]
+          - text: New campaign
+      - generic [ref=e623]:
+        - generic [ref=e624]: New campaign
+        - generic [ref=e625]:
+          - generic [ref=e626]:
+            - generic [ref=e627]: Name
+            - textbox "Name" [ref=e628]:
+              - /placeholder: Campaign name
+          - generic [ref=e629]:
+            - generic [ref=e630]: Color
+            - generic [ref=e631]:
+              - button [ref=e632] [cursor=pointer]
+              - button [ref=e633] [cursor=pointer]
+              - button [ref=e634] [cursor=pointer]
+              - button [ref=e635] [cursor=pointer]
+              - button [ref=e636] [cursor=pointer]
+              - button [ref=e637] [cursor=pointer]
+              - button [ref=e638] [cursor=pointer]
+              - button [ref=e639] [cursor=pointer]
+        - generic [ref=e640]:
+          - button "Cancel" [ref=e641] [cursor=pointer]
+          - button "Create" [disabled]
+      - generic [ref=e574]:
+        - generic [ref=e575]:
+          - generic [ref=e576]:
+            - img [ref=e578]
+            - generic [ref=e579]:
+              - button "Rename" [ref=e580] [cursor=pointer]:
+                - img [ref=e581]
+              - button "Delete" [ref=e582] [cursor=pointer]:
+                - img [ref=e583]
+          - generic [ref=e584]: Event Posters
+          - generic [ref=e585]:
+            - generic [ref=e586]:
+              - img [ref=e587]
+              - text: 1 code
+            - generic [ref=e588]:
+              - img [ref=e589]
+              - text: 151 scans
+          - link "View codes" [ref=e590] [cursor=pointer]:
+            - /url: /app/qr-codes?campaign=3
+        - generic [ref=e591]:
+          - generic [ref=e592]:
+            - img [ref=e594]
+            - generic [ref=e595]:
+              - button "Rename" [ref=e596] [cursor=pointer]:
+                - img [ref=e597]
+              - button "Delete" [ref=e598] [cursor=pointer]:
+                - img [ref=e599]
+          - generic [ref=e600]: Business Cards
+          - generic [ref=e601]:
+            - generic [ref=e602]:
+              - img [ref=e603]
+              - text: 2 codes
+            - generic [ref=e604]:
+              - img [ref=e605]
+              - text: 148 scans
+          - link "View codes" [ref=e606] [cursor=pointer]:
+            - /url: /app/qr-codes?campaign=2
+        - generic [ref=e607]:
+          - generic [ref=e608]:
+            - img [ref=e610]
+            - generic [ref=e611]:
+              - button "Rename" [ref=e612] [cursor=pointer]:
+                - img [ref=e613]
+              - button "Delete" [ref=e614] [cursor=pointer]:
+                - img [ref=e615]
+          - generic [ref=e616]: Spring Menu 2025
+          - generic [ref=e617]:
+            - generic [ref=e618]:
+              - img [ref=e619]
+              - text: 2 codes
+            - generic [ref=e620]:
+              - img [ref=e621]
+              - text: 306 scans
+          - link "View codes" [ref=e622] [cursor=pointer]:
+            - /url: /app/qr-codes?campaign=1
+  - generic [ref=e25]: Campaigns · QR Genie

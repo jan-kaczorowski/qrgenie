@@ -1,0 +1,48 @@
+<style>
+  .pdf-card {
+    background: white;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .pdf-header {
+    background: var(--gradient-brand);
+    padding: 32px 24px 24px;
+    color: white;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .pdf-icon { font-size: 40px; }
+  .pdf-header h1 { font-size: 20px; font-weight: 700; margin: 0; color: white; }
+  .pdf-body { padding: 20px; }
+  .pdf-desc { font-size: 15px; color: var(--fg-2); line-height: 1.6; margin-bottom: 20px; }
+  .pdf-download {
+    display: block;
+    background: var(--gradient-brand);
+    color: white; text-align: center;
+    padding: 14px;
+    border-radius: var(--r-lg);
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+  }
+  .pdf-open {
+    display: block; margin-top: 10px;
+    text-align: center; font-size: 14px;
+    color: var(--brand-blue); text-decoration: none;
+  }
+</style>
+
+<div class="pdf-card">
+  <div class="pdf-header">
+    <div class="pdf-icon">📄</div>
+    <h1><%= @data[:title] || @landing_page.title %></h1>
+  </div>
+  <div class="pdf-body">
+    <% if @data[:description].present? %>
+      <div class="pdf-desc"><%= @data[:description] %></div>
+    <% end %>
+    <% if @data[:file_url].present? %>
+      <a href="<%= @data[:file_url] %>" class="pdf-download" download>⬇ Download PDF</a>
+      <a href="<%= @data[:file_url] %>" class="pdf-open" target="_blank">Open in browser →</a>
+    <% end %>
+  </div>
+</div>

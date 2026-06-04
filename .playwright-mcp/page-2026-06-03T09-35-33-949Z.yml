@@ -1,0 +1,148 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "QR Genie QR Genie" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "QR Genie" [ref=e6]
+        - generic [ref=e7]: QR Genie
+      - navigation [ref=e8]:
+        - link "Generator" [ref=e9] [cursor=pointer]:
+          - /url: /qr-code-generator
+        - link "Features" [ref=e10] [cursor=pointer]:
+          - /url: /#features
+        - link "Solutions" [ref=e11] [cursor=pointer]:
+          - /url: /use-cases/restaurants
+        - link "Pricing" [ref=e12] [cursor=pointer]:
+          - /url: /pricing
+        - link "Resources" [ref=e13] [cursor=pointer]:
+          - /url: /static-vs-dynamic-qr
+      - generic [ref=e14]:
+        - link "Log in" [ref=e15] [cursor=pointer]:
+          - /url: /login
+        - link "Create QR code" [ref=e16] [cursor=pointer]:
+          - /url: /qr-code-generator
+          - text: Create QR code
+          - img [ref=e17]
+  - generic [ref=e633]:
+    - generic:
+      - img
+    - generic [ref=e635]:
+      - generic [ref=e636]: The honest dynamic QR policy
+      - heading "What happens to my QR codes if I cancel?" [level=1] [ref=e638]
+      - paragraph [ref=e639]: The biggest fear with dynamic QR codes is that they die when a subscription ends. We answer it in plain language — on the page, not in the fine print.
+  - generic [ref=e641]:
+    - generic [ref=e642]:
+      - generic [ref=e643]:
+        - img [ref=e645]
+        - generic [ref=e646]:
+          - generic [ref=e647]: Static codes never expire
+          - generic [ref=e648]: A static QR code encodes your content directly into its pattern. It is mathematically complete and belongs to you — no server, no subscription, no expiry. It will scan in 50 years from the same printed paper.
+      - generic [ref=e649]:
+        - img [ref=e651]
+        - generic [ref=e652]:
+          - generic [ref=e653]: Dynamic codes enter safe mode, not the bin
+          - generic [ref=e654]: When you cancel, your dynamic codes are not deleted. They switch to safe mode — they keep redirecting to the last destination you set. Editing, analytics, and scheduling are paused. You can reactivate any time.
+      - generic [ref=e655]:
+        - img [ref=e657]
+        - generic [ref=e658]:
+          - generic [ref=e659]: Export everything, any time
+          - generic [ref=e660]: Download your QR code images (PNG, SVG), your destination history, and your scan analytics as CSV at any point — before you cancel or after. No data hostage, ever.
+    - generic [ref=e663]:
+      - generic [ref=e664]:
+        - img [ref=e666]
+        - heading "Lifetime redirect lock — €49 once" [level=3] [ref=e667]
+        - paragraph [ref=e668]: For printed materials that must never go stale — packaging, outdoor signage, high-value assets. Pay once per code to guarantee the redirect works forever, independent of your subscription. The code is yours.
+        - generic [ref=e669]:
+          - generic [ref=e670]:
+            - img [ref=e671]
+            - text: Redirect guaranteed forever, subscription-independent
+          - generic [ref=e672]:
+            - img [ref=e673]
+            - text: Full scan history preserved
+          - generic [ref=e674]:
+            - img [ref=e675]
+            - text: Code image always downloadable
+          - generic [ref=e676]:
+            - img [ref=e677]
+            - text: Can be re-activated to full dynamic mode at any time
+      - generic [ref=e678]:
+        - generic [ref=e679]: €49
+        - generic [ref=e680]: one-time per code
+        - link "Lock a redirect" [ref=e681] [cursor=pointer]:
+          - /url: /signup
+  - generic [ref=e683]:
+    - generic [ref=e684]: Our commitment
+    - heading "In plain language" [level=2] [ref=e686]
+    - generic [ref=e687]:
+      - generic [ref=e688]:
+        - generic [ref=e689]: We will never delete a code you created
+        - paragraph [ref=e690]: Your codes — static or dynamic — are not deleted on cancellation. They are archived and stay in your account.
+      - generic [ref=e691]:
+        - generic [ref=e692]: We will never silently break a redirect
+        - paragraph [ref=e693]: Safe mode means a code keeps pointing to its last destination. No one will scan your code and hit a dead page.
+      - generic [ref=e694]:
+        - generic [ref=e695]: We will always let you export your data
+        - paragraph [ref=e696]: Your images, destinations, and scan history belong to you. You can export them at any time, for free.
+      - generic [ref=e697]:
+        - generic [ref=e698]: We give you 30 days to reconsider
+        - paragraph [ref=e699]: If you cancel and then change your mind, reactivating restores all your codes and history instantly.
+  - generic [ref=e701]:
+    - heading "QR codes that stay yours." [level=2] [ref=e702]
+    - paragraph [ref=e703]: No surprise expiry. No locked data. No reprint nightmares. Start free.
+    - generic [ref=e704]:
+      - link "Create free QR code" [ref=e705] [cursor=pointer]:
+        - /url: /qr-code-generator
+        - text: Create free QR code
+        - img [ref=e706]
+      - link "See pricing" [ref=e707] [cursor=pointer]:
+        - /url: /pricing
+  - contentinfo [ref=e595]:
+    - generic [ref=e596]:
+      - generic [ref=e597]:
+        - generic [ref=e598]:
+          - generic [ref=e599]:
+            - img "QR Genie" [ref=e600]
+            - generic [ref=e601]: QR Genie
+          - paragraph [ref=e602]: QR codes that keep working — dynamic codes, hosted pages, and honest analytics for real-world business.
+        - generic [ref=e603]:
+          - generic [ref=e604]: Product
+          - link "Generator" [ref=e605] [cursor=pointer]:
+            - /url: /qr-code-generator
+          - link "Dynamic codes" [ref=e606] [cursor=pointer]:
+            - /url: /static-vs-dynamic-qr
+          - link "Landing pages" [ref=e607] [cursor=pointer]:
+            - /url: /#features
+          - link "Analytics" [ref=e608] [cursor=pointer]:
+            - /url: /#analytics
+          - link "Pricing" [ref=e609] [cursor=pointer]:
+            - /url: /pricing
+        - generic [ref=e610]:
+          - generic [ref=e611]: QR types
+          - link "URL" [ref=e612] [cursor=pointer]:
+            - /url: /qr-code-generator/url
+          - link "Menu" [ref=e613] [cursor=pointer]:
+            - /url: /qr-code-generator/menu
+          - link "vCard" [ref=e614] [cursor=pointer]:
+            - /url: /qr-code-generator/vcard
+          - link "Payment" [ref=e615] [cursor=pointer]:
+            - /url: /qr-code-generator/payment
+          - link "Event" [ref=e616] [cursor=pointer]:
+            - /url: /qr-code-generator/event
+        - generic [ref=e617]:
+          - generic [ref=e618]: Company
+          - generic [ref=e619] [cursor=pointer]: About
+          - link "Cancellation policy" [ref=e620] [cursor=pointer]:
+            - /url: /what-happens-if-i-cancel
+          - generic [ref=e621] [cursor=pointer]: GDPR & privacy
+          - generic [ref=e622] [cursor=pointer]: Contact
+        - generic [ref=e623]:
+          - generic [ref=e624]: Resources
+          - link "Static vs dynamic" [ref=e625] [cursor=pointer]:
+            - /url: /static-vs-dynamic-qr
+          - generic [ref=e626] [cursor=pointer]: Help center
+          - generic [ref=e627] [cursor=pointer]: Print guide
+          - generic [ref=e628] [cursor=pointer]: Status
+      - generic [ref=e629]:
+        - generic [ref=e630]: © 2025 QR Genie. All rights reserved.
+        - generic [ref=e631]: Create once. Change anytime. Never lose control.
+  - generic [ref=e632]: What happens if I cancel? — QR Genie

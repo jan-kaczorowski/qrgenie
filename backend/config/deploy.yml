@@ -1,0 +1,73 @@
+# QR Genie — Kamal deploy config.
+# Mirrors the existing fleet (zdrofit_booker / turbosinatra): single web server,
+# AWS ECR registry, SQLite on a persistent volume, Solid Queue inside Puma.
+#
+# Operational pending only: SSH access to the server + a DNS A record for `host`.
+# Run from the backend/ directory:  bin/kamal setup  (then  bin/kamal deploy).
+
+service: qrgenie
+
+# Image name in the registry.
+image: jan-kaczorowski/qrgenie
+
+# Deploy to these servers (same host as the rest of the fleet).
+servers:
+  web:
+    - 157.180.0.57
+
+# SSL via Let's Encrypt; terminate at the kamal-proxy. Point this DNS A record
+# at the server before `kamal setup`.
+proxy:
+  ssl: true
+  host: qrgenie.redsphinx.pl
+  app_port: 80
+  healthcheck:
+    path: /up
+    interval: 10
+    timeout: 10
+
+# AWS ECR registry (same as the fleet). Password via short-lived ECR token.
+registry:
+  server: 546620766310.dkr.ecr.eu-west-1.amazonaws.com
+  username: AWS
+  password: <%= %x[AWS_PROFILE=privr aws ecr get-login-password --region eu-west-1].strip %>
+
+# Inject ENV (secrets come from .kamal/secrets).
+env:
+  secret:
+    - RAILS_MASTER_KEY
+  clear:
+    # Run the Solid Queue Supervisor inside Puma (single-server setup).
+    SOLID_QUEUE_IN_PUMA: true
+    # Serve the built SPA + fingerprinted assets from public/ (Thruster also serves these).
+    RAILS_SERVE_STATIC_FILES: true
+    PORT: 80
+    HOST: qrgenie.redsphinx.pl
+    # WEB_CONCURRENCY: 2
+    # JOB_CONCURRENCY: 3
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"
+
+# Persistent volume for the SQLite databases + any local Active Storage files.
+volumes:
+  - "qrgenie_storage:/rails/storage"
+
+# Bridge the SPA's fingerprinted (immutable) bundle between versions so in-flight
+# requests for old hashed chunks don't 404 during a rolling deploy.
+asset_path: /rails/public/_app
+
+# Image builder. Build context is the REPO ROOT so the Dockerfile can compile
+# both the Svelte frontend and the Rails backend in one image.
+builder:
+  arch: amd64
+  context: ..
+  dockerfile: backend/Dockerfile
+
+# Same SSH setup as the rest of the fleet.
+ssh:
+  user: root
+  keys: [ "~/.ssh/id_rsa" ]

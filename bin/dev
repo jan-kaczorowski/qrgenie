@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Run QR Genie locally: Rails API on :3000 + SvelteKit (SPA, proxies API) on :5173.
+# Open http://localhost:5173
+set -e
+cd "$(dirname "$0")/.."
+
+if ! command -v overmind >/dev/null 2>&1 && ! command -v foreman >/dev/null 2>&1; then
+  echo "Starting backend (:3000) and frontend (:5173) without a process manager."
+  echo "Tip: install 'overmind' or 'foreman' to manage both with Procfile.dev."
+  trap 'kill 0' EXIT
+  ( cd backend && bin/rails server -p 3000 ) &
+  ( cd frontend && bun run dev --port 5173 ) &
+  wait
+else
+  if command -v overmind >/dev/null 2>&1; then
+    exec overmind start -f Procfile.dev
+  else
+    exec foreman start -f Procfile.dev
+  fi
+fi

@@ -1,0 +1,216 @@
+- generic [ref=e2]:
+  - generic [ref=e26]:
+    - complementary [ref=e27]:
+      - link "QR Genie" [ref=e28] [cursor=pointer]:
+        - /url: /app
+        - img [ref=e30]
+        - generic [ref=e31]: QR Genie
+      - navigation [ref=e33]:
+        - link "Dashboard" [ref=e34] [cursor=pointer]:
+          - /url: /app
+          - img [ref=e35]
+          - generic [ref=e36]: Dashboard
+        - link "Create" [ref=e37] [cursor=pointer]:
+          - /url: /app/create
+          - img [ref=e38]
+          - generic [ref=e39]: Create
+        - link "QR Codes" [ref=e40] [cursor=pointer]:
+          - /url: /app/qr-codes
+          - img [ref=e41]
+          - generic [ref=e42]: QR Codes
+        - link "Campaigns" [ref=e43] [cursor=pointer]:
+          - /url: /app/campaigns
+          - img [ref=e44]
+          - generic [ref=e45]: Campaigns
+        - link "Landing Pages" [ref=e46] [cursor=pointer]:
+          - /url: /app/landing-pages
+          - img [ref=e47]
+          - generic [ref=e48]: Landing Pages
+        - link "Analytics" [ref=e49] [cursor=pointer]:
+          - /url: /app/analytics
+          - img [ref=e50]
+          - generic [ref=e51]: Analytics
+        - link "Settings" [ref=e52] [cursor=pointer]:
+          - /url: /app/settings
+          - img [ref=e53]
+          - generic [ref=e54]: Settings
+        - link "Billing" [ref=e55] [cursor=pointer]:
+          - /url: /app/billing
+          - img [ref=e56]
+          - generic [ref=e57]: Billing
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]: D
+          - generic [ref=e61]:
+            - generic [ref=e62]: Demo Studio
+            - generic [ref=e63]: business plan
+        - button "Log out" [ref=e64] [cursor=pointer]:
+          - img [ref=e65]
+    - main [ref=e66]:
+      - generic [ref=e394]:
+        - generic [ref=e395]:
+          - heading "QR Codes" [level=1] [ref=e396]
+          - paragraph [ref=e397]: 7 total codes
+        - link "New code" [ref=e398] [cursor=pointer]:
+          - /url: /app/create
+          - img [ref=e399]
+          - text: New code
+      - generic [ref=e400]:
+        - generic [ref=e401]:
+          - img [ref=e402]
+          - searchbox "Search codes…" [ref=e403]
+        - combobox [ref=e404] [cursor=pointer]:
+          - option "All types" [selected]
+          - option "url"
+          - option "pdf"
+          - option "menu"
+          - option "vcard"
+          - option "wifi"
+          - option "whatsapp"
+          - option "event"
+          - option "links"
+          - option "payment"
+          - option "text"
+        - combobox [ref=e405] [cursor=pointer]:
+          - option "All modes" [selected]
+          - option "Static"
+          - option "Dynamic"
+        - combobox [ref=e406] [cursor=pointer]:
+          - option "All campaigns" [selected]
+          - option "Event Posters"
+          - option "Business Cards"
+          - option "Spring Menu 2025"
+      - generic [ref=e407]:
+        - generic [ref=e408]:
+          - generic [ref=e409]: Code
+          - generic [ref=e410]: Type / Mode
+          - generic [ref=e411]: Scans
+          - generic [ref=e412]: Status
+          - generic [ref=e413]: Actions
+        - generic [ref=e414]:
+          - link "Invoice QR Payment Invoice QR Payment" [ref=e415] [cursor=pointer]:
+            - /url: /app/qr-codes/7
+            - img "Invoice QR Payment" [ref=e417]
+            - generic [ref=e419]: Invoice QR Payment
+          - generic [ref=e420]: payment
+          - generic [ref=e421]: "0"
+          - generic [ref=e422]: Static
+          - generic [ref=e423]:
+            - button "Download" [ref=e425] [cursor=pointer]:
+              - img [ref=e426]
+              - img [ref=e427]
+            - button "Duplicate" [ref=e428] [cursor=pointer]:
+              - img [ref=e429]
+            - button "Delete" [ref=e430] [cursor=pointer]:
+              - img [ref=e431]
+        - generic [ref=e432]:
+          - link "Spring Launch Event Spring Launch Event https://qrgenie.io/rsvp-2025-finalh" [ref=e433] [cursor=pointer]:
+            - /url: /app/qr-codes/6
+            - img "Spring Launch Event" [ref=e435]
+            - generic [ref=e436]:
+              - generic [ref=e437]: Spring Launch Event
+              - generic [ref=e438]: https://qrgenie.io/rsvp-2025-finalh
+          - generic [ref=e439]: event
+          - generic [ref=e440]: "151"
+          - generic [ref=e441]: Live
+          - generic [ref=e442]:
+            - button "Download" [ref=e444] [cursor=pointer]:
+              - img [ref=e445]
+              - img [ref=e446]
+            - button "Pause" [ref=e447] [cursor=pointer]:
+              - img [ref=e448]
+            - button "Duplicate" [ref=e449] [cursor=pointer]:
+              - img [ref=e450]
+            - button "Delete" [ref=e451] [cursor=pointer]:
+              - img [ref=e452]
+        - generic [ref=e453]:
+          - link "WhatsApp Contact WhatsApp Contact" [ref=e454] [cursor=pointer]:
+            - /url: /app/qr-codes/5
+            - img "WhatsApp Contact" [ref=e456]
+            - generic [ref=e458]: WhatsApp Contact
+          - generic [ref=e459]: whatsapp
+          - generic [ref=e460]: "0"
+          - generic [ref=e461]: Static
+          - generic [ref=e462]:
+            - button "Download" [ref=e464] [cursor=pointer]:
+              - img [ref=e465]
+              - img [ref=e466]
+            - button "Duplicate" [ref=e467] [cursor=pointer]:
+              - img [ref=e468]
+            - button "Delete" [ref=e469] [cursor=pointer]:
+              - img [ref=e470]
+        - generic [ref=e471]:
+          - link "Office WiFi Office WiFi" [ref=e472] [cursor=pointer]:
+            - /url: /app/qr-codes/4
+            - img "Office WiFi" [ref=e474]
+            - generic [ref=e476]: Office WiFi
+          - generic [ref=e477]: wifi
+          - generic [ref=e478]: "0"
+          - generic [ref=e479]: Static
+          - generic [ref=e480]:
+            - button "Download" [ref=e482] [cursor=pointer]:
+              - img [ref=e483]
+              - img [ref=e484]
+            - button "Duplicate" [ref=e485] [cursor=pointer]:
+              - img [ref=e486]
+            - button "Delete" [ref=e487] [cursor=pointer]:
+              - img [ref=e488]
+        - generic [ref=e489]:
+          - link "Marta Business Card Marta Business Card" [ref=e490] [cursor=pointer]:
+            - /url: /app/qr-codes/3
+            - img "Marta Business Card" [ref=e492]
+            - generic [ref=e494]: Marta Business Card
+          - generic [ref=e495]: vcard
+          - generic [ref=e496]: "148"
+          - generic [ref=e497]: Live
+          - generic [ref=e498]:
+            - button "Download" [ref=e500] [cursor=pointer]:
+              - img [ref=e501]
+              - img [ref=e502]
+            - button "Pause" [ref=e503] [cursor=pointer]:
+              - img [ref=e504]
+            - button "Duplicate" [ref=e505] [cursor=pointer]:
+              - img [ref=e506]
+            - button "Delete" [ref=e507] [cursor=pointer]:
+              - img [ref=e508]
+        - generic [ref=e509]:
+          - link "Spring Specials PDF Spring Specials PDF https://cafelumiere.pl/spring-specials.pdf" [ref=e510] [cursor=pointer]:
+            - /url: /app/qr-codes/2
+            - img "Spring Specials PDF" [ref=e512]
+            - generic [ref=e513]:
+              - generic [ref=e514]: Spring Specials PDF
+              - generic [ref=e515]: https://cafelumiere.pl/spring-specials.pdf
+          - generic [ref=e516]: pdf
+          - generic [ref=e517]: "158"
+          - generic [ref=e518]: Live
+          - generic [ref=e519]:
+            - button "Download" [ref=e521] [cursor=pointer]:
+              - img [ref=e522]
+              - img [ref=e523]
+            - button "Pause" [ref=e524] [cursor=pointer]:
+              - img [ref=e525]
+            - button "Duplicate" [ref=e526] [cursor=pointer]:
+              - img [ref=e527]
+            - button "Delete" [ref=e528] [cursor=pointer]:
+              - img [ref=e529]
+        - generic [ref=e530]:
+          - link "Café Lumière Menu Café Lumière Menu https://cafelumiere.pl/menu" [ref=e531] [cursor=pointer]:
+            - /url: /app/qr-codes/1
+            - img "Café Lumière Menu" [ref=e533]
+            - generic [ref=e534]:
+              - generic [ref=e535]: Café Lumière Menu
+              - generic [ref=e536]: https://cafelumiere.pl/menu
+          - generic [ref=e537]: menu
+          - generic [ref=e538]: "148"
+          - generic [ref=e539]: Live
+          - generic [ref=e540]:
+            - button "Download" [ref=e542] [cursor=pointer]:
+              - img [ref=e543]
+              - img [ref=e544]
+            - button "Pause" [ref=e545] [cursor=pointer]:
+              - img [ref=e546]
+            - button "Duplicate" [ref=e547] [cursor=pointer]:
+              - img [ref=e548]
+            - button "Delete" [ref=e549] [cursor=pointer]:
+              - img [ref=e550]
+  - generic [ref=e25]: QR Codes · QR Genie

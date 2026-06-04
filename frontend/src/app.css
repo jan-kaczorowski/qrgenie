@@ -1,0 +1,43 @@
+/* ============================================================
+   QR Genie — global stylesheet
+   Tailwind v4 + DaisyUI v5 for the app dashboard, plus the
+   hand-crafted FinTech-Studio design tokens + marketing CSS
+   ported verbatim from the approved design.
+   ============================================================ */
+@import 'tailwindcss';
+@plugin 'daisyui';
+
+/* Brand-tuned DaisyUI theme so dashboard components match the design palette. */
+@plugin 'daisyui/theme' {
+	name: 'qrgenie';
+	default: true;
+	prefersdark: false;
+	color-scheme: 'light';
+	--color-base-100: #ffffff;
+	--color-base-200: #f3f6fb;
+	--color-base-300: #e4eaf3;
+	--color-base-content: #030a17;
+	--color-primary: #0176e4;
+	--color-primary-content: #ffffff;
+	--color-secondary: #01b5b1;
+	--color-secondary-content: #ffffff;
+	--color-accent: #00d292;
+	--color-accent-content: #03210f;
+	--color-neutral: #0a1224;
+	--color-neutral-content: #f9f9fa;
+	--color-info: #0186d8;
+	--color-success: #00a471;
+	--color-warning: #c77a0a;
+	--color-error: #c8324b;
+	--radius-selector: 0.5rem;
+	--radius-field: 0.5rem;
+	--radius-box: 0.875rem;
+}
+
+/* Design tokens (CSS custom properties + semantic typography) and the
+   marketing component library. Imported after Tailwind so the design system
+   owns the marketing surface. */
+@import './lib/styles/tokens.css';
+@import './lib/styles/qrgenie.css';
+@import './lib/styles/app-shell.css';
+@import './lib/styles/responsive.css';
