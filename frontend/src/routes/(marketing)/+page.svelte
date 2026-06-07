@@ -24,6 +24,7 @@
 	import type { QrType, ModuleStyle } from '$types';
 	import QrBuilder from '$components/marketing/QrBuilder.svelte';
 	import { BRAND } from '$lib/config/brand';
+	import { PLANS, LIFETIME_LOCK_PRICE } from '$lib/config/plans';
 
 	// ---- FAQ state ----
 	const faqItems = [
@@ -362,7 +363,7 @@
 					Pay once to permanently guarantee a code's redirect — even if you cancel. Turn the
 					market's biggest fear into a printed code you can trust on packaging and signage.
 				</p>
-				<div class="lock-card__price"><b>€49</b><span>one-time, per code</span></div>
+				<div class="lock-card__price"><b>{LIFETIME_LOCK_PRICE}</b><span>one-time, per code</span></div>
 				<button class="btn btn-on-dark btn-lg" style="width:100%">Lock a redirect forever</button>
 			</div>
 		</div>
@@ -623,57 +624,29 @@
 			</p>
 		</div>
 		<div class="price-grid reveal">
-			<div class="price-card">
-				<div class="price-card__name">Free</div>
-				<div class="price-card__desc">For one-off codes and trying things out.</div>
-				<div class="price-card__price"><b>€0</b><span>/forever</span></div>
-				<a class="btn btn-secondary" href="/signup">Start free</a>
-				<ul class="price-feats">
-					<li><Check class="ic" /> Unlimited static codes</li>
-					<li><Check class="ic" /> PNG &amp; SVG export</li>
-					<li><Check class="ic" /> Basic customization</li>
-					<li><Check class="ic" /> 2 dynamic codes</li>
-				</ul>
-			</div>
-			<div class="price-card">
-				<div class="price-card__name">Starter</div>
-				<div class="price-card__desc">For freelancers and tiny businesses.</div>
-				<div class="price-card__price"><b>€7</b><span>/month</span></div>
-				<a class="btn btn-secondary" href="/signup">Choose Starter</a>
-				<ul class="price-feats">
-					<li><Check class="ic" /> 5 dynamic codes</li>
-					<li><Check class="ic" /> 1 hosted landing page</li>
-					<li><Check class="ic" /> Basic analytics</li>
-					<li><Check class="ic" /> Editable destinations</li>
-				</ul>
-			</div>
-			<div class="price-card is-featured">
-				<span class="price-badge">Most popular</span>
-				<div class="price-card__name">Business</div>
-				<div class="price-card__desc">For teams running real print campaigns.</div>
-				<div class="price-card__price"><b>€19</b><span>/month</span></div>
-				<a class="btn btn-gradient" href="/signup">Choose Business</a>
-				<ul class="price-feats">
-					<li><Check class="ic" /> 30 dynamic codes</li>
-					<li><Check class="ic" /> 10 landing pages</li>
-					<li><Check class="ic" /> Full analytics &amp; CSV</li>
-					<li><Check class="ic" /> Menu, vCard, payment pages</li>
-					<li><Check class="ic" /> Campaigns &amp; folders</li>
-				</ul>
-			</div>
-			<div class="price-card">
-				<div class="price-card__name">Agency</div>
-				<div class="price-card__desc">For studios managing many clients.</div>
-				<div class="price-card__price"><b>€49</b><span>/month</span></div>
-				<a class="btn btn-secondary" href="/signup">Choose Agency</a>
-				<ul class="price-feats">
-					<li><Check class="ic" /> 150 dynamic codes</li>
-					<li><Check class="ic" /> Client folders &amp; roles</li>
-					<li><Check class="ic" /> Branded PDF reports</li>
-					<li><Check class="ic" /> Custom domain</li>
-					<li><Check class="ic" /> Bulk CSV creation</li>
-				</ul>
-			</div>
+			{#each PLANS as plan}
+				<div class="price-card" class:is-featured={plan.featured}>
+					{#if plan.featured}
+						<span class="price-badge">Most popular</span>
+					{/if}
+					<div class="price-card__name">{plan.name}</div>
+					<div class="price-card__desc">{plan.desc}</div>
+					<div class="price-card__price"><b>{plan.price}</b><span>{plan.period}</span></div>
+					<a
+						class="btn"
+						class:btn-gradient={plan.featured}
+						class:btn-secondary={!plan.featured}
+						href="/signup"
+					>
+						{plan.id === 'free' ? 'Start free' : `Choose ${plan.name}`}
+					</a>
+					<ul class="price-feats">
+						{#each plan.features as feat}
+							<li><Check class="ic" /> {feat}</li>
+						{/each}
+					</ul>
+				</div>
+			{/each}
 		</div>
 	</div>
 </section>

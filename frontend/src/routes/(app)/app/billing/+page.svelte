@@ -1,84 +1,7 @@
 <script lang="ts">
 	import { authStore } from '$stores/auth.svelte';
 	import { Check } from '@lucide/svelte';
-	import type { Plan } from '$types';
-
-	const PLANS: {
-		id: Plan;
-		name: string;
-		price: string;
-		period: string;
-		desc: string;
-		featured: boolean;
-		features: string[];
-		cta: string;
-	}[] = [
-		{
-			id: 'free',
-			name: 'Free',
-			price: '$0',
-			period: '/ month',
-			desc: 'For individuals getting started.',
-			featured: false,
-			features: [
-				'5 static QR codes',
-				'Unlimited downloads (PNG/SVG/PDF)',
-				'Basic design customisation',
-				'Codes never expire'
-			],
-			cta: 'Current plan'
-		},
-		{
-			id: 'starter',
-			name: 'Starter',
-			price: '$9',
-			period: '/ month',
-			desc: 'For freelancers and small businesses.',
-			featured: false,
-			features: [
-				'25 dynamic QR codes',
-				'Scan analytics (30 days)',
-				'5 hosted landing pages',
-				'2 campaigns',
-				'CSV export'
-			],
-			cta: 'Upgrade to Starter'
-		},
-		{
-			id: 'business',
-			name: 'Business',
-			price: '$29',
-			period: '/ month',
-			desc: 'For growing teams with real print needs.',
-			featured: true,
-			features: [
-				'Unlimited dynamic QR codes',
-				'Scan analytics (90 days)',
-				'Unlimited landing pages',
-				'Unlimited campaigns',
-				'Lifetime redirect lock',
-				'Priority support'
-			],
-			cta: 'Upgrade to Business'
-		},
-		{
-			id: 'agency',
-			name: 'Agency',
-			price: '$79',
-			period: '/ month',
-			desc: 'For agencies managing multiple clients.',
-			featured: false,
-			features: [
-				'Everything in Business',
-				'Multiple workspaces',
-				'White-label domain',
-				'API access',
-				'Dedicated support',
-				'Custom SLA'
-			],
-			cta: 'Contact sales'
-		}
-	];
+	import { PLANS, LIFETIME_LOCK_PRICE } from '$lib/config/plans';
 
 	let currentPlan = $derived(authStore.user?.plan ?? 'free');
 </script>
@@ -120,7 +43,7 @@
 				disabled={plan.id === currentPlan}
 				style="width:100%;margin:16px 0"
 			>
-				{plan.id === currentPlan ? 'Current plan' : plan.cta}
+				{plan.id === currentPlan ? 'Current plan' : `Switch to ${plan.name}`}
 			</button>
 
 			<ul class="price-feats">
@@ -146,7 +69,7 @@
 	</div>
 	<div class="billing-trust__item">
 		<strong>Lifetime redirect lock</strong>
-		<span>One-time $19 per code. Guaranteed forever.</span>
+		<span>One-time {LIFETIME_LOCK_PRICE} per code. Guaranteed forever.</span>
 	</div>
 </div>
 

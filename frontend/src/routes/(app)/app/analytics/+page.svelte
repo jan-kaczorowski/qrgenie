@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { analytics } from '$api';
+	import { analytics, getToken } from '$api';
 	import { ApiError } from '$api';
 	import type { Analytics } from '$types';
 	import ErrorAlert from '$components/app/ErrorAlert.svelte';
@@ -51,7 +51,21 @@
 		return Monitor;
 	}
 
-	let csvUrl = $derived(analytics.csvUrl(range));
+	async function exportCsv() {
+		const res = await fetch(`/api/v1/analytics.csv?range=${range}`, {
+			headers: { Authorization: `Bearer ${getToken()}` }
+		});
+		if (!res.ok) return;
+		const blob = await res.blob();
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = `qr-genie-analytics-${range}.csv`;
+		document.body.appendChild(a);
+		a.click();
+		a.remove();
+		URL.revokeObjectURL(url);
+	}
 
 	function getMaxBar(): number {
 		if (data) return Math.max(...(data as Analytics).series.map((s: { scans: number }) => s.scans), 1);
@@ -77,10 +91,10 @@
 				</button>
 			{/each}
 		</div>
-		<a href={csvUrl} class="btn btn-secondary btn-sm" download>
+		<button class="btn btn-secondary btn-sm" onclick={exportCsv}>
 			<Download size={14} />
 			Export CSV
-		</a>
+		</button>
 	</div>
 </div>
 

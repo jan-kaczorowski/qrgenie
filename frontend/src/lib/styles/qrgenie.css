@@ -311,7 +311,11 @@ button { font-family: inherit; }
 /* ---------- Final CTA ---------- */
 .final { background: var(--bg-inverse); color: #fff; position: relative; overflow: hidden; }
 .final__inner { text-align: center; padding: 96px 0; position: relative; z-index: 1; }
-.final h2 { font-family: var(--font-display); font-weight: 400; font-size: 58px; line-height: 1.04; letter-spacing: -0.025em; margin: 0 auto 20px; max-width: 16ch; }
+.final h2 { font-family: var(--font-display); font-weight: 400; font-size: 58px; line-height: 1.04; letter-spacing: -0.025em; margin: 0 auto 20px; max-width: 16ch;
+  /* The global `h2 { color: var(--fg-1) }` would render this near-black on the
+     dark section. Fill it with a soft two-tone grey gradient instead. */
+  background: linear-gradient(180deg, #FFFFFF 0%, #9AA4B5 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
 .final h2 .g { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .final p { font-size: 18px; color: rgba(255,255,255,0.62); max-width: 48ch; margin: 0 auto 32px; }
 .final__row { display: flex; gap: 12px; justify-content: center; }

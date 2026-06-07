@@ -110,7 +110,8 @@
 		editTitle = page.title;
 		editData = { ...(page.data as Record<string, unknown>) };
 		editPublished = page.published;
-		editBoundCode = null;
+		const bound = qrList.find((c) => c.landing_page_id === page.id);
+		editBoundCode = bound ? bound.id : null;
 	}
 
 	async function saveEdit(page: LandingPage) {
@@ -123,6 +124,12 @@
 				published: editPublished
 			});
 			pages = pages.map((p) => (p.id === page.id ? updated : p));
+			if (editBoundCode !== null) {
+				await qrCodes.update(editBoundCode, { landing_page_id: page.id });
+				qrList = qrList.map((c) =>
+					c.id === editBoundCode ? { ...c, landing_page_id: page.id } : c
+				);
+			}
 			editingId = null;
 		} catch (e) {
 			actionError = e instanceof ApiError ? e.message : 'Save failed';

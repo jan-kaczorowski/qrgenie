@@ -1,7 +1,19 @@
 module Runtime
   class BaseController < ActionController::Base
     protect_from_forgery with: :null_session
-    helper BrandHelper
+
+    # Expose the configurable brand name/domain to the runtime views
+    # (/r paused page, /p hosted landing pages) without depending on a helper
+    # module being autoloaded in this api_only app.
+    helper_method :brand_name, :brand_domain
+
+    def brand_name
+      Rails.application.config.x.brand_name
+    end
+
+    def brand_domain
+      Rails.application.config.x.brand_domain
+    end
 
     private
 

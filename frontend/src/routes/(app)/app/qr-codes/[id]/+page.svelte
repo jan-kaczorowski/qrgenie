@@ -4,6 +4,7 @@
 	import { goto } from '$app/navigation';
 	import { qrCodes } from '$api';
 	import { ApiError } from '$api';
+	import { LIFETIME_LOCK_PRICE } from '$lib/config/plans';
 	import { downloadUrl } from '$qr/preview';
 	import type { QrCode, Analytics } from '$types';
 	import QrPreview from '$components/app/QrPreview.svelte';
@@ -247,7 +248,7 @@
 						<h4>Lifetime Redirect Lock</h4>
 						<p>Guarantee this code keeps redirecting forever — even if you cancel. A one-time add-on per code.</p>
 						<div class="lock-card__price">
-							<b>$19</b>
+							<b>{LIFETIME_LOCK_PRICE}</b>
 							<span>one-time per code</span>
 						</div>
 						<button class="btn btn-on-dark btn-sm" style="width:100%">
