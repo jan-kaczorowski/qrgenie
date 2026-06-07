@@ -130,3 +130,33 @@ Analytics = {
 - **links**: `{ title, links:[{ label, url }] }`
 - **payment**: `{ payee, iban, amount, currency, reference }`  → encodes EPC/SCT bank-transfer QR string
 - **text**: `{ text }`
+
+## Additions — file upload, data export (v1.1)
+
+### Landing-page PDF file (Active Storage)
+`LandingPage` has `has_one_attached :file`. Dev uses the Disk service; prod uses S3
+(`ACTIVE_STORAGE_SERVICE=amazon` + AWS env). Multipart, authed:
+
+| Method | Path | Body | Returns |
+|---|---|---|---|
+| PUT | `/api/v1/landing_pages/:id/file` | multipart `file=<pdf>` | `200` `{ data: LandingPage }` |
+| DELETE | `/api/v1/landing_pages/:id/file` | — | `200` `{ data: LandingPage }` |
+
+Validation: `application/pdf` only, max ~20 MB. `LandingPage` gains `file_url`
+(absolute, nullable) and `file_name` (nullable). The `/p/:slug` `pdf` template
+renders title + description + a "Download PDF" button → `file_url`.
+
+### Data export (GDPR "export anything")
+| Method | Path | Returns |
+|---|---|---|
+| GET | `/api/v1/export` | `200` `application/json`, `Content-Disposition: attachment; filename="qr-genie-export-<date>.json"` |
+
+Body: `{ exported_at, user:{email,name,plan}, campaigns:[...], landing_pages:[...],
+qr_codes:[{ ...flat fields incl slug, short_url, encoded_value, destination,
+scan_count, redirect_histories:[...] }] }`. Settings "Export my data" calls this
+with the JWT and triggers a blob download.
+
+### Campaign assignment at create
+No new endpoint — `POST /api/v1/qr_codes` already permits `campaign_id`. The
+`/app/create` flow adds a campaign `<select>` (from `GET /api/v1/campaigns`) and
+sends `campaign_id` in the create body.

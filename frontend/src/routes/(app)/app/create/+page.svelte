@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { qrCodes } from '$api';
+	import { onMount } from 'svelte';
+	import { qrCodes, campaigns } from '$api';
 	import { ApiError } from '$api';
-	import type { QrType, QrMode, ModuleStyle } from '$types';
+	import type { QrType, QrMode, ModuleStyle, Campaign } from '$types';
 	import QrBuilder from '$components/app/QrBuilder.svelte';
 	import ErrorAlert from '$components/app/ErrorAlert.svelte';
 	import { Save, Loader } from '@lucide/svelte';
@@ -13,9 +14,19 @@
 	let design = $state({ fg: 'gradient', style: 'square' as ModuleStyle, frame_label: 'SCAN ME', logo: false });
 	let name = $state('');
 	let destination = $state('');
+	let campaignId = $state<number | null>(null);
+	let campaignList = $state<Campaign[]>([]);
 
 	let saving = $state(false);
 	let error = $state('');
+
+	onMount(async () => {
+		try {
+			campaignList = await campaigns.list();
+		} catch {
+			// non-fatal — campaign select just stays empty
+		}
+	});
 
 	async function save() {
 		if (!name.trim()) {
@@ -31,7 +42,8 @@
 				mode,
 				content,
 				design,
-				...(mode === 'dynamic' && destination ? { destination } : {})
+				...(mode === 'dynamic' && destination ? { destination } : {}),
+				...(campaignId !== null ? { campaign_id: campaignId } : {})
 			};
 			const code = await qrCodes.create(body);
 			goto(`/app/qr-codes/${code.id}`);
@@ -73,6 +85,21 @@
 			placeholder="https://your-destination.com"
 			bind:value={destination}
 		/>
+	</div>
+{/if}
+
+{#if campaignList.length > 0}
+	<div class="create-campaign app-card">
+		<div class="create-campaign__label">Campaign <span class="create-campaign__opt">— optional</span></div>
+		<select
+			class="field__input"
+			bind:value={campaignId}
+		>
+			<option value={null}>No campaign</option>
+			{#each campaignList as c}
+				<option value={c.id}>{c.name}</option>
+			{/each}
+		</select>
 	</div>
 {/if}
 
@@ -119,5 +146,23 @@
 		font-size: 13px;
 		color: var(--fg-3);
 		margin: 0 0 12px;
+	}
+	.create-campaign {
+		padding: 18px 24px;
+		margin-bottom: 24px;
+	}
+	.create-campaign__label {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--fg-2);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		margin-bottom: 10px;
+	}
+	.create-campaign__opt {
+		text-transform: none;
+		letter-spacing: 0;
+		font-weight: 400;
+		color: var(--fg-4);
 	}
 </style>

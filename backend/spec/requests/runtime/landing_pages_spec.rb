@@ -61,6 +61,31 @@ RSpec.describe "Runtime Landing Pages", type: :request do
     end
   end
 
+  describe "GET /p/:slug (pdf template with attached file)" do
+    let!(:lp_pdf) do
+      create(:landing_page, user: user, template: "pdf",
+             title: "My Document",
+             data: { description: "A sample document" })
+    end
+
+    before do
+      # Attach a real PDF to test the Active Storage path in the view
+      lp_pdf.file.attach(
+        io: File.open(Rails.root.join("spec/fixtures/files/sample.pdf")),
+        filename: "sample.pdf",
+        content_type: "application/pdf"
+      )
+    end
+
+    it "renders the pdf page and shows a download link" do
+      get "/p/#{lp_pdf.slug}"
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("My Document")
+      expect(response.body).to include("Download PDF")
+      expect(response.body).to include("rails/active_storage")
+    end
+  end
+
   describe "GET /p/:slug (payment template)" do
     let!(:lp) do
       create(:landing_page, user: user, template: "payment",

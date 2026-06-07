@@ -3,6 +3,8 @@ class LandingPage < ApplicationRecord
   has_many :qr_codes, dependent: :nullify
   has_many :scans, through: :qr_codes
 
+  has_one_attached :file
+
   TEMPLATES = %w[menu vcard pdf event payment].freeze
 
   validates :slug, presence: true, uniqueness: true

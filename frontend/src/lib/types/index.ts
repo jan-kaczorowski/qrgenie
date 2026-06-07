@@ -81,6 +81,8 @@ export interface LandingPage {
 	data: Record<string, unknown>;
 	published: boolean;
 	public_url: string;
+	file_url?: string | null;
+	file_name?: string | null;
 	created_at: string;
 	updated_at: string;
 }

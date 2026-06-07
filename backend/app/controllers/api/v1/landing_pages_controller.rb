@@ -1,7 +1,7 @@
 module Api
   module V1
     class LandingPagesController < ApplicationController
-      before_action :set_landing_page, only: [:show, :update, :destroy]
+      before_action :set_landing_page, only: [:show, :update, :destroy, :attach_file, :remove_file]
 
       def index
         pages = current_user.landing_pages.order(created_at: :desc)
@@ -32,6 +32,30 @@ module Api
       def destroy
         @landing_page.destroy
         head :no_content
+      end
+
+      def attach_file
+        uploaded = params[:file]
+
+        unless uploaded.present?
+          return render_error(["file param is required"], status: :unprocessable_entity)
+        end
+
+        unless uploaded.content_type == "application/pdf"
+          return render_error(["Only PDF files are accepted"], status: :unprocessable_entity)
+        end
+
+        if uploaded.size > 20.megabytes
+          return render_error(["File must be 20 MB or smaller"], status: :unprocessable_entity)
+        end
+
+        @landing_page.file.attach(uploaded)
+        render json: { data: serialize(@landing_page) }, status: :ok
+      end
+
+      def remove_file
+        @landing_page.file.purge if @landing_page.file.attached?
+        render json: { data: serialize(@landing_page) }, status: :ok
       end
 
       private

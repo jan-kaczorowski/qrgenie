@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { authStore } from '$stores/auth.svelte';
 	import { auth } from '$api';
-	import { ApiError } from '$api';
+	import { ApiError, getToken } from '$api';
 	import ErrorAlert from '$components/app/ErrorAlert.svelte';
 	import { Save, Loader, Download, User, Building } from '@lucide/svelte';
 
@@ -34,12 +34,27 @@
 		}
 	}
 
-	function exportData() {
-		// UI only – triggers a download of an empty CSV to show intent
-		const a = document.createElement('a');
-		a.href = '/api/v1/analytics.csv?range=90d';
-		a.download = 'qrgenie-export.csv';
-		a.click();
+	let exporting = $state(false);
+
+	async function exportData() {
+		exporting = true;
+		try {
+			const res = await fetch('/api/v1/export', {
+				headers: { Authorization: `Bearer ${getToken()}` }
+			});
+			if (!res.ok) return;
+			const blob = await res.blob();
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = `qr-genie-export-${new Date().toISOString().slice(0, 10)}.json`;
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			URL.revokeObjectURL(url);
+		} finally {
+			exporting = false;
+		}
 	}
 
 	let planLabel = $derived(
@@ -123,11 +138,16 @@
 		</div>
 		<div class="settings-card__body">
 			<p style="font-size:14px;color:var(--fg-2);margin:0 0 14px;line-height:1.5">
-				Download a CSV export of all your scan analytics. Includes dates, countries, device types, and scan counts.
+				Download a full JSON export of your account data — campaigns, QR codes, landing pages, and scan history. Required for GDPR data portability.
 			</p>
-			<button class="btn btn-secondary btn-sm" onclick={exportData}>
-				<Download size={14} />
-				Export my data
+			<button class="btn btn-secondary btn-sm" onclick={exportData} disabled={exporting}>
+				{#if exporting}
+					<Loader size={14} class="spin" />
+					Exporting…
+				{:else}
+					<Download size={14} />
+					Export my data
+				{/if}
 			</button>
 		</div>
 	</div>

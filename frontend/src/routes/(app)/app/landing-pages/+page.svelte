@@ -21,8 +21,12 @@
 		Check,
 		Loader,
 		ChevronDown,
-		ChevronUp
+		ChevronUp,
+		Upload,
+		Download,
+		AlertCircle
 	} from '@lucide/svelte';
+	import { landingPages as lp } from '$api';
 
 	const TEMPLATES: { id: LandingTemplate; label: string; icon: typeof FileText; desc: string }[] = [
 		{ id: 'menu', label: 'Restaurant menu', icon: Utensils, desc: 'Sections + items with prices' },
@@ -174,6 +178,50 @@
 	function getStr(key: string): string {
 		return String(editData[key] ?? '');
 	}
+
+	// PDF file upload state — keyed by landing page id
+	let fileUploading = $state<Set<number>>(new Set());
+	let fileError = $state<Record<number, string>>({});
+
+	async function uploadPdf(page: LandingPage, file: File) {
+		if (!page.id) return;
+		fileUploading = new Set([...fileUploading, page.id]);
+		fileError = { ...fileError, [page.id]: '' };
+		try {
+			const updated = await lp.uploadFile(page.id, file);
+			pages = pages.map((p) => (p.id === updated.id ? updated : p));
+			// Also update in-edit state if we're editing this page
+			if (editingId === page.id) {
+				// reflect new file info without closing the editor
+			}
+		} catch (e) {
+			fileError = { ...fileError, [page.id]: e instanceof Error ? e.message : 'Upload failed' };
+		} finally {
+			fileUploading = new Set([...fileUploading].filter((id) => id !== page.id));
+		}
+	}
+
+	async function removePdf(page: LandingPage) {
+		if (!page.id) return;
+		fileUploading = new Set([...fileUploading, page.id]);
+		fileError = { ...fileError, [page.id]: '' };
+		try {
+			const updated = await lp.removeFile(page.id);
+			pages = pages.map((p) => (p.id === updated.id ? updated : p));
+		} catch (e) {
+			fileError = { ...fileError, [page.id]: e instanceof Error ? e.message : 'Remove failed' };
+		} finally {
+			fileUploading = new Set([...fileUploading].filter((id) => id !== page.id));
+		}
+	}
+
+	function onPdfFileChange(page: LandingPage, e: Event) {
+		const input = e.currentTarget as HTMLInputElement;
+		const file = input.files?.[0];
+		if (file) uploadPdf(page, file);
+		// Reset input so same file can be re-selected after removal
+		input.value = '';
+	}
 </script>
 
 <div class="app-topbar">
@@ -297,8 +345,61 @@
 							{:else if page.template === 'pdf'}
 								<div class="field"><label class="field__label">Document title</label>
 									<input class="field__input" type="text" value={getStr('title')} oninput={(e) => setDataField('title', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">PDF URL</label>
-									<input class="field__input" type="url" placeholder="https://…/doc.pdf" value={getStr('file_url')} oninput={(e) => setDataField('file_url', e.currentTarget.value)} /></div>
+								<!-- PDF upload — only available after the page is saved (has an id) -->
+								{#if page.id}
+									<div class="pdf-upload-block">
+										<div class="pdf-upload-block__label">
+											<Upload size={13} />
+											PDF file
+										</div>
+										{#if page.file_name && page.file_url}
+											<div class="pdf-file-row">
+												<FileText size={15} class="pdf-file-icon" />
+												<span class="pdf-file-name">{page.file_name}</span>
+												<a href={page.file_url} target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="margin-left:auto">
+													<Download size={13} />
+													Download
+												</a>
+												<button
+													class="btn btn-secondary btn-sm"
+													onclick={() => removePdf(page)}
+													disabled={fileUploading.has(page.id)}
+												>
+													{#if fileUploading.has(page.id)}<Loader size={13} class="spin" />{:else}<X size={13} />{/if}
+													Remove
+												</button>
+											</div>
+										{:else}
+											<label class="pdf-upload-zone" class:is-busy={fileUploading.has(page.id)}>
+												{#if fileUploading.has(page.id)}
+													<Loader size={20} class="spin" />
+													<span>Uploading…</span>
+												{:else}
+													<Upload size={20} />
+													<span>Click to upload PDF</span>
+													<span class="pdf-upload-hint">Max 20 MB · application/pdf</span>
+												{/if}
+												<input
+													type="file"
+													accept="application/pdf"
+													style="display:none"
+													onchange={(e) => onPdfFileChange(page, e)}
+												/>
+											</label>
+										{/if}
+										{#if fileError[page.id]}
+											<div class="pdf-error">
+												<AlertCircle size={13} />
+												{fileError[page.id]}
+											</div>
+										{/if}
+									</div>
+								{:else}
+									<div class="pdf-unsaved-hint">
+										<AlertCircle size={13} />
+										Save the page first, then you can upload a PDF file.
+									</div>
+								{/if}
 							{:else if page.template === 'event'}
 								<div class="field"><label class="field__label">Event title</label>
 									<input class="field__input" type="text" value={getStr('title')} oninput={(e) => setDataField('title', e.currentTarget.value)} /></div>
@@ -643,5 +744,96 @@
 	}
 	@keyframes spin {
 		to { transform: rotate(360deg); }
+	}
+
+	/* PDF upload */
+	.pdf-upload-block {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+	.pdf-upload-block__label {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--fg-2);
+		letter-spacing: -0.005em;
+	}
+	.pdf-upload-zone {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		padding: 22px 16px;
+		border: 1.5px dashed var(--border-default);
+		border-radius: var(--r-md);
+		background: var(--bg-sunken);
+		cursor: pointer;
+		color: var(--fg-3);
+		font-size: 13.5px;
+		font-weight: 500;
+		transition: border-color 140ms, background 140ms;
+	}
+	.pdf-upload-zone:hover:not(.is-busy) {
+		border-color: var(--accent);
+		background: var(--accent-subtle);
+		color: var(--accent);
+	}
+	.pdf-upload-zone.is-busy {
+		cursor: wait;
+		opacity: 0.7;
+	}
+	.pdf-upload-hint {
+		font-size: 11.5px;
+		font-weight: 400;
+		color: var(--fg-4);
+	}
+	.pdf-file-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 12px;
+		background: var(--bg-sunken);
+		border: 1px solid var(--border-default);
+		border-radius: var(--r-md);
+		flex-wrap: wrap;
+	}
+	:global(.pdf-file-icon) {
+		color: var(--fg-3);
+		flex-shrink: 0;
+	}
+	.pdf-file-name {
+		font-size: 13px;
+		color: var(--fg-1);
+		font-family: var(--font-mono);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		flex: 1;
+		min-width: 0;
+	}
+	.pdf-error {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 13px;
+		color: var(--danger);
+		background: var(--danger-subtle);
+		border-radius: var(--r-sm);
+		padding: 8px 12px;
+	}
+	.pdf-unsaved-hint {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 13px;
+		color: var(--fg-3);
+		background: var(--bg-sunken);
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--r-sm);
+		padding: 10px 12px;
 	}
 </style>

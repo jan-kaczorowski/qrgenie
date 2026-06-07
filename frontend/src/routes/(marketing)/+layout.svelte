@@ -94,7 +94,8 @@
 				<div class="footer__col-title">Company</div>
 				<span class="footer__link">About</span>
 				<a class="footer__link" href="/what-happens-if-i-cancel">Cancellation policy</a>
-				<span class="footer__link">GDPR &amp; privacy</span>
+				<a class="footer__link" href="/privacy">Privacy</a>
+				<a class="footer__link" href="/gdpr">GDPR</a>
 				<span class="footer__link">Contact</span>
 			</div>
 			<div>

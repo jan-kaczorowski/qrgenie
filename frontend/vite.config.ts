@@ -9,11 +9,15 @@ const backend = process.env.BACKEND_URL || 'http://localhost:3000';
 export default defineConfig({
 	plugins: [tailwindcss(), sveltekit()],
 	server: {
+		// Anchored regex keys so only true backend runtime paths are proxied.
+		// A bare '/p' would also swallow SvelteKit routes like /privacy & /pricing,
+		// and '/r' would swallow /restaurants etc. — match the slug paths only.
 		proxy: {
-			'/api': { target: backend, changeOrigin: true },
-			'/r': { target: backend, changeOrigin: true },
-			'/p': { target: backend, changeOrigin: true },
-			'/up': { target: backend, changeOrigin: true }
+			'^/api/': { target: backend, changeOrigin: true },
+			'^/api$': { target: backend, changeOrigin: true },
+			'^/r/': { target: backend, changeOrigin: true },
+			'^/p/': { target: backend, changeOrigin: true },
+			'^/up$': { target: backend, changeOrigin: true }
 		}
 	},
 	test: {

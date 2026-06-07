@@ -40,9 +40,17 @@
     <% if @data[:description].present? %>
       <div class="pdf-desc"><%= @data[:description] %></div>
     <% end %>
-    <% if @data[:file_url].present? %>
-      <a href="<%= @data[:file_url] %>" class="pdf-download" download>⬇ Download PDF</a>
-      <a href="<%= @data[:file_url] %>" class="pdf-open" target="_blank">Open in browser →</a>
+    <%
+      # Prefer the Active Storage attachment; fall back to legacy data["file_url"]
+      if @landing_page.file.attached?
+        file_href = rails_blob_url(@landing_page.file, host: request.host_with_port)
+      elsif @data[:file_url].present?
+        file_href = @data[:file_url]
+      end
+    %>
+    <% if file_href.present? %>
+      <a href="<%= file_href %>" class="pdf-download" download>⬇ Download PDF</a>
+      <a href="<%= file_href %>" class="pdf-open" target="_blank">Open in browser →</a>
     <% end %>
   </div>
 </div>

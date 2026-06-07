@@ -68,6 +68,41 @@ RSpec.describe "QrCodes API", type: :request do
         params: { qr_code: { name: "", qr_type: "badtype", mode: "wrong" } }.to_json
       expect(response).to have_http_status(:unprocessable_entity)
     end
+
+    it "assigns the code to a campaign when campaign_id is provided" do
+      campaign = create(:campaign, user: user)
+      authed_post "/api/v1/qr_codes", user: user,
+        params: {
+          qr_code: {
+            name: "Campaign Code",
+            qr_type: "url",
+            mode: "dynamic",
+            destination: "https://example.com",
+            content: { url: "https://example.com" },
+            design: { fg: "gradient", style: "square" },
+            campaign_id: campaign.id
+          }
+        }.to_json
+
+      expect(response).to have_http_status(:created)
+      body = JSON.parse(response.body)
+      expect(body["data"]["campaign_id"].to_i).to eq(campaign.id)
+      new_qr = QrCode.find(body["data"]["id"])
+      expect(new_qr.campaign_id).to eq(campaign.id)
+    end
+
+    it "GET ?campaign_id=X filters correctly to only that campaign's codes" do
+      campaign = create(:campaign, user: user)
+      in_campaign  = create(:qr_code, user: user, campaign: campaign)
+      out_campaign = create(:qr_code, user: user)
+
+      authed_get "/api/v1/qr_codes?campaign_id=#{campaign.id}", user: user
+      body = JSON.parse(response.body)
+      ids = body["data"].map { |d| d["id"].to_i }
+      expect(ids).to include(in_campaign.id)
+      expect(ids).not_to include(out_campaign.id)
+      expect(ids).not_to include(qr.id)
+    end
   end
 
   describe "GET /api/v1/qr_codes/:id" do

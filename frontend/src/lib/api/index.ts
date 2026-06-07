@@ -1,6 +1,6 @@
 // Resource-oriented API surface. See docs/api.md.
 import type { Analytics, Campaign, LandingPage, QrCode, User } from '$types';
-import { request, setToken } from './client';
+import { request, setToken, getToken, ApiError } from './client';
 
 export * from './client';
 
@@ -46,7 +46,25 @@ export const landingPages = {
 		request<LandingPage>('landing_pages', { method: 'POST', body }),
 	update: (id: number | string, body: Partial<LandingPage>) =>
 		request<LandingPage>(`landing_pages/${id}`, { method: 'PATCH', body }),
-	destroy: (id: number | string) => request<void>(`landing_pages/${id}`, { method: 'DELETE' })
+	destroy: (id: number | string) => request<void>(`landing_pages/${id}`, { method: 'DELETE' }),
+	uploadFile: async (id: number | string, file: File): Promise<LandingPage> => {
+		const fd = new FormData();
+		fd.append('file', file);
+		const res = await fetch(`/api/v1/landing_pages/${id}/file`, {
+			method: 'PUT',
+			headers: { Authorization: `Bearer ${getToken()}` },
+			body: fd
+		});
+		if (!res.ok) throw new ApiError(res.status, ['Upload failed']);
+		return ((await res.json()) as { data: LandingPage }).data;
+	},
+	removeFile: async (id: number | string): Promise<LandingPage> => {
+		const res = await fetch(`/api/v1/landing_pages/${id}/file`, {
+			method: 'DELETE',
+			headers: { Authorization: `Bearer ${getToken()}` }
+		});
+		return ((await res.json()) as { data: LandingPage }).data;
+	}
 };
 
 export const analytics = {

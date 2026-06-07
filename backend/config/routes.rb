@@ -40,7 +40,15 @@ Rails.application.routes.draw do
       resources :campaigns
 
       # Landing pages
-      resources :landing_pages
+      resources :landing_pages do
+        member do
+          put    :file, action: :attach_file
+          delete :file, action: :remove_file
+        end
+      end
+
+      # Data export
+      get "export" => "exports#show"
 
       # Analytics — CSV must come FIRST so it isn't swallowed by the (.:format) catch-all
       get  "analytics.csv" => "analytics#csv", format: false, defaults: { format: :csv }
