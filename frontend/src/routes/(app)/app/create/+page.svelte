@@ -14,7 +14,7 @@
 	let design = $state({ fg: 'gradient', style: 'square' as ModuleStyle, frame_label: 'SCAN ME', logo: false });
 	let name = $state('');
 	let destination = $state('');
-	let campaignId = $state<number | null>(null);
+	let campaignId = $state<string | null>(null);
 	let campaignList = $state<Campaign[]>([]);
 
 	let saving = $state(false);

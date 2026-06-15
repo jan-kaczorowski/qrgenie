@@ -30,8 +30,8 @@
 	let filterType = $state('');
 	let filterMode = $state('');
 	let searchQ = $state('');
-	let openDownload = $state<number | null>(null);
-	let busyIds = $state<Set<number>>(new Set());
+	let openDownload = $state<string | null>(null);
+	let busyIds = $state<Set<string>>(new Set());
 
 	const QR_TYPES: QrType[] = ['url', 'pdf', 'menu', 'vcard', 'wifi', 'whatsapp', 'event', 'links', 'payment', 'text'];
 

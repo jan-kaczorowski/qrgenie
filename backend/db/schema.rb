@@ -11,17 +11,20 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.0].define(version: 2026_06_07_075711) do
-  create_table "active_storage_attachments", force: :cascade do |t|
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
+  create_table "active_storage_attachments", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
-    t.bigint "record_id", null: false
-    t.bigint "blob_id", null: false
+    t.uuid "record_id", null: false
+    t.uuid "blob_id", null: false
     t.datetime "created_at", null: false
     t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
     t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
   end
 
-  create_table "active_storage_blobs", force: :cascade do |t|
+  create_table "active_storage_blobs", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "key", null: false
     t.string "filename", null: false
     t.string "content_type"
@@ -33,22 +36,22 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_07_075711) do
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
   end
 
-  create_table "active_storage_variant_records", force: :cascade do |t|
-    t.bigint "blob_id", null: false
+  create_table "active_storage_variant_records", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "campaigns", force: :cascade do |t|
+  create_table "campaigns", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "name"
     t.string "color"
-    t.integer "user_id", null: false
+    t.uuid "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_campaigns_on_user_id"
   end
 
-  create_table "jwt_denylists", force: :cascade do |t|
+  create_table "jwt_denylists", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "jti"
     t.datetime "exp"
     t.datetime "created_at", null: false
@@ -56,8 +59,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_07_075711) do
     t.index ["jti"], name: "index_jwt_denylists_on_jti", unique: true
   end
 
-  create_table "landing_pages", force: :cascade do |t|
-    t.integer "user_id", null: false
+  create_table "landing_pages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
     t.string "slug", null: false
     t.string "template"
     t.string "title"
@@ -69,10 +72,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_07_075711) do
     t.index ["user_id"], name: "index_landing_pages_on_user_id"
   end
 
-  create_table "qr_codes", force: :cascade do |t|
-    t.integer "user_id", null: false
-    t.integer "campaign_id"
-    t.integer "landing_page_id"
+  create_table "qr_codes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.uuid "campaign_id"
+    t.uuid "landing_page_id"
     t.string "name"
     t.string "qr_type"
     t.string "mode"
@@ -95,8 +98,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_07_075711) do
     t.index ["user_id"], name: "index_qr_codes_on_user_id"
   end
 
-  create_table "redirect_histories", force: :cascade do |t|
-    t.integer "qr_code_id", null: false
+  create_table "redirect_histories", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "qr_code_id", null: false
     t.string "from_value"
     t.string "to_value"
     t.datetime "created_at", null: false
@@ -104,8 +107,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_07_075711) do
     t.index ["qr_code_id"], name: "index_redirect_histories_on_qr_code_id"
   end
 
-  create_table "scans", force: :cascade do |t|
-    t.integer "qr_code_id", null: false
+  create_table "scans", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "qr_code_id", null: false
     t.datetime "scanned_at"
     t.string "country"
     t.string "city"
@@ -117,7 +120,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_07_075711) do
     t.index ["qr_code_id"], name: "index_scans_on_qr_code_id"
   end
 
-  create_table "users", force: :cascade do |t|
+  create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
     t.string "name"

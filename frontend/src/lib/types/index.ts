@@ -3,7 +3,7 @@
 export type Plan = 'free' | 'starter' | 'business' | 'agency';
 
 export interface User {
-	id: number;
+	id: string;
 	email: string;
 	name: string;
 	plan: Plan;
@@ -34,14 +34,14 @@ export interface QrDesign {
 }
 
 export interface RedirectHistory {
-	id: number;
+	id: string;
 	from_value: string | null;
 	to_value: string;
 	created_at: string;
 }
 
 export interface QrCode {
-	id: number;
+	id: string;
 	slug: string;
 	name: string;
 	qr_type: QrType;
@@ -55,15 +55,15 @@ export interface QrCode {
 	scan_count: number;
 	last_scan_at: string | null;
 	redirect_locked: boolean;
-	campaign_id?: number | null;
-	landing_page_id?: number | null;
+	campaign_id?: string | null;
+	landing_page_id?: string | null;
 	created_at: string;
 	updated_at: string;
 	redirect_histories?: RedirectHistory[];
 }
 
 export interface Campaign {
-	id: number;
+	id: string;
 	name: string;
 	color: string;
 	qr_codes_count: number;
@@ -74,7 +74,7 @@ export interface Campaign {
 export type LandingTemplate = 'menu' | 'vcard' | 'pdf' | 'event' | 'payment';
 
 export interface LandingPage {
-	id: number;
+	id: string;
 	slug: string;
 	template: LandingTemplate;
 	title: string;
@@ -92,6 +92,6 @@ export interface Analytics {
 	series: { date: string; scans: number }[];
 	top_countries: { name: string; scans: number; pct: number }[];
 	devices: { type: 'mobile' | 'tablet' | 'desktop'; pct: number }[];
-	top_codes: { id: number; name: string; scans: number }[];
-	campaigns: { id: number; name: string; scans: number }[];
+	top_codes: { id: string; name: string; scans: number }[];
+	campaigns: { id: string; name: string; scans: number }[];
 }

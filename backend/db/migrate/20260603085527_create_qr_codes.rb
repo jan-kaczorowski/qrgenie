@@ -1,9 +1,9 @@
 class CreateQrCodes < ActiveRecord::Migration[8.0]
   def change
-    create_table :qr_codes do |t|
-      t.references :user, null: false, foreign_key: true
-      t.references :campaign, null: true, foreign_key: true
-      t.references :landing_page, null: true, foreign_key: { to_table: :landing_pages }
+    create_table :qr_codes, id: :uuid do |t|
+      t.references :user, null: false, foreign_key: true, type: :uuid
+      t.references :campaign, null: true, foreign_key: true, type: :uuid
+      t.references :landing_page, null: true, foreign_key: { to_table: :landing_pages }, type: :uuid
       t.string :name
       t.string :qr_type
       t.string :mode

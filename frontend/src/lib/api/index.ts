@@ -34,9 +34,9 @@ export const qrCodes = {
 export const campaigns = {
 	list: () => request<Campaign[]>('campaigns'),
 	create: (body: Partial<Campaign>) => request<Campaign>('campaigns', { method: 'POST', body }),
-	update: (id: number, body: Partial<Campaign>) =>
+	update: (id: number | string, body: Partial<Campaign>) =>
 		request<Campaign>(`campaigns/${id}`, { method: 'PATCH', body }),
-	destroy: (id: number) => request<void>(`campaigns/${id}`, { method: 'DELETE' })
+	destroy: (id: number | string) => request<void>(`campaigns/${id}`, { method: 'DELETE' })
 };
 
 export const landingPages = {

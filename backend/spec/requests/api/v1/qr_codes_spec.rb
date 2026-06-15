@@ -18,7 +18,7 @@ RSpec.describe "QrCodes API", type: :request do
       qr2 = create(:qr_code, user: user, campaign: campaign)
       authed_get "/api/v1/qr_codes?campaign_id=#{campaign.id}", user: user
       body = JSON.parse(response.body)
-      ids = body["data"].map { |d| d["id"].to_i }
+      ids = body["data"].map { |d| d["id"] }
       expect(ids).to include(qr2.id)
       expect(ids).not_to include(qr.id)
     end
@@ -86,7 +86,7 @@ RSpec.describe "QrCodes API", type: :request do
 
       expect(response).to have_http_status(:created)
       body = JSON.parse(response.body)
-      expect(body["data"]["campaign_id"].to_i).to eq(campaign.id)
+      expect(body["data"]["campaign_id"]).to eq(campaign.id)
       new_qr = QrCode.find(body["data"]["id"])
       expect(new_qr.campaign_id).to eq(campaign.id)
     end
@@ -98,7 +98,7 @@ RSpec.describe "QrCodes API", type: :request do
 
       authed_get "/api/v1/qr_codes?campaign_id=#{campaign.id}", user: user
       body = JSON.parse(response.body)
-      ids = body["data"].map { |d| d["id"].to_i }
+      ids = body["data"].map { |d| d["id"] }
       expect(ids).to include(in_campaign.id)
       expect(ids).not_to include(out_campaign.id)
       expect(ids).not_to include(qr.id)
@@ -111,7 +111,7 @@ RSpec.describe "QrCodes API", type: :request do
       authed_get "/api/v1/qr_codes/#{qr.id}", user: user
       expect(response).to have_http_status(:ok)
       body = JSON.parse(response.body)
-      expect(body["data"]["id"].to_i).to eq(qr.id)
+      expect(body["data"]["id"]).to eq(qr.id)
       expect(body["data"]["slug"]).to be_present
       expect(body["data"]).not_to have_key("attributes")
       expect(body["data"]["redirect_histories"]).to be_an(Array)
@@ -193,7 +193,9 @@ RSpec.describe "QrCodes API", type: :request do
         authed_post "/api/v1/qr_codes/#{qr.id}/duplicate", user: user
       }.to change(QrCode, :count).by(1)
       expect(response).to have_http_status(:created)
-      new_qr = QrCode.last
+      # UUID PKs aren't sequential, so QrCode.last is undefined — fetch the clone
+      # by the id the API returned.
+      new_qr = QrCode.find(JSON.parse(response.body)["data"]["id"])
       expect(new_qr.slug).not_to eq(qr.slug)
       expect(new_qr.scan_count).to eq(0)
     end

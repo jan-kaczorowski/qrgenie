@@ -30,12 +30,12 @@
 	let creating = $state(false);
 
 	// Edit state
-	let editingId = $state<number | null>(null);
+	let editingId = $state<string | null>(null);
 	let editName = $state('');
 	let editColor = $state('');
 	let editSaving = $state(false);
 
-	let busyIds = $state<Set<number>>(new Set());
+	let busyIds = $state<Set<string>>(new Set());
 
 	const PALETTE = ['#0176E4', '#01B5B1', '#00A471', '#C8324B', '#C77A0A', '#7C3AED', '#EA580C', '#0f766e'];
 

@@ -32,9 +32,10 @@ FROM docker.io/library/ruby:${RUBY_VERSION}-slim AS base
 # Rails app lives here
 WORKDIR /rails
 
-# Install base packages
+# Install base packages. postgresql-client provides libpq (runtime for the pg
+# gem) + psql (for the `dbc`/dbconsole alias).
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y curl libjemalloc2 libvips sqlite3 && \
+    apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Set production environment
@@ -48,9 +49,9 @@ ENV RAILS_ENV="production" \
 # ──────────────────────────────────────────────────────────────────────────
 FROM base AS build
 
-# Install packages needed to build gems
+# Install packages needed to build gems (libpq-dev compiles the pg gem).
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential git libyaml-dev pkg-config && \
+    apt-get install --no-install-recommends -y build-essential git libyaml-dev pkg-config libpq-dev && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Install application gems

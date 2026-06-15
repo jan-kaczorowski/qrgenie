@@ -4,6 +4,19 @@
 set -e
 cd "$(dirname "$0")/.."
 
+# Bring up the local Postgres (dev/test database) and wait until it's ready.
+# Production uses Miget Managed Postgres instead.
+if command -v docker >/dev/null 2>&1; then
+  docker compose up -d db >/dev/null
+  printf "Waiting for Postgres"
+  until docker compose exec -T db pg_isready -U qrgenie -d qrgenie_development >/dev/null 2>&1; do
+    printf "."; sleep 1
+  done
+  echo " ready."
+else
+  echo "WARNING: docker not found — start Postgres yourself (see compose.yaml)."
+fi
+
 if ! command -v overmind >/dev/null 2>&1 && ! command -v foreman >/dev/null 2>&1; then
   echo "Starting backend (:3000) and frontend (:5173) without a process manager."
   echo "Tip: install 'overmind' or 'foreman' to manage both with Procfile.dev."

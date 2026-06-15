@@ -1,0 +1,25 @@
+# Local PostgreSQL for development & test. One DB system everywhere — production
+# runs on Miget Managed Postgres (see backend/config/deploy.yml). `bin/dev`
+# starts this automatically; or run `docker compose up -d db` yourself. Data
+# persists in the named volume below.
+name: qrgenie
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: qrgenie
+      POSTGRES_PASSWORD: qrgenie
+      POSTGRES_DB: qrgenie_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qrgenie -d qrgenie_development"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:

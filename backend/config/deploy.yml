@@ -1,50 +1,82 @@
-# QR Genie — Kamal deploy config.
-# Mirrors the existing fleet (zdrofit_booker / turbosinatra): single web server,
-# AWS ECR registry, SQLite on a persistent volume, Solid Queue inside Puma.
+# QR Genie — Kamal deploy config, targeting Miget (a Kamal-compatible PaaS).
+# Run from the backend/ directory:  kamal setup   (then  kamal deploy).
 #
-# Operational pending only: SSH access to the server + a DNS A record for `host`.
-# Run from the backend/ directory:  bin/kamal setup  (then  bin/kamal deploy).
+# Miget runs your ordinary Kamal deploy on a managed Kubernetes backend — a
+# "kamal-shim" translates the Docker Engine API into K8s objects. The Kamal
+# workflow is unchanged; only host / port / registry / ssh differ from a raw VPS.
+# The infra values below come from the Miget app dashboard.
+#
+# PERSISTENCE: Miget pods are ephemeral (they roll to fresh pods on deploy and
+# can scale to zero), so nothing on local disk is durable. The database now runs
+# on Miget Managed PostgreSQL (config/database.yml → DATABASE_URL), which solves
+# the data-durability problem. ⚠️  STILL TO DO: Active Storage defaults to the
+# local Disk service, so uploaded landing-page PDFs under storage/ are NOT
+# durable — set ACTIVE_STORAGE_SERVICE=amazon + AWS creds (storage.yml already
+# has the `amazon`/S3 service) to make file uploads persist.
 
-service: qrgenie
+service: qrgenie-zaj6n
 
-# Image name in the registry.
-image: fintechstudio/qr-genie
+# Pushed as registry.eu-east-1.miget.io/migetqkd/qrgenie-zaj6n
+image: migetqkd/qrgenie-zaj6n
 
-# Deploy to these servers (same host as the rest of the fleet).
 servers:
   web:
-    - 157.180.0.57
+    - tcp160.eu-east-1.onmiget.com
 
-# SSL via Let's Encrypt; terminate at the kamal-proxy. Point this DNS A record
-# at the server before `kamal setup`.
+# Miget's proxy terminates TLS and forwards plain HTTP to app_port inside the
+# container. ssl: true lets Miget manage the certificate for this host.
 proxy:
+  host: qrgenie-zaj6n.eu-east-1.migetapp.com
+  app_port: 5000
   ssl: true
-  host: skanuj.io
-  app_port: 80
   healthcheck:
     path: /up
     interval: 10
     timeout: 10
 
-# AWS ECR registry (same as the fleet). Password via short-lived ECR token.
 registry:
-  server: 546620766310.dkr.ecr.eu-west-1.amazonaws.com
-  username: AWS
-  password: <%= %x[AWS_PROFILE=privr aws ecr get-login-password --region eu-west-1].strip %>
+  server: registry.eu-east-1.miget.io
+  username: migetqkd
+  password:
+    - MIGET_REGISTRY_PASSWORD
 
-# Inject ENV (secrets come from .kamal/secrets).
+ssh:
+  user: deploy
+  port: 60379
+
+# Build locally, then push to Miget's registry.
+#   - context: ..  → the image is built from the REPO ROOT, because the Dockerfile
+#                    compiles BOTH the Svelte SPA (frontend/) and the Rails API
+#                    (backend/) in one multi-stage build.
+#   - arch: amd64  → Miget nodes are amd64. On Apple Silicon this builds via QEMU
+#                    emulation (slower); that's expected.
+builder:
+  local: true
+  arch: amd64
+  context: ..
+  dockerfile: backend/Dockerfile
+
 env:
   secret:
     - RAILS_MASTER_KEY
+    # Miget Managed Postgres connection string (postgres://…migetapp.internal/…).
+    # Provided via .kamal/secrets; reachable only from inside Miget's network,
+    # which is where migrations run (db:prepare on boot).
+    - DATABASE_URL
+    # Add Stripe / AWS (S3) secrets here once the payments branch merges.
   clear:
-    # Run the Solid Queue Supervisor inside Puma (single-server setup).
+    # Our image boots via Thruster, which listens on HTTP_PORT and reverse-proxies
+    # to Puma (TARGET_PORT, default 3000). Miget routes to app_port 5000, so
+    # Thruster must bind 5000. NOTE: set HTTP_PORT, NOT PORT — PORT would point
+    # Puma itself at 5000 and collide with Thruster.
+    HTTP_PORT: 5000
+    # Run the Solid Queue supervisor inside the Puma process (single web role).
     SOLID_QUEUE_IN_PUMA: true
-    # Serve the built SPA + fingerprinted assets from public/ (Thruster also serves these).
+    # Serve the built SPA + fingerprinted assets from public/.
     RAILS_SERVE_STATIC_FILES: true
-    PORT: 80
-    HOST: skanuj.io
-    # WEB_CONCURRENCY: 2
-    # JOB_CONCURRENCY: 3
+    # Public origin — absolute QR short links, hosted-page URLs, Stripe returns.
+    HOST: qrgenie-zaj6n.eu-east-1.migetapp.com
+    APP_BASE_URL: https://qrgenie-zaj6n.eu-east-1.migetapp.com
 
 aliases:
   console: app exec --interactive --reuse "bin/rails console"
@@ -52,22 +84,14 @@ aliases:
   logs: app logs -f
   dbc: app exec --interactive --reuse "bin/rails dbconsole"
 
-# Persistent volume for the SQLite databases + any local Active Storage files.
-volumes:
-  - "qrgenie_storage:/rails/storage"
-
-# Bridge the SPA's fingerprinted (immutable) bundle between versions so in-flight
-# requests for old hashed chunks don't 404 during a rolling deploy.
+# Bridge the SPA's fingerprinted (immutable) chunks across releases so in-flight
+# requests for old hashed assets don't 404 during a rolling deploy.
 asset_path: /rails/public/_app
 
-# Image builder. Build context is the REPO ROOT so the Dockerfile can compile
-# both the Svelte frontend and the Rails backend in one image.
-builder:
-  arch: amd64
-  context: ..
-  dockerfile: backend/Dockerfile
-
-# Same SSH setup as the rest of the fleet.
-ssh:
-  user: root
-  keys: [ "~/.ssh/id_rsa" ]
+# The database is on Managed Postgres now, so this volume only backs Active
+# Storage's local Disk files — and it is NOT reliably durable on Miget's K8s
+# backend. Keep it as a stopgap for single-pod demos; remove it once Active
+# Storage is moved to S3 (ACTIVE_STORAGE_SERVICE=amazon). See the persistence
+# note at the top.
+volumes:
+  - "qrgenie_storage:/rails/storage"

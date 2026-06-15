@@ -34,7 +34,7 @@ RSpec.describe "Runtime Redirects", type: :request do
     it "logs correct device type from User-Agent" do
       get "/r/#{qr_code.slug}",
           headers: { "User-Agent" => "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15" }
-      scan = Scan.last
+      scan = qr_code.scans.order(:created_at).last
       expect(scan.device_type).to eq("mobile")
       expect(scan.os).to eq("iOS")
     end

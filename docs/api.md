@@ -9,7 +9,8 @@ Rails serves three surfaces from one app:
 All API responses are JSON. Auth uses **Devise + devise-jwt**: the JWT is returned in
 the `Authorization: Bearer <token>` response header on login/signup and must be sent
 back on authed requests. Body shape: `{ "data": ... }` for success, `{ "errors": [...] }`
-for failures. Timestamps are ISO8601.
+for failures. Timestamps are ISO8601. **All resource `id`s (and `*_id` references)
+are UUID v4 strings**, e.g. `"fd7da922-2d96-4af1-b559-7f6010b0ce81"`.
 
 ## Auth
 
@@ -44,8 +45,8 @@ QrCodeInput = {
   content: object,            // per-type fields (see "Content schemas")
   design: { fg: "gradient"|"#hex", style: "square"|"rounded"|"dots", frame_label: string, logo: boolean },
   destination?: string,       // dynamic only: where /r/:slug points now
-  campaign_id?: number,
-  landing_page_id?: number
+  campaign_id?: string,       // UUID
+  landing_page_id?: string    // UUID
 }
 
 QrCode = QrCodeInput & {

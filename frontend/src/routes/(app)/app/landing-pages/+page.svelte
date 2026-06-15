@@ -54,14 +54,14 @@
 	let newTemplate = $state<LandingTemplate>('menu');
 	let creating = $state(false);
 
-	let editingId = $state<number | null>(null);
+	let editingId = $state<string | null>(null);
 	let editData = $state<Record<string, unknown>>({});
 	let editTitle = $state('');
 	let editPublished = $state(false);
-	let editBoundCode = $state<number | null>(null);
+	let editBoundCode = $state<string | null>(null);
 	let editSaving = $state(false);
 
-	let busyIds = $state<Set<number>>(new Set());
+	let busyIds = $state<Set<string>>(new Set());
 
 	onMount(async () => {
 		try {
@@ -180,8 +180,8 @@
 	}
 
 	// PDF file upload state — keyed by landing page id
-	let fileUploading = $state<Set<number>>(new Set());
-	let fileError = $state<Record<number, string>>({});
+	let fileUploading = $state<Set<string>>(new Set());
+	let fileError = $state<Record<string, string>>({});
 
 	async function uploadPdf(page: LandingPage, file: File) {
 		if (!page.id) return;

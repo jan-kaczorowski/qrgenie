@@ -15,3 +15,5 @@ node_modules/
 # Playwright fidelity screenshots
 /*.png
 /frontend/.playwright-mcp/
+# Miget DB connection details — contains a plaintext password, never commit
+/db_connection_info.md
