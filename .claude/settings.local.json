@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rg:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(tail:*)",
+      "Bash(head:*)",
+      "Bash(curl -s http://localhost:3000/*)",
+      "Bash(curl -s localhost:3000/*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git show:*)",
+      "Bash(bundle exec rspec:*)",
+      "Bash(bin/rubocop:*)",
+      "Bash(bin/brakeman:*)",
+      "Bash(bin/rails routes:*)",
+      "Bash(bin/rails db:seed)",
+      "Bash(bin/rails db:migrate:*)",
+      "Bash(bin/rails db:reset)",
+      "Bash(bin/rails runner:*)",
+      "Bash(bun run check:*)",
+      "Bash(bun run test:*)",
+      "Bash(bun install:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh api:*)",
+      "WebFetch(domain:www.alibabacloud.com)",
+      "Read(//Users/janek/**)",
+      "Bash(timeout 60 qwen -m qwen3.7-plus -p \"say OK\")",
+      "WebSearch"
+    ],
+    "deny": []
+  }
+}

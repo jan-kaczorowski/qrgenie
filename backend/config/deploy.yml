@@ -8,7 +8,7 @@
 service: qrgenie
 
 # Image name in the registry.
-image: jan-kaczorowski/qrgenie
+image: fintechstudio/qr-genie
 
 # Deploy to these servers (same host as the rest of the fleet).
 servers:
@@ -19,7 +19,7 @@ servers:
 # at the server before `kamal setup`.
 proxy:
   ssl: true
-  host: qrgenie.redsphinx.pl
+  host: skanuj.io
   app_port: 80
   healthcheck:
     path: /up
@@ -42,7 +42,7 @@ env:
     # Serve the built SPA + fingerprinted assets from public/ (Thruster also serves these).
     RAILS_SERVE_STATIC_FILES: true
     PORT: 80
-    HOST: qrgenie.redsphinx.pl
+    HOST: skanuj.io
     # WEB_CONCURRENCY: 2
     # JOB_CONCURRENCY: 3
 
