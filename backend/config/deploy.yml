@@ -87,9 +87,11 @@ aliases:
   logs: app logs -f
   dbc: app exec --interactive --reuse "bin/rails dbconsole"
 
-# Bridge the SPA's fingerprinted (immutable) chunks across releases so in-flight
-# requests for old hashed assets don't 404 during a rolling deploy.
-asset_path: /rails/public/_app
+# NOTE: Kamal's asset bridging (`asset_path`) is intentionally NOT used on Miget.
+# It works by `docker container create` (a stopped container) + `docker cp`, which
+# Miget's Docker-API→Kubernetes shim can't translate (it errors with
+# "'NoneType' object is not iterable"). The tradeoff: during the brief deploy
+# switchover, an in-flight request for an old fingerprinted SPA chunk could 404.
 
 # The database is on Managed Postgres now, so this volume only backs Active
 # Storage's local Disk files — and it is NOT reliably durable on Miget's K8s
