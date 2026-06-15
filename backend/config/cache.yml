@@ -12,5 +12,5 @@ test:
   <<: *default
 
 production:
-  database: cache
+  # Solid Cache uses the single primary database (see config/database.yml).
   <<: *default
