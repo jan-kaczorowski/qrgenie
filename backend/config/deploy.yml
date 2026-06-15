@@ -54,7 +54,10 @@ builder:
   local: true
   arch: amd64
   context: ..
-  dockerfile: backend/Dockerfile
+  # Path is resolved relative to the dir kamal runs in (backend/), while `context: ..`
+  # makes the build context the repo root (so the Dockerfile's COPY frontend/ … and
+  # COPY backend/ … both resolve).
+  dockerfile: Dockerfile
 
 env:
   secret:
