@@ -1,0 +1,25 @@
+# Staging environment overlay for Miget. Deploy with:  kamal deploy -d staging
+#
+# This is MERGED on top of config/deploy.yml — only the values that differ from
+# production are set here. servers, registry, ssh, builder, volumes and the rest
+# of env are inherited unchanged (the Miget dev app lives on the same host).
+service: qr-genie-dev-u5ylu
+
+# Pushed as registry.eu-east-1.miget.io/migetqkd/qr-genie-dev-u5ylu
+image: migetqkd/qr-genie-dev-u5ylu
+
+proxy:
+  # Custom domain for staging. REQUIRES, before the first deploy:
+  #   1. a DNS CNAME  qrgenie-dev.fintechstudio.io → qr-genie-dev-u5ylu.eu-east-1.migetapp.com
+  #   2. the domain added in Miget's panel so it provisions TLS for it.
+  # Until DNS is ready you can deploy against the Miget-provided host instead:
+  # comment the line below and uncomment the next (also update HOST/APP_BASE_URL).
+  host: qrgenie-dev.fintechstudio.io
+  # host: qr-genie-dev-u5ylu.eu-east-1.migetapp.com
+  app_port: 5000
+  ssl: true
+
+env:
+  clear:
+    HOST: qrgenie-dev.fintechstudio.io
+    APP_BASE_URL: https://qrgenie-dev.fintechstudio.io
