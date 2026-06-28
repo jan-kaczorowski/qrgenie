@@ -28,6 +28,8 @@
 	} from '@lucide/svelte';
 	import { landingPages as lp } from '$api';
 	import { m } from '$lib/paraglide/messages';
+	import { currencyForLocale } from '$lib/config/locale';
+	import { getLocale } from '$lib/paraglide/runtime';
 
 	const TEMPLATES: { id: LandingTemplate; label: string; icon: typeof FileText; desc: string }[] = $derived([
 		{ id: 'menu', label: m.landing_tpl_menu_label(), icon: Utensils, desc: m.landing_tpl_menu_desc() },
@@ -112,7 +114,7 @@
 			case 'vcard': return { name: '', role: '', company: '', phone: '', email: '', website: '' };
 			case 'pdf': return { title: '', file_url: '' };
 			case 'event': return { title: '', starts_at: '', ends_at: '', location: '', registration_url: '' };
-			case 'payment': return { payee: '', iban: '', amount: '', currency: 'EUR', reference: '' };
+			case 'payment': return { payee: '', iban: '', amount: '', currency: currencyForLocale(getLocale()), reference: '' };
 		}
 	}
 

@@ -23,5 +23,14 @@ export const AVAILABLE_LOCALES: Locale[] = (() => {
 
 export const LOCALE_LABELS: Record<Locale, string> = { en: 'English', pl: 'Polski' };
 
+// Default payment currency per UI locale. Used as the starting currency for new
+// payment QR codes / landing pages (still overridable per page). Polish → PLN;
+// English → EUR (the only other currency the payment encoders support).
+export const LOCALE_CURRENCY: Record<Locale, string> = { en: 'EUR', pl: 'PLN' };
+
+export function currencyForLocale(locale: Locale): string {
+	return LOCALE_CURRENCY[locale] ?? 'EUR';
+}
+
 // ccTLD per language — used for cross-domain hreflang + the marketing switcher.
 export const ALT_DOMAINS: Record<Locale, string> = { en: 'qrgenie.io', pl: 'skanuj.io' };

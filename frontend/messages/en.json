@@ -4,7 +4,7 @@
 	"nav_features": "Features",
 	"nav_solutions": "Solutions",
 	"nav_pricing": "Pricing",
-	"nav_resources": "Resources",
+	"nav_resources": "Dynamic QR",
 	"common_login": "Log in",
 	"common_create_qr": "Create QR code",
 	"footer_col_product": "Product",
@@ -956,5 +956,6 @@
 	"dash_time_just_now": "Just now",
 	"dash_time_minutes_ago": "{mins} mins ago",
 	"dash_time_hours_ago": "{hrs} hrs ago",
-	"dash_time_days_ago": "{days} days ago"
+	"dash_time_days_ago": "{days} days ago",
+	"footer_tagline": "QR codes that keep working — dynamic codes, hosted pages, and honest analytics for real-world business."
 }

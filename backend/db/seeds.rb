@@ -2,6 +2,10 @@
 BRAND_NAME   = Rails.application.config.x.brand_name
 BRAND_DOMAIN = Rails.application.config.x.brand_domain
 
+# Payment currency follows the instance locale (pl → PLN, otherwise EUR).
+SEED_LOCALE   = I18n.default_locale.to_s
+SEED_CURRENCY = SEED_LOCALE == "pl" ? "PLN" : "EUR"
+
 # Idempotent seed: demo@<brand_domain> / password123
 puts "Seeding demo data..."
 
@@ -83,11 +87,12 @@ lp_payment = user.landing_pages.find_or_initialize_by(template: "payment")
 lp_payment.assign_attributes(
   title: "Invoice Payment",
   published: true,
+  language: SEED_LOCALE,
   data: {
     payee: "Northbridge Studio",
     iban: "PL61109010140000071219814321",
     amount: "128.00",
-    currency: "EUR",
+    currency: SEED_CURRENCY,
     reference: "INV-0418"
   }
 )
@@ -162,7 +167,7 @@ qr_defs = [
     mode: "static",
     destination: nil,
     content: { payee: "Northbridge Studio", iban: "PL61109010140000071219814321",
-                amount: "128.00", currency: "EUR", reference: "INV-0418" },
+                amount: "128.00", currency: SEED_CURRENCY, reference: "INV-0418" },
     design: { fg: "#0176E4", style: "square", frame_label: "PAY NOW" }
   }
 ]

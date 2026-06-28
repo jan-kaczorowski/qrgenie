@@ -27,7 +27,12 @@ function dotType(style: ModuleStyle): 'square' | 'extra-rounded' | 'dots' {
 }
 
 function colorConfig(fg: string) {
-	return fg === 'gradient' ? { gradient: GRADIENT } : { color: fg };
+	// Always specify BOTH keys: qr-code-styling's .update() deep-merges options,
+	// so switching gradient→solid (or back) must explicitly clear the other mode,
+	// otherwise a stale gradient/color sticks and the preview colour never changes.
+	return fg === 'gradient'
+		? { color: undefined, gradient: GRADIENT }
+		: { color: fg, gradient: undefined };
 }
 
 /**

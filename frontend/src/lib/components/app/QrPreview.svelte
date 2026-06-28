@@ -22,7 +22,8 @@
 	}: Props = $props();
 
 	let container: HTMLDivElement;
-	let qrInstance: Awaited<ReturnType<typeof createPreview>> = null;
+	// $state so that assigning it in onMount re-runs the effect below.
+	let qrInstance: Awaited<ReturnType<typeof createPreview>> = $state(null);
 
 	onMount(async () => {
 		qrInstance = await createPreview({ data: data || ' ', style, fg, logo, size });
@@ -32,9 +33,15 @@
 	});
 
 	$effect(() => {
-		if (qrInstance) {
-			qrInstance.update(previewUpdateConfig({ data: data || ' ', style, fg, logo, size }));
-		}
+		// Track props with bare references first so they're registered as deps
+		// unconditionally (production minification otherwise hoists the reads
+		// behind the qrInstance guard) — see the note in marketing/QrBuilder.
+		data;
+		style;
+		fg;
+		logo;
+		size;
+		if (qrInstance) qrInstance.update(previewUpdateConfig({ data: data || ' ', style, fg, logo, size }));
 	});
 
 	onDestroy(() => {

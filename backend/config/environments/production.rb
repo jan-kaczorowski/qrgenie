@@ -12,8 +12,15 @@ Rails.application.configure do
   # Full error reports are disabled.
   config.consider_all_requests_local = false
 
-  # Cache assets for far-future expiry since they are all digest stamped.
+  # Hashed SPA assets (/_app/immutable/*) get far-future caching; non-hashed
+  # files (index.html, 200.html, prerendered HTML, sitemap.xml) are downgraded
+  # to must-revalidate by the StaticCacheControl middleware below, so deploys
+  # take effect immediately instead of being pinned for a year.
   config.public_file_server.headers = { "cache-control" => "public, max-age=#{1.year.to_i}" }
+  if config.public_file_server.enabled
+    require_relative "../../lib/rack/static_cache_control"
+    config.middleware.insert_before ActionDispatch::Static, Rack::StaticCacheControl
+  end
 
   # Enable serving of images, stylesheets, and JavaScripts from an asset server.
   # config.asset_host = "http://assets.example.com"

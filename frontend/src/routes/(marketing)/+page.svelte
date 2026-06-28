@@ -83,6 +83,19 @@
 	let payQrContainer: HTMLDivElement | null = $state(null);
 	let payQrInstance: any = null;
 
+	// ---- "See dynamic demo" hero CTA ----
+	// Scroll to the editable-dynamic-QR section and replay its redirect animation.
+	// Bumping demoTick re-mounts the redirect block (via {#key}) so its entrance
+	// keyframes run again on every click. Reduced-motion users just get the scroll.
+	let demoTick = $state(0);
+	function playDemo() {
+		const reduce =
+			typeof window !== 'undefined' &&
+			window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+		if (!reduce) demoTick++;
+		document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+	}
+
 	// ---- Scroll reveal ----
 	onMount(() => {
 		// Init QRs async, no cleanup needed from those
@@ -156,7 +169,7 @@
 					<a class="btn btn-gradient btn-lg" href="/qr-code-generator">
 						{m.home_hero_cta_primary()} <ArrowRight class="ic" />
 					</a>
-					<button class="btn btn-secondary btn-lg">
+					<button class="btn btn-secondary btn-lg" onclick={playDemo}>
 						<Play class="ic" /> {m.home_hero_cta_secondary()}
 					</button>
 				</div>
@@ -231,12 +244,14 @@
 						<div class="redirect-label">
 							<span>{m.home_editcard_redirect_label()}</span><span>{m.home_editcard_redirect_updated()}</span>
 						</div>
-						<div class="redirect-old">{BRAND.domain}/menu/winter-2024.pdf</div>
-						<div class="redirect-arrow"><ArrowDown style="width:16px;height:16px" /></div>
-						<div class="redirect-new">
-							<span>{BRAND.domain}/menu/spring-2025.pdf</span>
-							<Check style="width:15px;height:15px" />
-						</div>
+						{#key demoTick}
+							<div class="redirect-old">{BRAND.domain}/menu/winter-2024.pdf</div>
+							<div class="redirect-arrow"><ArrowDown style="width:16px;height:16px" /></div>
+							<div class="redirect-new">
+								<span>{BRAND.domain}/menu/spring-2025.pdf</span>
+								<Check style="width:15px;height:15px" />
+							</div>
+						{/key}
 					</div>
 					<div class="editcard__foot">
 						<ShieldCheck class="ic" /> {m.home_editcard_foot()}

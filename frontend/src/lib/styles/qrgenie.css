@@ -177,6 +177,17 @@ button { font-family: inherit; }
 .redirect-old { font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4); text-decoration: line-through; padding: 9px 12px; background: var(--bg-sunken); border-radius: var(--r-sm); border: 1px dashed var(--border-default); }
 .redirect-new { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); padding: 10px 12px; background: var(--accent-subtle); border-radius: var(--r-sm); border: 1px solid var(--border-brand); display:flex; align-items:center; justify-content: space-between; }
 .redirect-arrow { display:flex; justify-content:center; color: var(--fg-4); margin: 2px 0; }
+/* Dynamic-redirect "demo": staged play once the section reveals (.in), and
+   again whenever the hero "See dynamic demo" button re-mounts the block. The QR
+   image deliberately never changes — only the destination does. */
+@media (prefers-reduced-motion: no-preference) {
+	.split.in .redirect-old { animation: demo-old 480ms var(--ease-out) both; }
+	.split.in .redirect-arrow { animation: demo-arrow 600ms var(--ease-out) 260ms both; }
+	.split.in .redirect-new { animation: demo-new 520ms var(--ease-out) 420ms both; }
+	@keyframes demo-old { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+	@keyframes demo-arrow { 0% { opacity: 0; transform: translateY(-4px); } 60% { opacity: 1; transform: translateY(3px); } 100% { transform: none; } }
+	@keyframes demo-new { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
 .editcard__foot { display:flex; align-items:center; gap: 8px; margin-top: 16px; font-size: 12px; color: var(--fg-3); }
 .editcard__foot .ic { width: 14px; height: 14px; color: var(--success); }
 

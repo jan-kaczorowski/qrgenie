@@ -25,8 +25,11 @@ module Runtime
       region != "EU"
     end
 
+    # Fallback payment currency, derived from the active locale (a hosted page
+    # renders in its own `language`). Polish → PLN, otherwise EUR. Pages created
+    # via the editor already carry an explicit `currency`; this covers the rest.
     def default_currency
-      region_pl? ? "PLN" : "EUR"
+      I18n.locale.to_s == "pl" ? "PLN" : "EUR"
     end
 
     private

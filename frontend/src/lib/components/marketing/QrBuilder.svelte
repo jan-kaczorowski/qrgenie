@@ -38,9 +38,20 @@
 	let fieldValue = $state(`https://${BRAND.domain}/spring-menu`);
 
 	let qrContainer: HTMLDivElement | null = $state(null);
-	let qrInstance: any = null;
+	// $state so that assigning it in onMount re-runs the effect below.
+	let qrInstance: any = $state(null);
 
 	$effect(() => {
+		// Track every input with bare references FIRST so the dependencies are
+		// registered unconditionally — even on the initial run when qrInstance is
+		// still null (created async in onMount). Reading them only as arguments to
+		// the update() call gets optimized behind the guard in production builds,
+		// so style/colour changes never re-triggered the effect. (Same pattern as
+		// GeneratorWorkspace.)
+		activeType;
+		activeStyle;
+		activeFg;
+		fieldValue;
 		if (qrContainer && qrInstance) {
 			const val = encodeValue(activeType, { url: fieldValue, ssid: fieldValue, name: fieldValue, file_url: fieldValue }, 'static');
 			qrInstance.update(previewUpdateConfig({ data: val || ' ', style: activeStyle, fg: activeFg }));

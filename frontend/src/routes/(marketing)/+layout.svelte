@@ -77,7 +77,7 @@
 					<Wordmark variant="plain" class="footer__brand-name" />
 				</div>
 				<p class="footer__tagline">
-					{BRAND.tagline}
+					{m.footer_tagline()}
 				</p>
 			</div>
 			<div>
