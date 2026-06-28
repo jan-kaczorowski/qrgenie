@@ -50,28 +50,42 @@
   </div>
   <div class="pay-body">
     <% if @data[:amount].present? %>
-      <div class="amount-big"><%= @data[:currency] || "EUR" %> <%= @data[:amount] %></div>
+      <div class="amount-big"><%= @data[:currency] || default_currency %> <%= @data[:amount] %></div>
     <% end %>
     <% if @data[:payee].present? %>
       <div class="pay-field">
-        <label>Payee</label>
+        <label><%= region_pl? ? "Odbiorca" : "Payee" %></label>
         <div class="val"><%= @data[:payee] %></div>
       </div>
     <% end %>
     <% if @data[:iban].present? %>
       <div class="pay-field">
-        <label>IBAN</label>
+        <label><%= region_pl? ? "Numer rachunku" : "IBAN" %></label>
         <div class="val">
           <span><%= @data[:iban] %></span>
-          <button class="copy-btn" onclick="navigator.clipboard.writeText('<%= @data[:iban] %>');this.textContent='✅'" title="Copy IBAN">📋</button>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('<%= @data[:iban] %>');this.textContent='✅'" title="Copy">📋</button>
         </div>
+      </div>
+    <% end %>
+    <% if @data[:nip].present? %>
+      <div class="pay-field">
+        <label>NIP</label>
+        <div class="val"><%= @data[:nip] %></div>
       </div>
     <% end %>
     <% if @data[:reference].present? %>
       <div class="pay-field">
-        <label>Reference</label>
+        <label><%= region_pl? ? "Tytuł przelewu" : "Reference" %></label>
         <div class="val"><%= @data[:reference] %></div>
       </div>
     <% end %>
   </div>
+  <% if @pay_payload.present? %>
+    <div class="qr-wrap">
+      <img src="/api/v1/qr.svg?data=<%= CGI.escape(@pay_payload) %>&style=square&fg=%23030A17" alt="Scan to pay" />
+      <div style="font-size:11px;color:#888;margin-top:6px">
+        <%= region_pl? ? "Zeskanuj w aplikacji bankowej" : "Scan with your banking app" %>
+      </div>
+    </div>
+  <% end %>
 </div>

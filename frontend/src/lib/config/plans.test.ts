@@ -20,18 +20,18 @@ describe('BRAND config', () => {
 // Plans catalogue
 // ---------------------------------------------------------------------------
 describe('PLANS catalogue', () => {
-	it('exposes exactly four plans', () => {
-		expect(PLANS).toHaveLength(4);
+	it('exposes exactly three plans (Polish edition)', () => {
+		expect(PLANS).toHaveLength(3);
 	});
 
 	it('has plan ids in the expected order', () => {
-		expect(PLANS.map((p) => p.id)).toEqual(['free', 'starter', 'business', 'agency']);
+		expect(PLANS.map((p) => p.id)).toEqual(['free', 'pro', 'business']);
 	});
 
-	it('marks exactly one plan as featured', () => {
+	it('marks Pro as the single featured plan', () => {
 		const featured = PLANS.filter((p) => p.featured);
 		expect(featured).toHaveLength(1);
-		expect(featured[0].id).toBe('business');
+		expect(featured[0].id).toBe('pro');
 	});
 
 	it('every plan has at least one feature', () => {
@@ -40,9 +40,13 @@ describe('PLANS catalogue', () => {
 		}
 	});
 
-	it('free plan price is €0', () => {
-		const free = PLANS.find((p) => p.id === 'free')!;
-		expect(free.price).toBe('€0');
+	it('prices are in PLN (zł)', () => {
+		for (const plan of PLANS) {
+			expect(plan.price).toContain('zł');
+		}
+		expect(PLANS.find((p) => p.id === 'free')!.price).toBe('0 zł');
+		expect(PLANS.find((p) => p.id === 'pro')!.price).toBe('29 zł');
+		expect(PLANS.find((p) => p.id === 'business')!.price).toBe('79 zł');
 	});
 });
 

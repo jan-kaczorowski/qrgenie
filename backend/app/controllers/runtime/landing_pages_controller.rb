@@ -8,6 +8,9 @@ module Runtime
       qr = QrCode.find_by(landing_page_id: @landing_page.id)
       log_scan(qr) if qr
 
+      # Region-aware scan-to-pay payload for the payment template.
+      @pay_payload = QrPayloadEncoder.encode("payment", @data) if @landing_page.template == "payment"
+
       render template_name, layout: "landing_page"
     rescue ActiveRecord::RecordNotFound
       render plain: "Page not found.", status: :not_found

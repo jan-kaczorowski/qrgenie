@@ -5,7 +5,7 @@ module Runtime
     # Expose the configurable brand name/domain to the runtime views
     # (/r paused page, /p hosted landing pages) without depending on a helper
     # module being autoloaded in this api_only app.
-    helper_method :brand_name, :brand_domain
+    helper_method :brand_name, :brand_domain, :region, :region_pl?, :default_currency
 
     def brand_name
       Rails.application.config.x.brand_name
@@ -13,6 +13,18 @@ module Runtime
 
     def brand_domain
       Rails.application.config.x.brand_domain
+    end
+
+    def region
+      Rails.application.config.x.region.to_s.upcase
+    end
+
+    def region_pl?
+      region != "EU"
+    end
+
+    def default_currency
+      region_pl? ? "PLN" : "EUR"
     end
 
     private

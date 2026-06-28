@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { ArrowRight, Check, X, Infinity as InfinityIcon, RefreshCw, BarChart3, Edit3, Lock } from '@lucide/svelte';
 	import { BRAND } from '$lib/config/brand';
+	import { PLANS, LIFETIME_LOCK_PRICE } from '$lib/config/plans';
+
+	// Cheapest paid tier, for the "From …" label.
+	const fromPrice = PLANS.find((p) => p.id !== 'free')?.price ?? '';
 </script>
 
 <svelte:head>
@@ -76,7 +80,7 @@
 							<span style="font-size:18px;font-weight:700;color:var(--ink)">Dynamic QR code</span>
 							<span style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#fff;background:var(--gradient-brand);padding:3px 9px;border-radius:var(--r-pill)">Recommended</span>
 						</div>
-						<div style="font-size:12px;color:var(--fg-3)">From €7/month</div>
+						<div style="font-size:12px;color:var(--fg-3)">From {fromPrice}/mo</div>
 					</div>
 				</div>
 				<p style="font-size:15px;color:var(--fg-2);line-height:1.6;margin-bottom:24px">
@@ -100,7 +104,7 @@
 						<Check style="width:16px;height:16px;color:var(--success);flex-shrink:0;margin-top:2px" /> Safe mode if you cancel — code keeps working
 					</div>
 					<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--fg-1)">
-						<Check style="width:16px;height:16px;color:var(--success);flex-shrink:0;margin-top:2px" /> Lifetime redirect lock available (€49 one-time)
+						<Check style="width:16px;height:16px;color:var(--success);flex-shrink:0;margin-top:2px" /> Lifetime redirect lock available ({LIFETIME_LOCK_PRICE} one-time)
 					</div>
 				</div>
 				<div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--border-subtle);font-size:13px;color:var(--fg-3)">

@@ -59,8 +59,8 @@
 
 	let planLabel = $derived(
 		authStore.user?.plan === 'free' ? 'Free' :
-		authStore.user?.plan === 'starter' ? 'Starter' :
-		authStore.user?.plan === 'business' ? 'Business' : 'Agency'
+		authStore.user?.plan === 'pro' ? 'Pro' :
+		authStore.user?.plan === 'business' ? 'Business' : 'Free'
 	);
 </script>
 

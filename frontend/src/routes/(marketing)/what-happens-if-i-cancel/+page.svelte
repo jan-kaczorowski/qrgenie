@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ArrowRight, Infinity as InfinityIcon, ArrowRightLeft, DownloadCloud, Lock, ShieldCheck, Check } from '@lucide/svelte';
 	import { BRAND } from '$lib/config/brand';
+	import { LIFETIME_LOCK_PRICE } from '$lib/config/plans';
 
 	const systemMapSVG = `<svg viewBox="0 0 520 520" width="520" height="520" xmlns="http://www.w3.org/2000/svg">
 		<defs><linearGradient id="dec2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01B5B1"/><stop offset="1" stop-color="#0066F8"/></linearGradient></defs>
@@ -87,7 +88,7 @@
 						<Lock style="width:24px;height:24px;color:#fff" />
 					</div>
 					<h3 style="font-size:24px;font-weight:600;color:#fff;letter-spacing:-0.015em;margin-bottom:12px">
-						Lifetime redirect lock — €49 once
+						Lifetime redirect lock — {LIFETIME_LOCK_PRICE} once
 					</h3>
 					<p style="font-size:15px;color:rgba(255,255,255,0.65);line-height:1.55;margin-bottom:20px;max-width:52ch">
 						For printed materials that must never go stale — packaging, outdoor signage, high-value
@@ -103,7 +104,7 @@
 					</div>
 				</div>
 				<div style="text-align:center">
-					<div style="font-size:40px;font-weight:600;color:#fff;font-family:var(--font-display);letter-spacing:-0.01em;line-height:1">€49</div>
+					<div style="font-size:40px;font-weight:600;color:#fff;font-family:var(--font-display);letter-spacing:-0.01em;line-height:1">{LIFETIME_LOCK_PRICE}</div>
 					<div style="font-size:13px;color:rgba(255,255,255,0.5);margin:4px 0 20px">one-time per code</div>
 					<a class="btn btn-on-dark" href="/signup" style="white-space:nowrap">Lock a redirect</a>
 				</div>

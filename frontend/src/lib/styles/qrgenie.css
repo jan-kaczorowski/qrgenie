@@ -283,7 +283,7 @@ button { font-family: inherit; }
 .donut-legend__d { width: 9px; height: 9px; border-radius: 2px; }
 
 /* ---------- Pricing ---------- */
-.price-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; align-items: stretch; }
+.price-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; align-items: stretch; max-width: 920px; margin: 0 auto; }
 .price-card { background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--r-xl); padding: 26px 24px; display: flex; flex-direction: column; gap: 4px; position: relative; }
 .price-card.is-featured { border-color: transparent; box-shadow: var(--shadow-lg); }
 .price-card.is-featured::before { content:""; position:absolute; inset:0; border-radius: var(--r-xl); padding:1.5px; background: var(--gradient-brand); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none; }

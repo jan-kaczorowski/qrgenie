@@ -10,7 +10,7 @@ class User < ApplicationRecord
   has_many :landing_pages, dependent: :destroy
 
   validates :name, presence: true
-  validates :plan, inclusion: { in: %w[free starter business agency] }
+  validates :plan, inclusion: { in: %w[free pro business] }
 
   after_create :set_jti
 

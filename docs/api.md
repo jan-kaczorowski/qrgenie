@@ -129,7 +129,9 @@ Analytics = {
 - **whatsapp**: `{ phone, message }` → encodes `https://wa.me/<phone>?text=...`
 - **event**: `{ title, starts_at, ends_at, location, registration_url }` → encodes VEVENT/ICS or hosted page
 - **links**: `{ title, links:[{ label, url }] }`
-- **payment**: `{ payee, iban, amount, currency, reference }`  → encodes EPC/SCT bank-transfer QR string
+- **payment**: `{ payee, iban (or account), amount, reference, nip?, currency? }` → bank-transfer QR, **region-aware**:
+  PL instance → **Polish ZBP 2D** string (`NIP|PL|NRB|grosze|name≤20|title≤32|||`, recognised by PL banking apps);
+  EU instance → **SEPA EPC069-12** "BCD" string. Region is set per instance (`QRGENIE_REGION` backend / `VITE_QRGENIE_REGION` frontend; both default `PL`). Encoders are mirrored in `qr/schema.ts` and `QrPayloadEncoder`.
 - **text**: `{ text }`
 
 ## Additions — file upload, data export (v1.1)

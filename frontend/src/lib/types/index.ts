@@ -1,6 +1,6 @@
 // Domain types — mirror docs/api.md. Shared by all frontend code.
 
-export type Plan = 'free' | 'starter' | 'business' | 'agency';
+export type Plan = 'free' | 'pro' | 'business';
 
 export interface User {
 	id: string;

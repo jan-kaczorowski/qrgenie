@@ -22,7 +22,8 @@ module QrPayloadEncoder
     when "links"
       c["links"].presence || c["title"].to_s
     when "payment"
-      epc_payment(c)
+      # Region-aware: PL → Polish ZBP bank-transfer QR; EU → SEPA/EPC.
+      region_pl? ? zbp_payment(c) : epc_payment(c)
     when "text"
       c["text"].to_s
     else
@@ -96,7 +97,7 @@ module QrPayloadEncoder
     lines.compact.join("\n")
   end
 
-  # SEPA EPC069-12 BCD string for bank-transfer QR
+  # SEPA EPC069-12 BCD string for bank-transfer QR (EU/SEPA banking apps).
   def self.epc_payment(c)
     amount = c["amount"].present? ? "EUR#{format("%.2f", c["amount"].to_f)}" : ""
     [
@@ -111,5 +112,24 @@ module QrPayloadEncoder
       "",                               # Purpose (optional)
       (c["reference"] || "")[0, 35]     # Remittance info (structured)
     ].join("\n")
+  end
+
+  # Polish ZBP 2D bank-transfer string (recognised by PL banking apps). Mirrors
+  # frontend zbpPayment(). 9 pipe-delimited fields per the ZBP recommendation:
+  # NIP | country | NRB(26) | amount(grosze,≥6) | name(≤20) | title(≤32) | r1 | r2 | r3
+  def self.zbp_payment(c)
+    nrb = (c["iban"].presence || c["account"].to_s)
+            .gsub(/\s/, "")
+            .sub(/\A[A-Za-z]{2}/, "")[0, 26]
+    grosze = c["amount"].present? ? (c["amount"].to_f * 100).round : 0
+    amount = format("%06d", grosze)
+    nip = (c["nip"] || "").gsub(/\D/, "")
+    name = (c["payee"] || "").strip[0, 20].to_s
+    title = (c["reference"].presence || c["title"].to_s).strip[0, 32].to_s
+    [nip, "PL", nrb, amount, name, title, "", "", ""].join("|")
+  end
+
+  def self.region_pl?
+    Rails.application.config.x.region.to_s.upcase != "EU"
   end
 end

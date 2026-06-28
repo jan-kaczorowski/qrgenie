@@ -80,6 +80,10 @@ env:
     # Public origin — absolute QR short links, hosted-page URLs, Stripe returns.
     HOST: qrgenie-zaj6n.eu-east-1.migetapp.com
     APP_BASE_URL: https://qrgenie-zaj6n.eu-east-1.migetapp.com
+    # Instance region: PL → Polish ZBP bank-transfer QR + PLN; EU → SEPA/EPC + EUR.
+    # The frontend QR encoder mirrors this; for an EU instance also build the SPA
+    # with VITE_QRGENIE_REGION=EU (Dockerfile build arg) so both sides agree.
+    QRGENIE_REGION: PL
 
 aliases:
   console: app exec --interactive --reuse "bin/rails console"

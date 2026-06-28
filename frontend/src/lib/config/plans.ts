@@ -1,7 +1,14 @@
-export const LIFETIME_LOCK_PRICE = '€49';
+// Single source of truth for pricing. Polish edition: PLN, three tiers.
+// Consumed by the marketing /pricing page, the homepage pricing section, and
+// the in-app /app/billing page.
+
+export const LIFETIME_LOCK_PRICE = '49 zł';
+
+// Billed monthly; ~20% off on annual billing.
+export const ANNUAL_DISCOUNT_NOTE = 'Save ~20% billed annually';
 
 export interface PlanDef {
-	id: 'free' | 'starter' | 'business' | 'agency';
+	id: 'free' | 'pro' | 'business';
 	name: string;
 	price: string;
 	period: string;
@@ -14,57 +21,49 @@ export const PLANS: PlanDef[] = [
 	{
 		id: 'free',
 		name: 'Free',
-		price: '€0',
+		price: '0 zł',
 		period: '/forever',
-		desc: 'For one-off codes and trying things out.',
-		featured: false,
-		features: ['Unlimited static codes', 'PNG & SVG export', 'Basic customization', '2 dynamic codes']
-	},
-	{
-		id: 'starter',
-		name: 'Starter',
-		price: '€7',
-		period: '/month',
-		desc: 'For freelancers and tiny businesses.',
+		desc: 'Try it out — codes that never expire.',
 		featured: false,
 		features: [
-			'5 dynamic codes',
-			'1 hosted landing page',
-			'Basic analytics',
-			'Editable destinations',
+			'Unlimited static codes',
+			'All QR types, incl. bank transfer',
+			'2 permanent dynamic codes',
+			'Logo & colour customisation',
+			'PNG download',
+			'Basic scan count'
+		]
+	},
+	{
+		id: 'pro',
+		name: 'Pro',
+		price: '29 zł',
+		period: '/mo',
+		desc: 'For freelancers and small businesses.',
+		featured: true,
+		features: [
+			'25 dynamic codes',
+			'Full scan analytics',
+			'SVG & EPS export',
+			'Hosted landing pages',
+			'API access — 1,000 req/mo',
 			'Email support'
 		]
 	},
 	{
 		id: 'business',
 		name: 'Business',
-		price: '€19',
-		period: '/month',
-		desc: 'For teams running real print campaigns.',
-		featured: true,
-		features: [
-			'30 dynamic codes',
-			'10 landing pages',
-			'Full analytics & CSV',
-			'Menu, vCard, payment pages',
-			'Campaigns & folders',
-			'Priority support'
-		]
-	},
-	{
-		id: 'agency',
-		name: 'Agency',
-		price: '€49',
-		period: '/month',
-		desc: 'For studios managing many clients.',
+		price: '79 zł',
+		period: '/mo',
+		desc: 'For agencies and larger SMBs.',
 		featured: false,
 		features: [
-			'150 dynamic codes',
-			'Client folders & roles',
-			'Branded PDF reports',
-			'Custom domain',
-			'Bulk CSV creation',
-			'Dedicated support'
+			'Unlimited dynamic codes',
+			'Bulk CSV creation (500/batch)',
+			'Custom domain redirect',
+			'API access — 10,000 req/mo',
+			'White-label (on request)',
+			'Priority support'
 		]
 	}
 ];

@@ -2,6 +2,7 @@
 // This replaces the design's fake qr-engine.js with content that actually scans.
 import type { QrType } from '$types';
 import { BRAND } from '$lib/config/brand';
+import { isPL } from '$lib/config/region';
 
 export interface QrTypeDef {
 	id: QrType;
@@ -88,12 +89,21 @@ export function fieldsFor(type: QrType): FieldDef[] {
 				}
 			];
 		case 'payment':
-			return [
-				{ key: 'payee', label: 'Payee', value: 'Northbridge Studio' },
-				{ key: 'iban', label: 'IBAN', value: 'PL61109010140000071219814321' },
-				{ key: 'amount', label: 'Amount (EUR)', value: '128.00' },
-				{ key: 'reference', label: 'Reference', value: 'INV-0418' }
-			];
+			// PL → Polish ZBP bank-transfer fields; EU → SEPA/EPC fields.
+			return isPL
+				? [
+						{ key: 'payee', label: 'Recipient name (max 20)', value: 'Northbridge Sp. z o.o.' },
+						{ key: 'iban', label: 'Account number (NRB / IBAN)', value: 'PL61109010140000071219814321' },
+						{ key: 'amount', label: 'Amount (PLN) — 0 lets the payer enter it', value: '128.00' },
+						{ key: 'reference', label: 'Transfer title (max 32)', value: 'FV 2025-0418' },
+						{ key: 'nip', label: 'NIP (optional — required for companies)', value: '' }
+					]
+				: [
+						{ key: 'payee', label: 'Payee', value: 'Northbridge Studio' },
+						{ key: 'iban', label: 'IBAN', value: 'DE89370400440532013000' },
+						{ key: 'amount', label: 'Amount (EUR)', value: '128.00' },
+						{ key: 'reference', label: 'Reference', value: 'INV-0418' }
+					];
 		case 'text':
 			return [
 				{
@@ -127,8 +137,8 @@ function vcard(c: Record<string, string>): string {
 	return lines.filter(Boolean).join('\n');
 }
 
-// SEPA EPC069-12 "BCD" string for bank-transfer QR (scannable by EU banking apps).
-function epcPayment(c: Record<string, string>): string {
+// SEPA EPC069-12 "BCD" string for bank-transfer QR (scannable by EU/SEPA banking apps).
+export function epcPayment(c: Record<string, string>): string {
 	const amount = c.amount ? `EUR${Number(c.amount).toFixed(2)}` : '';
 	return [
 		'BCD',
@@ -143,6 +153,25 @@ function epcPayment(c: Record<string, string>): string {
 		(c.reference || '').slice(0, 35),
 		''
 	].join('\n');
+}
+
+// Polish ZBP 2D bank-transfer string (recognised by PL banking apps: PKO IKO,
+// mBank, ING, Santander, Pekao…). Pipe-delimited, 9 fields, per the ZBP
+// recommendation: NIP | country | NRB(26) | amount(grosze,≥6 digits) |
+// recipient name(≤20) | title(≤32) | reserved1 | reserved2 | reserved3.
+export function zbpPayment(c: Record<string, string>): string {
+	// NRB = 26-digit account; strip spaces and a leading 2-letter country prefix
+	// (a Polish IBAN "PL61…" → NRB "61…").
+	const nrb = (c.iban || c.account || '')
+		.replace(/\s/g, '')
+		.replace(/^[A-Za-z]{2}/, '')
+		.slice(0, 26);
+	const grosze = c.amount ? Math.round(Number(c.amount) * 100) : 0;
+	const amount = String(Number.isFinite(grosze) ? grosze : 0).padStart(6, '0');
+	const nip = (c.nip || '').replace(/\D/g, '');
+	const name = (c.payee || '').trim().slice(0, 20);
+	const title = (c.reference || c.title || '').trim().slice(0, 32);
+	return [nip, 'PL', nrb, amount, name, title, '', '', ''].join('|');
 }
 
 /**
@@ -190,7 +219,7 @@ export function encodeValue(
 		case 'links':
 			return c.links || c.title || '';
 		case 'payment':
-			return epcPayment(c);
+			return isPL ? zbpPayment(c) : epcPayment(c);
 		case 'text':
 			return c.text || '';
 		default:

@@ -12,7 +12,9 @@ services:
       POSTGRES_PASSWORD: qrgenie
       POSTGRES_DB: qrgenie_development
     ports:
-      - "5432:5432"
+      # Host port is overridable (default 5432) so the DB can coexist with other
+      # local Postgres instances. Match it with DB_PORT for the Rails app.
+      - "${DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
