@@ -580,7 +580,21 @@
 	"create_campaign_optional": "— optional",
 	"create_campaign_none": "No campaign",
 	"codes_page_title": "QR Codes",
-	"codes_page_sub": "{count} codes total",
+	"codes_page_sub": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} code total",
+				"countPlural=other": "{count} codes total"
+			}
+		}
+	],
 	"codes_new_code": "New code",
 	"codes_search_placeholder": "Search codes…",
 	"codes_filter_all_types": "All types",
@@ -632,7 +646,22 @@
 	"analytics_empty_codes": "No data yet.",
 	"analytics_empty_campaigns": "No campaign data yet.",
 	"analytics_empty_period": "No analytics data available for this period.",
-	"analytics_bar_tooltip": "{date}: {count, plural, one {# scan} other {# scans}}",
+	"analytics_bar_tooltip": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"input date"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{date}: {count} scan",
+				"countPlural=other": "{date}: {count} scans"
+			}
+		}
+	],
 	"settings_head_title": "Settings — QR Genie",
 	"settings_page_title": "Settings",
 	"settings_page_sub": "Manage your profile and workspace.",
@@ -684,7 +713,21 @@
 	"codedetail_lock_price_label": "one-time per code",
 	"codedetail_lock_cta": "Lock this code forever",
 	"codedetail_edit_update_dest": "Update destination",
-	"codedetail_edit_changes": "{count} changes",
+	"codedetail_edit_changes": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} change",
+				"countPlural=other": "{count} changes"
+			}
+		}
+	],
 	"codedetail_edit_redirect_instant": "Redirect will update instantly",
 	"codedetail_edit_btn_update": "Update destination",
 	"codedetail_edit_placeholder": "https://new-destination.com",
@@ -716,8 +759,37 @@
 	"camp_empty_title": "No campaigns yet",
 	"camp_empty_body": "Group your QR codes into campaigns for easier analytics and management.",
 	"camp_empty_cta": "Create campaign",
-	"camp_stat_codes": "{count} codes",
-	"camp_stat_scans": "{count, number} scans",
+	"camp_stat_codes": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} code",
+				"countPlural=other": "{count} codes"
+			}
+		}
+	],
+	"camp_stat_scans": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local countNum = count: number"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{countNum} scan",
+				"countPlural=other": "{countNum} scans"
+			}
+		}
+	],
 	"landing_page_title": "Landing Pages",
 	"landing_page_sub": "Hosted mobile pages your QR codes can point to.",
 	"landing_btn_new": "New page",
@@ -865,7 +937,21 @@
 	"dash_empty_title": "No QR codes yet",
 	"dash_empty_body": "Create your first QR code and start tracking scans.",
 	"dash_empty_cta": "Create QR code",
-	"dash_scans": "{count} scans",
+	"dash_scans": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} scan",
+				"countPlural=other": "{count} scans"
+			}
+		}
+	],
 	"dash_time_never": "Never",
 	"dash_time_just_now": "Just now",
 	"dash_time_minutes_ago": "{mins} mins ago",

@@ -28,7 +28,23 @@
 	"dash_empty_title": "Brak kodów QR",
 	"dash_empty_body": "Utwórz swój pierwszy kod QR i zacznij śledzić skanowania.",
 	"dash_empty_cta": "Utwórz kod QR",
-	"dash_scans": "{count} skanowania",
+	"dash_scans": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} skan",
+				"countPlural=few": "{count} skany",
+				"countPlural=many": "{count} skanów",
+				"countPlural=other": "{count} skanu"
+			}
+		}
+	],
 	"dash_time_never": "Nigdy",
 	"dash_time_just_now": "Przed chwilą",
 	"dash_time_minutes_ago": "{mins} min. temu",

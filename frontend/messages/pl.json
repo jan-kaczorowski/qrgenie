@@ -40,8 +40,8 @@
 	"cancel_state_dynamic_title": "Kody dynamiczne przechodzą w tryb bezpieczny, nie są usuwane",
 	"cancel_state_dynamic_body": "Po anulowaniu subskrypcji Twoje kody dynamiczne nie są kasowane. Przełączają się w <b>tryb bezpieczny</b> — nadal przekierowują do ostatnio ustawionego celu. Edycja, analityka i harmonogramowanie są wstrzymane. Możesz je w każdej chwili reaktywować.",
 	"cancel_state_export_title": "Eksportuj wszystko w dowolnym momencie",
-	"cancel_state_export_body": "Pobierz obrazy kodów QR (PNG, SVG), historię celów przekierowań oraz statystyki skanowań w formacie CSV — przed anulowaniem lub po nim. Żadnych danych jako zakładnika, nigdy.",
-	"cancel_lock_h3": "Blokada przekierowania dożywotniego — {price} jednorazowo",
+	"cancel_state_export_body": "Pobierz obrazy kodów QR (PNG, SVG), historię celów przekierowań oraz statystyki skanowań w formacie CSV w dowolnym momencie — przed anulowaniem lub po nim. Nigdy nie przetrzymujemy Twoich danych jak zakładnika.",
+	"cancel_lock_h3": "Dożywotnia blokada przekierowania — {price} jednorazowo",
 	"cancel_lock_body": "Dla materiałów drukowanych, które nigdy nie mogą stracić aktualności — opakowania, reklamy zewnętrzne, wartościowe zasoby. Płacisz raz za kod i gwarantujesz działanie przekierowania na zawsze, niezależnie od subskrypcji. Kod jest Twój.",
 	"cancel_lock_feat_redirect": "Przekierowanie gwarantowane na zawsze, niezależnie od subskrypcji",
 	"cancel_lock_feat_history": "Pełna historia skanowań zachowana",
@@ -57,7 +57,7 @@
 	"cancel_commit_2_body": "Tryb bezpieczny oznacza, że kod nadal wskazuje na ostatni cel. Nikt nie zeskanuje Twojego kodu i nie trafi na martwą stronę.",
 	"cancel_commit_3_title": "Zawsze umożliwimy Ci eksport danych",
 	"cancel_commit_3_body": "Twoje obrazy, cele przekierowań i historia skanowań należą do Ciebie. Możesz je wyeksportować w dowolnym momencie, bezpłatnie.",
-	"cancel_commit_4_title": "Darzymy Cię 30 dniami na przemyślenie decyzji",
+	"cancel_commit_4_title": "Dajemy Ci 30 dni na przemyślenie decyzji",
 	"cancel_commit_4_body": "Jeśli anulujesz subskrypcję, a potem zmienisz zdanie, reaktywacja natychmiast przywraca wszystkie kody i historię.",
 	"cancel_final_h2_plain": "Kody QR, które ",
 	"cancel_final_h2_highlight": "pozostają Twoje.",
@@ -65,7 +65,7 @@
 	"cancel_final_cta_create": "Utwórz bezpłatny kod QR",
 	"cancel_final_cta_pricing": "Zobacz cennik",
 	"plan_annual_note": "Oszczędź ~20% przy rozliczeniu rocznym",
-	"plan_free_name": "Bezpłatny",
+	"plan_free_name": "Free",
 	"plan_free_period": "/na zawsze",
 	"plan_free_desc": "Wypróbuj — kody, które nigdy nie wygasają.",
 	"plan_free_feature_1": "Nieograniczone kody statyczne",
@@ -142,7 +142,7 @@
 	"field_payment_eu_payee_label": "Odbiorca",
 	"field_payment_eu_iban_label": "IBAN",
 	"field_payment_eu_amount_label": "Kwota (EUR)",
-	"field_payment_eu_reference_label": "Tytuł / referencja",
+	"field_payment_eu_reference_label": "Tytuł przelewu",
 	"field_text_text_label": "Treść tekstu",
 	"field_default_content_label": "Treść",
 	"gdpr_head_title": "Oświadczenie RODO — {brand}",
@@ -161,7 +161,7 @@
 	"gdpr_lawful_contract_label": "Wykonanie umowy",
 	"gdpr_lawful_contract_text": "Przetwarzanie danych Twojego konta, treści kodów QR oraz stron hostowanych jest niezbędne do świadczenia usługi, którą zamówiłeś(-aś) (art. 6 ust. 1 lit. b RODO).",
 	"gdpr_lawful_legint_label": "Prawnie uzasadnione interesy",
-	"gdpr_lawful_legint_text": "Agregowanie zanonimizowanych analityk skanowań w celu ulepszania platformy i zapobiegania nadużyciom (art. 6 ust. 1 lit. f RODO). Oceniliśmy, że nasze interesy nie naruszają Twoich praw i wolności.",
+	"gdpr_lawful_legint_text": "Agregowanie zanonimizowanych danych analitycznych dotyczących skanowań w celu ulepszania platformy i zapobiegania nadużyciom (art. 6 ust. 1 lit. f RODO). Oceniliśmy, że interesy te nie są nadrzędne wobec Twoich praw i wolności.",
 	"gdpr_lawful_legalob_label": "Obowiązek prawny",
 	"gdpr_lawful_legalob_text": "Przechowywanie dokumentów księgowych zgodnie z wymogami unijnych przepisów rachunkowych (art. 6 ust. 1 lit. c RODO).",
 	"gdpr_lawful_consent_label": "Zgoda",
@@ -193,7 +193,7 @@
 	"gdpr_rights_art77_title": "Prawo do wniesienia skargi do organu nadzorczego",
 	"gdpr_rights_art77_body": "Masz prawo wnieść skargę do organu nadzorczego w swoim państwie członkowskim UE. W Irlandii jest to Komisja Ochrony Danych (dataprotection.ie); w Polsce — Urząd Ochrony Danych Osobowych (uodo.gov.pl).",
 	"gdpr_export_h2": "Eksport danych — „Eksportuj moje dane”",
-	"gdpr_export_intro": "{brand} udostępnia jednoklinkowy eksport danych zgodny z RODO w sekcji Ustawienia → Eksportuj moje dane. Eksport to plik JSON zawierający:",
+	"gdpr_export_intro": "{brand} udostępnia eksport danych zgodny z RODO dostępny jednym kliknięciem w sekcji Ustawienia → Eksportuj moje dane. Eksport to plik JSON zawierający:",
 	"gdpr_export_li_profile": "Profil Twojego konta (imię i nazwisko, adres e-mail, plan, data założenia konta)",
 	"gdpr_export_li_campaigns": "Wszystkie Twoje kampanie wraz z nazwami, kolorami i liczbą kodów",
 	"gdpr_export_li_pages": "Wszystkie Twoje strony docelowe wraz z ich treścią",
@@ -212,7 +212,7 @@
 	"gdpr_subprocessors_stripe_purpose": "Obsługa płatności",
 	"gdpr_subprocessors_stripe_location": "USA / UE",
 	"gdpr_subprocessors_stripe_basis": "SCC",
-	"gdpr_subprocessors_postmark_purpose": "Poczta transakcyjna (paragony, powiadomienia konta)",
+	"gdpr_subprocessors_postmark_purpose": "E-maile transakcyjne (potwierdzenia płatności, powiadomienia dotyczące konta)",
 	"gdpr_subprocessors_postmark_location": "USA",
 	"gdpr_subprocessors_postmark_basis": "SCC",
 	"gdpr_subprocessors_cloudflare_purpose": "DNS, ochrona przed DDoS, cache CDN",
@@ -397,9 +397,9 @@
 	"privacy_hero_last_updated": "Ostatnia aktualizacja: {date}",
 	"privacy_s1_heading": "1. Jakie dane zbieramy",
 	"privacy_s1_account_h": "Dane konta",
-	"privacy_s1_account_p": "Podczas rejestracji w {brand} zbieramy Twoje imię i nazwisko, adres e-mail oraz zaszyfrowane hasło. Dane te służą do identyfikacji użytkownika, wysyłania ważnych wiadomości systemowych (potwierdzenia, powiadomienia o bezpieczeństwie) oraz umożliwienia bezpiecznego logowania.",
+	"privacy_s1_account_p": "Podczas rejestracji w {brand} zbieramy Twoje imię i nazwisko, adres e-mail oraz zahaszowane hasło. Dane te służą do identyfikacji użytkownika, wysyłania ważnych wiadomości systemowych (potwierdzenia płatności, powiadomienia o bezpieczeństwie) oraz umożliwienia bezpiecznego logowania.",
 	"privacy_s1_billing_h": "Dane rozliczeniowe",
-	"privacy_s1_billing_p": "{brand} przechowuje wyłącznie identyfikator subskrypcji i informację o wybranym planie — nigdy nie mamy dostępu do pełnego numeru karty, kodu CVV ani danych bankowych.",
+	"privacy_s1_billing_p": "{brand} przechowuje wyłącznie identyfikator subskrypcji i informację o wybranym planie — nigdy nie mamy dostępu do pełnego numeru karty, kodu CVC ani danych bankowych, ani ich nie przechowujemy.",
 	"privacy_s1_billing_stripe": "W przypadku subskrypcji płatnego planu płatności są realizowane przez naszego dostawcę usług płatniczych (Stripe).",
 	"privacy_s1_qr_h": "Treść kodów QR i hostowane strony",
 	"privacy_s1_qr_p": "Przechowujemy treści wprowadzone podczas tworzenia kodów QR (adresy URL, dane vCard, menu itp.) oraz wszelkie opublikowane strony docelowe. Dane te należą do Ciebie — możesz je wyeksportować lub usunąć w dowolnym momencie w sekcji Ustawienia → Eksportuj moje dane.",
@@ -411,13 +411,13 @@
 	"privacy_s1_scan_li_referrer": "Nagłówek Referer — wartość nagłówka HTTP Referer, jeśli jest dostępna, wskazująca źródło skanowania.",
 	"privacy_s1_scan_outro": "Nie śledzimy poszczególnych użytkowników pomiędzy skanowaniami. Każde skanowanie jest zdarzeniem anonimowym.",
 	"privacy_s1_logs_h": "Dane użytkowania i logi systemowe",
-	"privacy_s1_logs_p": "Nasze serwery generują standardowe logi dostępu (metoda, ścieżka, kod statusu, czas odpowiedzi). Są one wykorzystywane wyłącznie do debugowania i monitorowania bezpieczeństwa i są przechowywane przez maksymalnie 30 dni.",
+	"privacy_s1_logs_p": "Nasze serwery generują standardowe logi dostępu (metoda, ścieżka, kod statusu, czas odpowiedzi). Są one wykorzystywane do debugowania i monitorowania bezpieczeństwa oraz przechowywane przez maksymalnie 30 dni.",
 	"privacy_s2_heading": "2. Jak wykorzystujemy Twoje dane",
 	"privacy_s2_intro": "Przetwarzamy Twoje dane osobowe w następujących celach:",
 	"privacy_s2_li_service": "Świadczenie usługi — tworzenie, przechowywanie i przekierowywanie kodów QR; serwowanie hostowanych stron docelowych.",
 	"privacy_s2_li_analytics": "Analityka — agregowanie zdarzeń skanowania w panelu dostępnym w sekcji Analityka. Nie sprzedajemy tych danych ani nie udostępniamy ich reklamodawcom.",
 	"privacy_s2_li_billing": "Rozliczenia i zarządzanie kontem — przetwarzanie płatności, wystawianie faktur oraz powiadamianie o zmianach planu.",
-	"privacy_s2_li_security": "Bezpieczeństwo i zapobieganie nadużyciom — wykrywanie nietypowych wzorów dostępu, zapobieganie spamowi i utrzymywanie bezpieczeństwa platformy.",
+	"privacy_s2_li_security": "Bezpieczeństwo i zapobieganie nadużyciom — wykrywanie nietypowych wzorców dostępu, zapobieganie spamowi i utrzymywanie bezpieczeństwa platformy.",
 	"privacy_s2_li_improvement": "Rozwój produktu — analiza zagregowanego sposobu korzystania z funkcji w celu ulepszania {brand}. Nie stosujemy zewnętrznego śledzenia behawioralnego (brak Hotjar, Mixpanel ani Meta Pixel).",
 	"privacy_s3_heading": "3. Pliki cookie",
 	"privacy_s3_intro": "{brand} używa wyłącznie niezbędnych plików cookie i lokalnego przechowywania danych w przeglądarce:",
@@ -440,11 +440,11 @@
 	"privacy_s6_heading": "6. Komu udostępniamy dane",
 	"privacy_s6_p_pre": "Nie sprzedajemy Twoich danych. Udostępniamy je wyłącznie minimalnej liczbie podmiotów przetwarzających niezbędnych do świadczenia usługi. Aktualna lista podmiotów przetwarzających znajduje się w naszym",
 	"privacy_s6_gdpr_link": "oświadczeniu RODO",
-	"privacy_s6_p_post": "",
+	"privacy_s6_p_post": ".",
 	"privacy_s7_heading": "7. Bezpieczeństwo",
 	"privacy_s7_p": "Wszystkie dane są przesyłane przez HTTPS (TLS 1.2+). Hasła są przechowywane jako skróty bcrypt. Kopie zapasowe baz danych są szyfrowane w spoczynku. Stosujemy zasadę minimalnych uprawnień do wszystkich wewnętrznych dostępów. Żaden system bezpieczeństwa nie jest doskonały, dokładamy jednak wszelkich starań i powiadomimy Cię w ciągu 72 godzin, jeśli naruszenie bezpieczeństwa dotknie Twoich danych osobowych.",
 	"privacy_s8_heading": "8. Małoletni",
-	"privacy_s8_p": "Usługa {brand} nie jest skierowana do dzieci poniżej 16. roku życia. Nie zbieramy świadomie danych od osób w tym wieku. Jeśli uważasz, że tak się stało, prosimy o kontakt — niezwłocznie usuniemy takie dane.",
+	"privacy_s8_p": "Usługa {brand} nie jest skierowana do dzieci poniżej 16. roku życia. Nie zbieramy świadomie danych od osób poniżej tego wieku. Jeśli uważasz, że tak się stało, prosimy o kontakt — niezwłocznie usuniemy takie dane.",
 	"privacy_s9_heading": "9. Zmiany niniejszej polityki",
 	"privacy_s9_p": "Niniejsza Polityka prywatności może być okresowo aktualizowana. O istotnych zmianach poinformujemy Cię drogą e-mailową oraz zaktualizujemy datę \"Ostatniej aktualizacji\" widoczną u góry tej strony. Dalsze korzystanie z {brand} po wejściu zmian w życie oznacza akceptację zmienionej polityki.",
 	"privacy_s10_heading": "10. Kontakt",
@@ -580,7 +580,23 @@
 	"create_campaign_optional": "— opcjonalnie",
 	"create_campaign_none": "Bez kampanii",
 	"codes_page_title": "Kody QR",
-	"codes_page_sub": "{count} kodów łącznie",
+	"codes_page_sub": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} kod łącznie",
+				"countPlural=few": "{count} kody łącznie",
+				"countPlural=many": "{count} kodów łącznie",
+				"countPlural=other": "{count} kodu łącznie"
+			}
+		}
+	],
 	"codes_new_code": "Nowy kod",
 	"codes_search_placeholder": "Szukaj kodów…",
 	"codes_filter_all_types": "Wszystkie typy",
@@ -632,7 +648,24 @@
 	"analytics_empty_codes": "Brak danych.",
 	"analytics_empty_campaigns": "Brak danych kampanii.",
 	"analytics_empty_period": "Brak danych analitycznych dla wybranego okresu.",
-	"analytics_bar_tooltip": "{date}: {count, plural, one {# skan} few {# skany} many {# skanów} other {# skanu}}",
+	"analytics_bar_tooltip": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"input date"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{date}: {count} skan",
+				"countPlural=few": "{date}: {count} skany",
+				"countPlural=many": "{date}: {count} skanów",
+				"countPlural=other": "{date}: {count} skanu"
+			}
+		}
+	],
 	"settings_head_title": "Ustawienia — QR Genie",
 	"settings_page_title": "Ustawienia",
 	"settings_page_sub": "Zarządzaj swoim profilem i przestrzenią roboczą.",
@@ -684,7 +717,23 @@
 	"codedetail_lock_price_label": "jednorazowo za kod",
 	"codedetail_lock_cta": "Zablokuj ten kod na zawsze",
 	"codedetail_edit_update_dest": "Aktualizuj cel",
-	"codedetail_edit_changes": "{count} zmian",
+	"codedetail_edit_changes": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} zmiana",
+				"countPlural=few": "{count} zmiany",
+				"countPlural=many": "{count} zmian",
+				"countPlural=other": "{count} zmiany"
+			}
+		}
+	],
 	"codedetail_edit_redirect_instant": "Przekierowanie zostanie zaktualizowane natychmiast",
 	"codedetail_edit_btn_update": "Aktualizuj cel",
 	"codedetail_edit_placeholder": "https://nowy-cel.pl",
@@ -716,8 +765,41 @@
 	"camp_empty_title": "Brak kampanii",
 	"camp_empty_body": "Grupuj kody QR w kampanie, aby łatwiej zarządzać statystykami i kodami.",
 	"camp_empty_cta": "Utwórz kampanię",
-	"camp_stat_codes": "{count} kodów",
-	"camp_stat_scans": "{count} skanów",
+	"camp_stat_codes": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} kod",
+				"countPlural=few": "{count} kody",
+				"countPlural=many": "{count} kodów",
+				"countPlural=other": "{count} kodu"
+			}
+		}
+	],
+	"camp_stat_scans": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local countNum = count: number"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{countNum} skan",
+				"countPlural=few": "{countNum} skany",
+				"countPlural=many": "{countNum} skanów",
+				"countPlural=other": "{countNum} skanu"
+			}
+		}
+	],
 	"landing_page_title": "Strony docelowe",
 	"landing_page_sub": "Mobilne strony hostowane, do których mogą prowadzić Twoje kody QR.",
 	"landing_btn_new": "Nowa strona",
@@ -865,7 +947,23 @@
 	"dash_empty_title": "Brak kodów QR",
 	"dash_empty_body": "Utwórz swój pierwszy kod QR i zacznij śledzić skanowania.",
 	"dash_empty_cta": "Utwórz kod QR",
-	"dash_scans": "{count} skanowania",
+	"dash_scans": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} skan",
+				"countPlural=few": "{count} skany",
+				"countPlural=many": "{count} skanów",
+				"countPlural=other": "{count} skanu"
+			}
+		}
+	],
 	"dash_time_never": "Nigdy",
 	"dash_time_just_now": "Przed chwilą",
 	"dash_time_minutes_ago": "{mins} min. temu",

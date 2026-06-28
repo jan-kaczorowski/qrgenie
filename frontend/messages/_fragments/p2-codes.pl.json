@@ -13,7 +13,23 @@
 	"create_campaign_optional": "— opcjonalnie",
 	"create_campaign_none": "Bez kampanii",
 	"codes_page_title": "Kody QR",
-	"codes_page_sub": "{count} kodów łącznie",
+	"codes_page_sub": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} kod łącznie",
+				"countPlural=few": "{count} kody łącznie",
+				"countPlural=many": "{count} kodów łącznie",
+				"countPlural=other": "{count} kodu łącznie"
+			}
+		}
+	],
 	"codes_new_code": "Nowy kod",
 	"codes_search_placeholder": "Szukaj kodów…",
 	"codes_filter_all_types": "Wszystkie typy",

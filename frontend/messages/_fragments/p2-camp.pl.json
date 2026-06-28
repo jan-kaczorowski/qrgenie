@@ -16,6 +16,39 @@
 	"camp_empty_title": "Brak kampanii",
 	"camp_empty_body": "Grupuj kody QR w kampanie, aby łatwiej zarządzać statystykami i kodami.",
 	"camp_empty_cta": "Utwórz kampanię",
-	"camp_stat_codes": "{count} kodów",
-	"camp_stat_scans": "{count} skanów"
+	"camp_stat_codes": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} kod",
+				"countPlural=few": "{count} kody",
+				"countPlural=many": "{count} kodów",
+				"countPlural=other": "{count} kodu"
+			}
+		}
+	],
+	"camp_stat_scans": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local countNum = count: number"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{countNum} skan",
+				"countPlural=few": "{countNum} skany",
+				"countPlural=many": "{countNum} skanów",
+				"countPlural=other": "{countNum} skanu"
+			}
+		}
+	]
 }

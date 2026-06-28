@@ -13,7 +13,21 @@
 	"create_campaign_optional": "— optional",
 	"create_campaign_none": "No campaign",
 	"codes_page_title": "QR Codes",
-	"codes_page_sub": "{count} codes total",
+	"codes_page_sub": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} code total",
+				"countPlural=other": "{count} codes total"
+			}
+		}
+	],
 	"codes_new_code": "New code",
 	"codes_search_placeholder": "Search codes…",
 	"codes_filter_all_types": "All types",

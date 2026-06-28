@@ -19,7 +19,21 @@
 	"codedetail_lock_price_label": "one-time per code",
 	"codedetail_lock_cta": "Lock this code forever",
 	"codedetail_edit_update_dest": "Update destination",
-	"codedetail_edit_changes": "{count} changes",
+	"codedetail_edit_changes": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} change",
+				"countPlural=other": "{count} changes"
+			}
+		}
+	],
 	"codedetail_edit_redirect_instant": "Redirect will update instantly",
 	"codedetail_edit_btn_update": "Update destination",
 	"codedetail_edit_placeholder": "https://new-destination.com",

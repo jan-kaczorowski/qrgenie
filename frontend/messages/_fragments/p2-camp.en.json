@@ -16,6 +16,35 @@
 	"camp_empty_title": "No campaigns yet",
 	"camp_empty_body": "Group your QR codes into campaigns for easier analytics and management.",
 	"camp_empty_cta": "Create campaign",
-	"camp_stat_codes": "{count} codes",
-	"camp_stat_scans": "{count, number} scans"
+	"camp_stat_codes": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} code",
+				"countPlural=other": "{count} codes"
+			}
+		}
+	],
+	"camp_stat_scans": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local countNum = count: number"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{countNum} scan",
+				"countPlural=other": "{countNum} scans"
+			}
+		}
+	]
 }

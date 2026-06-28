@@ -28,7 +28,21 @@
 	"dash_empty_title": "No QR codes yet",
 	"dash_empty_body": "Create your first QR code and start tracking scans.",
 	"dash_empty_cta": "Create QR code",
-	"dash_scans": "{count} scans",
+	"dash_scans": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} scan",
+				"countPlural=other": "{count} scans"
+			}
+		}
+	],
 	"dash_time_never": "Never",
 	"dash_time_just_now": "Just now",
 	"dash_time_minutes_ago": "{mins} mins ago",
