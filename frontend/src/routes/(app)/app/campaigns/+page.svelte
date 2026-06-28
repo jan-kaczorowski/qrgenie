@@ -17,6 +17,7 @@
 		BarChart2,
 		Loader
 	} from '@lucide/svelte';
+	import { m } from '$lib/paraglide/messages';
 
 	let campList: Campaign[] = $state([]);
 	let loading = $state(true);
@@ -87,7 +88,7 @@
 	}
 
 	async function doDelete(camp: Campaign) {
-		if (!confirm(`Delete campaign "${camp.name}"? Codes won't be deleted.`)) return;
+		if (!confirm(m.camp_confirm_delete({ name: camp.name }))) return;
 		busyIds = new Set([...busyIds, camp.id]);
 		try {
 			await campaigns.destroy(camp.id);
@@ -102,12 +103,12 @@
 
 <div class="app-topbar">
 	<div>
-		<h1 class="page-title">Campaigns</h1>
-		<p class="page-sub">Organise your codes into folders for easy management.</p>
+		<h1 class="page-title">{m.camp_page_title()}</h1>
+		<p class="page-sub">{m.camp_page_sub()}</p>
 	</div>
 	<button class="btn btn-gradient" onclick={() => (showCreate = !showCreate)}>
 		<Plus size={16} />
-		New campaign
+		{m.camp_btn_new()}
 	</button>
 </div>
 
@@ -120,21 +121,21 @@
 
 {#if showCreate}
 	<div class="app-card create-form">
-		<div class="create-form__title">New campaign</div>
+		<div class="create-form__title">{m.camp_create_form_title()}</div>
 		<div class="create-form__row">
 			<div class="field" style="flex:1">
-				<label class="field__label" for="camp-name">Name</label>
+				<label class="field__label" for="camp-name">{m.camp_field_name_label()}</label>
 				<input
 					id="camp-name"
 					class="field__input"
 					type="text"
-					placeholder="Campaign name"
+					placeholder={m.camp_field_name_placeholder()}
 					bind:value={newName}
 					onkeydown={(e) => e.key === 'Enter' && create()}
 				/>
 			</div>
 			<div>
-				<div class="field__label" style="font-size:12px;font-weight:600;color:var(--fg-2);margin-bottom:6px">Color</div>
+				<div class="field__label" style="font-size:12px;font-weight:600;color:var(--fg-2);margin-bottom:6px">{m.camp_field_color_label()}</div>
 				<div class="palette">
 					{#each PALETTE as c}
 						<button
@@ -148,10 +149,10 @@
 			</div>
 		</div>
 		<div class="create-form__actions">
-			<button class="btn btn-secondary btn-sm" onclick={() => (showCreate = false)}>Cancel</button>
+			<button class="btn btn-secondary btn-sm" onclick={() => (showCreate = false)}>{m.camp_btn_cancel()}</button>
 			<button class="btn btn-gradient btn-sm" onclick={create} disabled={creating || !newName.trim()}>
 				{#if creating}<Loader size={14} class="spin" />{/if}
-				Create
+				{m.camp_btn_create()}
 			</button>
 		</div>
 	</div>
@@ -167,9 +168,9 @@
 	<div class="app-card">
 		<EmptyState
 			icon={Folder}
-			title="No campaigns yet"
-			body="Group your QR codes into campaigns for easier analytics and management."
-			cta="Create campaign"
+			title={m.camp_empty_title()}
+			body={m.camp_empty_body()}
+			cta={m.camp_empty_cta()}
 			onclick={() => (showCreate = true)}
 		/>
 	</div>
@@ -210,10 +211,10 @@
 							<Folder size={22} />
 						</div>
 						<div class="camp-actions">
-							<button class="icon-btn" onclick={() => startEdit(camp)} title="Rename">
+							<button class="icon-btn" onclick={() => startEdit(camp)} title={m.camp_btn_rename_title()}>
 								<Pencil size={15} />
 							</button>
-							<button class="icon-btn icon-btn--danger" onclick={() => doDelete(camp)} title="Delete">
+							<button class="icon-btn icon-btn--danger" onclick={() => doDelete(camp)} title={m.camp_btn_delete_title()}>
 								<Trash2 size={15} />
 							</button>
 						</div>
@@ -222,11 +223,11 @@
 					<div class="camp-card__stats">
 						<div class="camp-stat">
 							<QrIcon size={13} />
-							{camp.qr_codes_count} code{camp.qr_codes_count !== 1 ? 's' : ''}
+							{m.camp_stat_codes({ count: camp.qr_codes_count })}
 						</div>
 						<div class="camp-stat">
 							<BarChart2 size={13} />
-							{camp.scan_count.toLocaleString()} scans
+							{m.camp_stat_scans({ count: camp.scan_count })}
 						</div>
 					</div>
 					<a
@@ -234,7 +235,7 @@
 						class="btn btn-secondary btn-sm"
 						style="width:100%;margin-top:14px;text-align:center"
 					>
-						View codes
+						{m.camp_btn_view_codes()}
 					</a>
 				{/if}
 			</div>

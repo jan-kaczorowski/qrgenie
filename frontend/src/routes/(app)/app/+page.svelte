@@ -17,6 +17,8 @@
 		ChevronRight,
 		Activity
 	} from '@lucide/svelte';
+	import { m } from '$lib/paraglide/messages';
+	import { formatNumber } from '$utils/format';
 
 	let codes: QrCode[] = $state([]);
 	let overview: Analytics | null = $state(null);
@@ -32,7 +34,7 @@
 			codes = codesData;
 			overview = analyticsData;
 		} catch (e) {
-			error = e instanceof ApiError ? e.message : 'Failed to load dashboard';
+			error = e instanceof ApiError ? e.message : m.dash_error_load();
 		} finally {
 			loading = false;
 		}
@@ -49,7 +51,7 @@
 	}
 
 	function getWeeklyScans(): string {
-		if (overview) return (overview as Analytics).series.slice(-7).reduce((a: number, s: { scans: number }) => a + s.scans, 0).toLocaleString();
+		if (overview) return formatNumber((overview as Analytics).series.slice(-7).reduce((a: number, s: { scans: number }) => a + s.scans, 0));
 		return '—';
 	}
 
@@ -64,32 +66,32 @@
 	}
 
 	function timeAgo(dateStr: string | null) {
-		if (!dateStr) return 'Never';
+		if (!dateStr) return m.dash_time_never();
 		const diff = Date.now() - new Date(dateStr).getTime();
 		const mins = Math.floor(diff / 60000);
-		if (mins < 1) return 'Just now';
-		if (mins < 60) return `${mins}m ago`;
+		if (mins < 1) return m.dash_time_just_now();
+		if (mins < 60) return m.dash_time_minutes_ago({ mins });
 		const hrs = Math.floor(mins / 60);
-		if (hrs < 24) return `${hrs}h ago`;
-		return `${Math.floor(hrs / 24)}d ago`;
+		if (hrs < 24) return m.dash_time_hours_ago({ hrs });
+		return m.dash_time_days_ago({ days: Math.floor(hrs / 24) });
 	}
 
 	function greeting() {
 		const h = new Date().getHours();
-		if (h < 12) return 'Good morning';
-		if (h < 17) return 'Good afternoon';
-		return 'Good evening';
+		if (h < 12) return m.dash_greeting_morning();
+		if (h < 17) return m.dash_greeting_afternoon();
+		return m.dash_greeting_evening();
 	}
 </script>
 
 <div class="app-topbar">
 	<div>
 		<div class="dash-greeting">{greeting()}, {authStore.user?.name?.split(' ')[0] ?? 'there'}</div>
-		<div class="dash-sub">Here's what's happening with your codes.</div>
+		<div class="dash-sub">{m.dash_subtitle()}</div>
 	</div>
 	<a href="/app/create" class="btn btn-gradient">
 		<Plus size={16} />
-		Create QR code
+		{m.dash_create_cta()}
 	</a>
 </div>
 
@@ -111,21 +113,21 @@
 				<QrIcon size={20} />
 			</div>
 			<div class="dash-kpi__val">{totalCodes}</div>
-			<div class="dash-kpi__lbl">Total codes</div>
+			<div class="dash-kpi__lbl">{m.dash_kpi_total_codes()}</div>
 		</div>
 		<div class="dash-kpi app-card">
 			<div class="dash-kpi__icon" style="background: var(--success-subtle); color: var(--success)">
 				<TrendingUp size={20} />
 			</div>
-			<div class="dash-kpi__val">{totalScans.toLocaleString()}</div>
-			<div class="dash-kpi__lbl">Total scans</div>
+			<div class="dash-kpi__val">{formatNumber(totalScans)}</div>
+			<div class="dash-kpi__lbl">{m.dash_kpi_total_scans()}</div>
 		</div>
 		<div class="dash-kpi app-card">
 			<div class="dash-kpi__icon" style="background: rgba(1,134,216,0.1); color: var(--brand-sky)">
 				<Zap size={20} />
 			</div>
 			<div class="dash-kpi__val">{dynamicCount}</div>
-			<div class="dash-kpi__lbl">Dynamic codes</div>
+			<div class="dash-kpi__lbl">{m.dash_kpi_dynamic_codes()}</div>
 		</div>
 		<div class="dash-kpi app-card">
 			<div class="dash-kpi__icon" style="background: var(--warning-subtle); color: var(--warning)">
@@ -134,17 +136,17 @@
 			<div class="dash-kpi__val">
 				{getWeeklyScans()}
 			</div>
-			<div class="dash-kpi__lbl">Scans this week</div>
+			<div class="dash-kpi__lbl">{m.dash_kpi_weekly_scans()}</div>
 		</div>
 	</div>
 
 	<!-- Recent codes -->
 	<div class="dash-section">
 		<div class="dash-section__head">
-			<h2 class="dash-section__title">Recent codes</h2>
+			<h2 class="dash-section__title">{m.dash_recent_codes_title()}</h2>
 			{#if codes.length > 0}
 				<a href="/app/qr-codes" class="dash-section__link">
-					View all <ChevronRight size={14} />
+					{m.dash_view_all()} <ChevronRight size={14} />
 				</a>
 			{/if}
 		</div>
@@ -153,9 +155,9 @@
 			<div class="app-card">
 				<EmptyState
 					icon={QrIcon}
-					title="No QR codes yet"
-					body="Create your first QR code and start tracking scans."
-					cta="Create QR code"
+					title={m.dash_empty_title()}
+					body={m.dash_empty_body()}
+					cta={m.dash_empty_cta()}
 					href="/app/create"
 				/>
 			</div>
@@ -182,7 +184,7 @@
 						</div>
 						<div class="dash-code__scans">
 							<Activity size={14} class="ic" />
-							{code.scan_count.toLocaleString()} scans
+							{m.dash_scans({ count: code.scan_count })}
 						</div>
 						<div class="dash-code__time">{timeAgo(code.last_scan_at)}</div>
 						<ChevronRight size={16} class="dash-code__arrow" />
@@ -198,9 +200,9 @@
 		{#if ov.series.length > 0}
 		<div class="dash-section">
 			<div class="dash-section__head">
-				<h2 class="dash-section__title">Scan activity (7 days)</h2>
+				<h2 class="dash-section__title">{m.dash_activity_title()}</h2>
 				<a href="/app/analytics" class="dash-section__link">
-					Full analytics <ChevronRight size={14} />
+					{m.dash_full_analytics()} <ChevronRight size={14} />
 				</a>
 			</div>
 			<div class="app-card" style="padding: 24px">
@@ -210,7 +212,7 @@
 						<div
 							class="chart__bar"
 							style="height: {Math.max((bar.scans / max) * 100, 4)}%"
-							title="{bar.date}: {bar.scans} scans"
+							title="{bar.date}: {m.dash_scans({ count: bar.scans })}"
 						></div>
 					{/each}
 				</div>

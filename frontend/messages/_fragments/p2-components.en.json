@@ -1,0 +1,39 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "appui_status_static": "Static",
+  "appui_status_live": "Live",
+  "appui_status_paused": "Paused",
+  "appui_status_safe_mode": "Safe Mode",
+
+  "appui_builder_mode_static": "Static",
+  "appui_builder_mode_dynamic": "Dynamic",
+  "appui_builder_mode_dynamic_hint": "Editable after printing · Scan tracking",
+
+  "appui_builder_panel_name_title": "Code name",
+  "appui_builder_name_label": "Name (for your dashboard)",
+  "appui_builder_name_placeholder": "e.g. Spring Menu 2025",
+
+  "appui_builder_panel_type_title": "QR type",
+  "appui_builder_type_supports_dynamic": "Supports dynamic",
+
+  "appui_builder_panel_content_title": "Content",
+  "appui_builder_content_static_only": "Static only for this type",
+
+  "appui_builder_panel_design_title": "Design",
+  "appui_builder_design_color_label": "Color",
+  "appui_builder_design_module_style_label": "Module style",
+  "appui_builder_design_style_square": "Square",
+  "appui_builder_design_style_rounded": "Rounded",
+  "appui_builder_design_style_dots": "Dots",
+  "appui_builder_design_frame_label": "Frame label",
+  "appui_builder_design_include_logo": "Include logo",
+
+  "appui_builder_color_brand_gradient": "Brand gradient",
+  "appui_builder_color_black": "Black",
+  "appui_builder_color_blue": "Blue",
+  "appui_builder_color_green": "Green",
+  "appui_builder_color_red": "Red",
+
+  "appui_builder_preview_live": "Live preview"
+}

@@ -1,11 +1,12 @@
 <script lang="ts">
 	import GeneratorWorkspace from '$components/marketing/GeneratorWorkspace.svelte';
 	import { BRAND } from '$lib/config/brand';
+	import { m } from '$lib/paraglide/messages';
 </script>
 
 <svelte:head>
-	<title>Create a QR code — {BRAND.name}</title>
-	<meta name="description" content="Create beautiful, customizable QR codes for free. Static or dynamic, PNG or SVG, with frame labels, logo, and color options." />
+	<title>{m.gen_page_title({ brand: BRAND.name })}</title>
+	<meta name="description" content={m.gen_page_description()} />
 </svelte:head>
 
 <GeneratorWorkspace initialType="url" />

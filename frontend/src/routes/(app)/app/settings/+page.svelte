@@ -3,6 +3,7 @@
 	import { auth } from '$api';
 	import { ApiError, getToken } from '$api';
 	import ErrorAlert from '$components/app/ErrorAlert.svelte';
+	import { m } from '$lib/paraglide/messages';
 	import { Save, Loader, Download, User, Building } from '@lucide/svelte';
 
 	let name = $state(authStore.user?.name ?? '');
@@ -64,10 +65,14 @@
 	);
 </script>
 
+<svelte:head>
+	<title>{m.settings_head_title()}</title>
+</svelte:head>
+
 <div class="app-topbar">
 	<div>
-		<h1 class="page-title">Settings</h1>
-		<p class="page-sub">Manage your profile and workspace.</p>
+		<h1 class="page-title">{m.settings_page_title()}</h1>
+		<p class="page-sub">{m.settings_page_sub()}</p>
 	</div>
 </div>
 
@@ -80,29 +85,29 @@
 	<div class="app-card settings-card">
 		<div class="settings-card__head">
 			<User size={18} />
-			Profile
+			{m.settings_profile_section()}
 		</div>
 		<div class="settings-card__body">
 			<div class="field">
-				<label class="field__label" for="s-name">Display name</label>
+				<label class="field__label" for="s-name">{m.settings_field_name()}</label>
 				<input id="s-name" class="field__input" type="text" bind:value={name} />
 			</div>
 			<div class="field">
-				<label class="field__label" for="s-email">Email address</label>
+				<label class="field__label" for="s-email">{m.settings_field_email()}</label>
 				<input id="s-email" class="field__input" type="email" bind:value={email} />
 			</div>
 			<div style="display:flex;align-items:center;gap:10px">
 				<button class="btn btn-gradient btn-sm" onclick={saveProfile} disabled={saving}>
 					{#if saving}
 						<Loader size={14} class="spin" />
-						Saving…
+						{m.settings_saving()}
 					{:else}
 						<Save size={14} />
-						Save profile
+						{m.settings_save_profile()}
 					{/if}
 				</button>
 				{#if saved}
-					<span style="font-size:13px;color:var(--success);font-weight:500">Saved!</span>
+					<span style="font-size:13px;color:var(--success);font-weight:500">{m.settings_saved()}</span>
 				{/if}
 			</div>
 		</div>
@@ -112,19 +117,19 @@
 	<div class="app-card settings-card">
 		<div class="settings-card__head">
 			<Building size={18} />
-			Current plan
+			{m.settings_plan_section()}
 		</div>
 		<div class="settings-card__body">
 			<div class="plan-badge">
 				<span class="plan-badge__name">{planLabel}</span>
-				<a href="/app/billing" class="btn btn-secondary btn-sm">Upgrade</a>
+				<a href="/app/billing" class="btn btn-secondary btn-sm">{m.settings_plan_upgrade()}</a>
 			</div>
 			<p style="font-size:13px;color:var(--fg-3);margin:0;line-height:1.5">
-				You are on the <strong>{planLabel}</strong> plan.
+				{m.settings_plan_on_plan({ plan: planLabel })}
 				{#if authStore.user?.plan === 'free'}
-					Upgrade for dynamic codes, scan tracking, and landing pages.
+					{m.settings_plan_body_free()}
 				{:else}
-					Your codes keep working even if you cancel.
+					{m.settings_plan_body_paid()}
 				{/if}
 			</p>
 		</div>
@@ -134,19 +139,19 @@
 	<div class="app-card settings-card">
 		<div class="settings-card__head">
 			<Download size={18} />
-			Data export
+			{m.settings_export_section()}
 		</div>
 		<div class="settings-card__body">
 			<p style="font-size:14px;color:var(--fg-2);margin:0 0 14px;line-height:1.5">
-				Download a full JSON export of your account data — campaigns, QR codes, landing pages, and scan history. Required for GDPR data portability.
+				{m.settings_export_body()}
 			</p>
 			<button class="btn btn-secondary btn-sm" onclick={exportData} disabled={exporting}>
 				{#if exporting}
 					<Loader size={14} class="spin" />
-					Exporting…
+					{m.settings_exporting()}
 				{:else}
 					<Download size={14} />
-					Export my data
+					{m.settings_export_btn()}
 				{/if}
 			</button>
 		</div>

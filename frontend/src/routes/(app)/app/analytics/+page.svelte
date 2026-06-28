@@ -4,6 +4,8 @@
 	import { ApiError } from '$api';
 	import type { Analytics } from '$types';
 	import ErrorAlert from '$components/app/ErrorAlert.svelte';
+	import { m } from '$lib/paraglide/messages';
+	import { formatNumber } from '$utils/format';
 	import {
 		Download,
 		Globe,
@@ -15,11 +17,11 @@
 	} from '@lucide/svelte';
 
 	type Range = '7d' | '14d' | '30d' | '90d';
-	const RANGES: { v: Range; l: string }[] = [
-		{ v: '7d', l: '7 days' },
-		{ v: '14d', l: '14 days' },
-		{ v: '30d', l: '30 days' },
-		{ v: '90d', l: '90 days' }
+	const RANGES: { v: Range; l: () => string }[] = [
+		{ v: '7d', l: () => m.analytics_range_7d() },
+		{ v: '14d', l: () => m.analytics_range_14d() },
+		{ v: '30d', l: () => m.analytics_range_30d() },
+		{ v: '90d', l: () => m.analytics_range_90d() }
 	];
 
 	let range: Range = $state('14d');
@@ -74,10 +76,14 @@
 	let maxBar = $derived(getMaxBar());
 </script>
 
+<svelte:head>
+	<title>{m.analytics_head_title()}</title>
+</svelte:head>
+
 <div class="app-topbar">
 	<div>
-		<h1 class="page-title">Analytics</h1>
-		<p class="page-sub">Scan data across all your codes.</p>
+		<h1 class="page-title">{m.analytics_page_title()}</h1>
+		<p class="page-sub">{m.analytics_page_sub()}</p>
 	</div>
 	<div style="display:flex;gap:10px;align-items:center">
 		<div class="range-tabs">
@@ -87,13 +93,13 @@
 					class:is-active={range === r.v}
 					onclick={() => (range = r.v)}
 				>
-					{r.l}
+					{r.l()}
 				</button>
 			{/each}
 		</div>
 		<button class="btn btn-secondary btn-sm" onclick={exportCsv}>
 			<Download size={14} />
-			Export CSV
+			{m.analytics_export_csv()}
 		</button>
 	</div>
 </div>
@@ -118,38 +124,38 @@
 			<span class="dash__dot"></span>
 			<span class="dash__dot"></span>
 			<span class="dash__dot"></span>
-			<span class="dash__title">Scan analytics — last {range}</span>
+			<span class="dash__title">{m.analytics_bar_title({ range })}</span>
 		</div>
 
 		<div class="dash__body">
 			<!-- KPIs -->
 			<div class="dash__kpis">
 				<div class="kpi">
-					<div class="kpi__v">{data.totals.scans.toLocaleString()}</div>
-					<div class="kpi__l">Total scans</div>
-					<div class="kpi__d">All sources</div>
+					<div class="kpi__v">{formatNumber(data.totals.scans)}</div>
+					<div class="kpi__l">{m.analytics_kpi_total_scans()}</div>
+					<div class="kpi__d">{m.analytics_kpi_total_scans_sub()}</div>
 				</div>
 				<div class="kpi">
-					<div class="kpi__v">{data.totals.unique_scans.toLocaleString()}</div>
-					<div class="kpi__l">Unique scans</div>
+					<div class="kpi__v">{formatNumber(data.totals.unique_scans)}</div>
+					<div class="kpi__l">{m.analytics_kpi_unique()}</div>
 				</div>
 				<div class="kpi">
 					<div class="kpi__v">{data.totals.mobile_pct}%</div>
-					<div class="kpi__l">Mobile</div>
-					<div class="kpi__d">of all scans</div>
+					<div class="kpi__l">{m.analytics_kpi_mobile()}</div>
+					<div class="kpi__d">{m.analytics_kpi_mobile_sub()}</div>
 				</div>
 			</div>
 
 			<!-- Scans over time chart -->
 			{#if data.series.length > 0}
 				<div class="chart-section">
-					<div class="chart-title">Scans over time</div>
+					<div class="chart-title">{m.analytics_section_time()}</div>
 					<div class="chart">
 						{#each data.series as bar}
 							<div
 								class="chart__bar"
 								style="height: {Math.max((bar.scans / maxBar) * 100, 2)}%"
-								title="{bar.date}: {bar.scans} scans"
+								title={m.analytics_bar_tooltip({ date: bar.date, count: bar.scans })}
 							></div>
 						{/each}
 					</div>
@@ -166,7 +172,7 @@
 				<div>
 					<div class="split-section-title">
 						<Globe size={14} />
-						Top countries
+						{m.analytics_section_countries()}
 					</div>
 					{#if data.top_countries.length > 0}
 						{#each data.top_countries.slice(0, 6) as country}
@@ -179,13 +185,13 @@
 							</div>
 						{/each}
 					{:else}
-						<p style="font-size:13px;color:var(--fg-4);margin:8px 0 0">No geo data yet.</p>
+						<p style="font-size:13px;color:var(--fg-4);margin:8px 0 0">{m.analytics_empty_geo()}</p>
 					{/if}
 				</div>
 
 				<!-- Devices -->
 				<div>
-					<div class="split-section-title">Devices</div>
+					<div class="split-section-title">{m.analytics_section_devices()}</div>
 					{#if data.devices.length > 0}
 						<div class="donut-wrap">
 							<svg class="donut-svg" viewBox="0 0 60 60">
@@ -225,7 +231,7 @@
 							</div>
 						</div>
 					{:else}
-						<p style="font-size:13px;color:var(--fg-4);margin:8px 0 0">No device data yet.</p>
+						<p style="font-size:13px;color:var(--fg-4);margin:8px 0 0">{m.analytics_empty_device()}</p>
 					{/if}
 				</div>
 			</div>
@@ -233,29 +239,29 @@
 			<!-- Top codes & campaigns -->
 			<div class="dash__split" style="margin-top:22px;padding-top:20px;border-top:1px solid var(--border-subtle)">
 				<div>
-					<div class="split-section-title">Top codes</div>
+					<div class="split-section-title">{m.analytics_section_top_codes()}</div>
 					{#if data.top_codes.length > 0}
 						{#each data.top_codes.slice(0, 5) as code}
 							<div class="rank-row">
 								<a href="/app/qr-codes/{code.id}" class="rank-row__name">{code.name}</a>
-								<div class="rank-row__val">{code.scans.toLocaleString()}</div>
+								<div class="rank-row__val">{formatNumber(code.scans)}</div>
 							</div>
 						{/each}
 					{:else}
-						<p style="font-size:13px;color:var(--fg-4);margin:8px 0 0">No data yet.</p>
+						<p style="font-size:13px;color:var(--fg-4);margin:8px 0 0">{m.analytics_empty_codes()}</p>
 					{/if}
 				</div>
 				<div>
-					<div class="split-section-title">Campaigns</div>
+					<div class="split-section-title">{m.analytics_section_campaigns()}</div>
 					{#if data.campaigns.length > 0}
 						{#each data.campaigns.slice(0, 5) as camp}
 							<div class="rank-row">
 								<div class="rank-row__name">{camp.name}</div>
-								<div class="rank-row__val">{camp.scans.toLocaleString()}</div>
+								<div class="rank-row__val">{formatNumber(camp.scans)}</div>
 							</div>
 						{/each}
 					{:else}
-						<p style="font-size:13px;color:var(--fg-4);margin:8px 0 0">No campaign data yet.</p>
+						<p style="font-size:13px;color:var(--fg-4);margin:8px 0 0">{m.analytics_empty_campaigns()}</p>
 					{/if}
 				</div>
 			</div>
@@ -263,7 +269,7 @@
 	</div>
 {:else}
 	<div class="app-card" style="padding:40px;text-align:center;color:var(--fg-3)">
-		No analytics data available for this period.
+		{m.analytics_empty_period()}
 	</div>
 {/if}
 

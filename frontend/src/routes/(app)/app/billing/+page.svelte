@@ -2,30 +2,35 @@
 	import { authStore } from '$stores/auth.svelte';
 	import { Check } from '@lucide/svelte';
 	import { PLANS, LIFETIME_LOCK_PRICE } from '$lib/config/plans';
+	import { m } from '$lib/paraglide/messages';
 
 	let currentPlan = $derived(authStore.user?.plan ?? 'free');
 </script>
 
+<svelte:head>
+	<title>{m.billing_head_title()}</title>
+</svelte:head>
+
 <div class="app-topbar">
 	<div>
-		<h1 class="page-title">Billing & Plans</h1>
-		<p class="page-sub">Choose the plan that fits your needs. No surprise expiry, ever.</p>
+		<h1 class="page-title">{m.billing_page_title()}</h1>
+		<p class="page-sub">{m.billing_page_sub()}</p>
 	</div>
 </div>
 
 <div class="billing-notice">
 	<span class="billing-notice__dot"></span>
-	Payment processing is not yet available. This is a UI preview of the plan structure.
+	{m.billing_notice()}
 </div>
 
 <div class="price-grid">
 	{#each PLANS as plan}
 		<div class="price-card" class:is-featured={plan.featured} class:is-current={plan.id === currentPlan}>
 			{#if plan.featured}
-				<div class="price-badge">Most popular</div>
+				<div class="price-badge">{m.billing_badge_popular()}</div>
 			{/if}
 			{#if plan.id === currentPlan}
-				<div class="current-badge">Your plan</div>
+				<div class="current-badge">{m.billing_badge_current()}</div>
 			{/if}
 
 			<div class="price-card__name">{plan.name}</div>
@@ -43,7 +48,7 @@
 				disabled={plan.id === currentPlan}
 				style="width:100%;margin:16px 0"
 			>
-				{plan.id === currentPlan ? 'Current plan' : `Switch to ${plan.name}`}
+				{plan.id === currentPlan ? m.billing_cta_current() : m.billing_cta_switch({ name: plan.name })}
 			</button>
 
 			<ul class="price-feats">
@@ -60,16 +65,16 @@
 
 <div class="billing-trust">
 	<div class="billing-trust__item">
-		<strong>Codes never expire</strong>
-		<span>Static codes work forever, no strings attached.</span>
+		<strong>{m.billing_trust_codes_title()}</strong>
+		<span>{m.billing_trust_codes_body()}</span>
 	</div>
 	<div class="billing-trust__item">
-		<strong>Safe mode on cancellation</strong>
-		<span>Dynamic codes keep redirecting even if you cancel.</span>
+		<strong>{m.billing_trust_safe_title()}</strong>
+		<span>{m.billing_trust_safe_body()}</span>
 	</div>
 	<div class="billing-trust__item">
-		<strong>Lifetime redirect lock</strong>
-		<span>One-time {LIFETIME_LOCK_PRICE} per code. Guaranteed forever.</span>
+		<strong>{m.billing_trust_lock_title()}</strong>
+		<span>{m.billing_trust_lock_body({ price: LIFETIME_LOCK_PRICE })}</span>
 	</div>
 </div>
 

@@ -10,6 +10,8 @@
 	import QrPreview from '$components/app/QrPreview.svelte';
 	import StatusTag from '$components/app/StatusTag.svelte';
 	import ErrorAlert from '$components/app/ErrorAlert.svelte';
+	import { m } from '$lib/paraglide/messages';
+	import { formatNumber, formatDate, formatTime } from '$utils/format';
 	import {
 		ArrowLeft,
 		Download,
@@ -52,7 +54,7 @@
 			codeAnalytics = analyticsData;
 			newDest = code.destination ?? '';
 		} catch (e) {
-			error = e instanceof ApiError ? e.message : 'Failed to load code';
+			error = e instanceof ApiError ? e.message : m.codedetail_error_load();
 		} finally {
 			loading = false;
 		}
@@ -67,7 +69,7 @@
 			code = updated;
 			newDest = updated.destination ?? '';
 		} catch (e) {
-			actionError = e instanceof ApiError ? e.message : 'Save failed';
+			actionError = e instanceof ApiError ? e.message : m.codedetail_error_save();
 		} finally {
 			saving = false;
 		}
@@ -82,19 +84,19 @@
 				code.status === 'paused' ? await qrCodes.unpause(code.id) : await qrCodes.pause(code.id);
 			code = updated;
 		} catch (e) {
-			actionError = e instanceof ApiError ? e.message : 'Toggle failed';
+			actionError = e instanceof ApiError ? e.message : m.codedetail_error_toggle();
 		} finally {
 			toggling = false;
 		}
 	}
 
 	async function doDelete() {
-		if (!code || !confirm(`Delete "${code.name}"? This cannot be undone.`)) return;
+		if (!code || !confirm(m.codedetail_action_delete_confirm({ name: code.name }))) return;
 		try {
 			await qrCodes.destroy(code.id);
 			goto('/app/qr-codes');
 		} catch (e) {
-			actionError = e instanceof ApiError ? e.message : 'Delete failed';
+			actionError = e instanceof ApiError ? e.message : m.codedetail_error_delete();
 		}
 	}
 
@@ -109,13 +111,6 @@
 		});
 	}
 
-	function fmtDate(d: string) {
-		return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-	}
-	function fmtTime(d: string) {
-		return new Date(d).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-	}
-
 	function deviceIcon(t: string) {
 		if (t === 'mobile') return Smartphone;
 		if (t === 'tablet') return Tablet;
@@ -124,6 +119,12 @@
 </script>
 
 <svelte:window onclick={() => (openDl = false)} />
+
+<svelte:head>
+	{#if code}
+		<title>{m.codedetail_head_title({ name: code.name })}</title>
+	{/if}
+</svelte:head>
 
 <div class="app-topbar">
 	<div style="display:flex;align-items:center;gap:14px">
@@ -151,28 +152,28 @@
 						<Loader size={14} class="spin" />
 					{:else if code.status === 'paused'}
 						<Play size={14} />
-						Unpause
+						{m.codedetail_action_unpause()}
 					{:else}
 						<Pause size={14} />
-						Pause
+						{m.codedetail_action_pause()}
 					{/if}
 				</button>
 			{/if}
 			<div class="dl-wrap" onclick={(e) => e.stopPropagation()}>
 				<button class="btn btn-gradient btn-sm" onclick={() => (openDl = !openDl)}>
 					<Download size={14} />
-					Download
+					{m.codedetail_action_download()}
 					<ChevronDown size={12} />
 				</button>
 				{#if openDl}
 					<div class="dl-pop">
 						<a href={dlUrl('png')} download class="dl-pop__item">PNG</a>
 						<a href={dlUrl('svg')} download class="dl-pop__item">SVG</a>
-						<a href={dlUrl('pdf')} download class="dl-pop__item">PDF (print-ready)</a>
+						<a href={dlUrl('pdf')} download class="dl-pop__item">{m.codedetail_dl_pdf()}</a>
 					</div>
 				{/if}
 			</div>
-			<button class="icon-btn icon-btn--danger" onclick={doDelete} title="Delete">
+			<button class="icon-btn icon-btn--danger" onclick={doDelete} title={m.codedetail_action_delete_title()}>
 				<Trash2 size={16} />
 			</button>
 		</div>
@@ -211,23 +212,23 @@
 				</div>
 				<div class="code-preview__stats">
 					<div class="code-stat">
-						<div class="code-stat__val">{code.scan_count.toLocaleString()}</div>
-						<div class="code-stat__lbl">Total scans</div>
+						<div class="code-stat__val">{formatNumber(code.scan_count)}</div>
+						<div class="code-stat__lbl">{m.codedetail_stat_total_scans()}</div>
 					</div>
 					<div class="code-stat">
-						<div class="code-stat__val">{fmtDate(code.created_at)}</div>
-						<div class="code-stat__lbl">Created</div>
+						<div class="code-stat__val">{formatDate(code.created_at)}</div>
+						<div class="code-stat__lbl">{m.codedetail_stat_created()}</div>
 					</div>
 					{#if code.last_scan_at}
 						<div class="code-stat">
-							<div class="code-stat__val">{fmtDate(code.last_scan_at)}</div>
-							<div class="code-stat__lbl">Last scan</div>
+							<div class="code-stat__val">{formatDate(code.last_scan_at)}</div>
+							<div class="code-stat__lbl">{m.codedetail_stat_last_scan()}</div>
 						</div>
 					{/if}
 				</div>
 				{#if code.mode === 'dynamic' && code.short_url}
 					<div class="code-preview__url">
-						<span class="code-preview__url-label">Short URL</span>
+						<span class="code-preview__url-label">{m.codedetail_short_url_label()}</span>
 						<a href={code.short_url} target="_blank" rel="noopener" class="code-preview__url-val">
 							{code.short_url}
 							<ExternalLink size={12} />
@@ -241,18 +242,18 @@
 				<div class="lock-card" class:is-locked={code.redirect_locked}>
 					{#if code.redirect_locked}
 						<div class="lock-card__ic"><Lock size={24} /></div>
-						<h4>Redirect locked forever</h4>
-						<p>This code is covered by our Lifetime Redirect Lock. It will keep working even if you cancel your subscription.</p>
+						<h4>{m.codedetail_lock_locked_title()}</h4>
+						<p>{m.codedetail_lock_locked_body()}</p>
 					{:else}
 						<div class="lock-card__ic"><Lock size={24} /></div>
-						<h4>Lifetime Redirect Lock</h4>
-						<p>Guarantee this code keeps redirecting forever — even if you cancel. A one-time add-on per code.</p>
+						<h4>{m.codedetail_lock_unlocked_title()}</h4>
+						<p>{m.codedetail_lock_unlocked_body()}</p>
 						<div class="lock-card__price">
 							<b>{LIFETIME_LOCK_PRICE}</b>
-							<span>one-time per code</span>
+							<span>{m.codedetail_lock_price_label()}</span>
 						</div>
 						<button class="btn btn-on-dark btn-sm" style="width:100%">
-							Lock this code forever
+							{m.codedetail_lock_cta()}
 						</button>
 					{/if}
 				</div>
@@ -286,8 +287,8 @@
 
 					<div class="redirect-row">
 						<div class="redirect-label">
-							<span>Update destination</span>
-							<span>{(code.redirect_histories?.length ?? 0)} changes</span>
+							<span>{m.codedetail_edit_update_dest()}</span>
+							<span>{m.codedetail_edit_changes({ count: code.redirect_histories?.length ?? 0 })}</span>
 						</div>
 						{#if code.destination && code.destination !== newDest}
 							<div class="redirect-old">{code.destination}</div>
@@ -301,7 +302,7 @@
 							<input
 								class="field__input"
 								type="url"
-								placeholder="https://new-destination.com"
+								placeholder={m.codedetail_edit_placeholder()}
 								value={newDest}
 								oninput={(e) => (newDest = e.currentTarget.value)}
 							/>
@@ -312,7 +313,7 @@
 						<div class="editcard__foot" style="justify-content:space-between;margin-top:14px">
 							<div style="display:flex;align-items:center;gap:7px">
 								<Activity size={14} class="ic" style="color:var(--success)" />
-								<span>Redirect will update instantly</span>
+								<span>{m.codedetail_edit_redirect_instant()}</span>
 							</div>
 							<button
 								class="btn btn-gradient btn-sm"
@@ -321,10 +322,10 @@
 							>
 								{#if saving}
 									<Loader size={14} class="spin" />
-									Saving…
+									{m.codedetail_action_saving()}
 								{:else}
 									<Save size={14} />
-									Update destination
+									{m.codedetail_edit_btn_update()}
 								{/if}
 							</button>
 						</div>
@@ -334,14 +335,14 @@
 				<!-- Redirect history timeline -->
 				{#if code.redirect_histories && code.redirect_histories.length > 0}
 					<div class="app-card history-card">
-						<div class="history-card__head">Redirect history</div>
+						<div class="history-card__head">{m.codedetail_history_title()}</div>
 						<div class="history-timeline">
 							{#each [...code.redirect_histories].reverse() as hist}
 								<div class="hist-item">
 									<div class="hist-item__dot"></div>
 									<div class="hist-item__body">
 										<div class="hist-item__date">
-											{fmtDate(hist.created_at)} at {fmtTime(hist.created_at)}
+											{m.codedetail_history_at({ date: formatDate(hist.created_at), time: formatTime(hist.created_at) })}
 										</div>
 										{#if hist.from_value}
 											<div class="hist-item__from">{hist.from_value}</div>
@@ -361,22 +362,22 @@
 				<div class="app-card analytics-card">
 					<div class="analytics-card__head">
 						<Activity size={16} />
-						Scan analytics
+						{m.codedetail_analytics_title()}
 					</div>
 
 					<!-- KPIs -->
 					<div class="analytics-kpis">
 						<div class="kpi">
-							<div class="kpi__v">{codeAnalytics.totals.scans.toLocaleString()}</div>
-							<div class="kpi__l">Total scans</div>
+							<div class="kpi__v">{formatNumber(codeAnalytics.totals.scans)}</div>
+							<div class="kpi__l">{m.codedetail_kpi_total_scans()}</div>
 						</div>
 						<div class="kpi">
-							<div class="kpi__v">{codeAnalytics.totals.unique_scans.toLocaleString()}</div>
-							<div class="kpi__l">Unique</div>
+							<div class="kpi__v">{formatNumber(codeAnalytics.totals.unique_scans)}</div>
+							<div class="kpi__l">{m.codedetail_kpi_unique()}</div>
 						</div>
 						<div class="kpi">
 							<div class="kpi__v">{codeAnalytics.totals.mobile_pct}%</div>
-							<div class="kpi__l">Mobile</div>
+							<div class="kpi__l">{m.codedetail_kpi_mobile()}</div>
 						</div>
 					</div>
 
@@ -404,7 +405,7 @@
 						<div style="margin-top:18px">
 							<div class="analytics-section-title">
 								<Globe size={13} />
-								Top countries
+								{m.codedetail_top_countries()}
 							</div>
 							{#each codeAnalytics.top_countries.slice(0, 5) as country}
 								<div class="geo-row">
@@ -421,7 +422,7 @@
 					<!-- Devices -->
 					{#if codeAnalytics.devices.length > 0}
 						<div style="margin-top:18px">
-							<div class="analytics-section-title">Devices</div>
+							<div class="analytics-section-title">{m.codedetail_devices()}</div>
 							<div class="devices-row">
 								{#each codeAnalytics.devices as d}
 									{@const Icon = deviceIcon(d.type)}

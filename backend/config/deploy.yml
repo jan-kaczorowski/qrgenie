@@ -58,6 +58,12 @@ builder:
   # makes the build context the repo root (so the Dockerfile's COPY frontend/ … and
   # COPY backend/ … both resolve).
   dockerfile: Dockerfile
+  # Per-instance build-time config baked into the static SPA. This instance is
+  # Polish (skanuj.io). For the English instance (qrgenie.io) use en / en,pl / EU.
+  args:
+    VITE_DEFAULT_LOCALE: pl
+    VITE_AVAILABLE_LOCALES: pl,en
+    VITE_QRGENIE_REGION: PL
 
 env:
   secret:
@@ -84,6 +90,10 @@ env:
     # The frontend QR encoder mirrors this; for an EU instance also build the SPA
     # with VITE_QRGENIE_REGION=EU (Dockerfile build arg) so both sides agree.
     QRGENIE_REGION: PL
+    # UI language (separate from region). Mirrors the frontend VITE_DEFAULT_LOCALE
+    # build arg above. skanuj.io → pl ; qrgenie.io → en.
+    DEFAULT_LOCALE: pl
+    AVAILABLE_LOCALES: pl,en
 
 aliases:
   console: app exec --interactive --reuse "bin/rails console"

@@ -1,0 +1,38 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+
+	"auth_login_page_title": "Zaloguj się — {brand}",
+	"auth_login_heading": "Witaj ponownie",
+	"auth_login_subtitle": "Zaloguj się, aby zarządzać swoimi kodami QR.",
+	"auth_login_error_fields_required": "Podaj adres e-mail i hasło.",
+	"auth_login_error_invalid": "Nieprawidłowy adres e-mail lub hasło.",
+	"auth_login_submit_loading": "Logowanie…",
+	"auth_login_submit": "Zaloguj się",
+	"auth_login_no_account": "Nie masz konta?",
+	"auth_login_no_account_link": "Utwórz je za darmo",
+
+	"auth_signup_page_title": "Utwórz konto — {brand}",
+	"auth_signup_heading": "Utwórz konto",
+	"auth_signup_subtitle": "Kody statyczne bezpłatnie na zawsze. Bez karty kredytowej.",
+	"auth_signup_badge_no_card": "Bez karty kredytowej",
+	"auth_signup_badge_static_free": "Kody statyczne bezpłatnie na zawsze",
+	"auth_signup_badge_dynamic_free": "2 dynamiczne kody gratis",
+	"auth_signup_error_fields_required": "Uzupełnij wszystkie pola.",
+	"auth_signup_error_password_length": "Hasło musi mieć co najmniej 8 znaków.",
+	"auth_signup_error_generic": "Nie udało się utworzyć konta. Spróbuj ponownie.",
+	"auth_signup_submit_loading": "Tworzenie konta…",
+	"auth_signup_submit": "Utwórz bezpłatne konto",
+	"auth_signup_tos": "Rejestrując się, akceptujesz nasz regulamin i politykę prywatności.",
+	"auth_signup_have_account": "Masz już konto?",
+	"auth_signup_have_account_link": "Zaloguj się",
+
+	"auth_field_email_label": "Adres e-mail",
+	"auth_field_email_placeholder": "ty@example.com",
+	"auth_field_password_label": "Hasło",
+	"auth_field_password_placeholder": "••••••••",
+	"auth_field_password_new_placeholder": "Co najmniej 8 znaków",
+	"auth_field_name_label": "Imię i nazwisko",
+	"auth_field_name_placeholder": "Marta Kowalska",
+
+	"auth_back_to_home": "← Wróć na stronę główną"
+}

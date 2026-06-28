@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { BRAND } from '$lib/config/brand';
+	import { m } from '$lib/paraglide/messages';
 	import { ShieldCheck, Download } from '@lucide/svelte';
 
 	const LAST_UPDATED = 'June 2025';
@@ -8,28 +9,27 @@
 </script>
 
 <svelte:head>
-	<title>GDPR Statement — {BRAND.name}</title>
+	<title>{m.gdpr_head_title({ brand: BRAND.name })}</title>
 	<meta
 		name="description"
-		content="{BRAND.name}'s GDPR statement: lawful basis, your rights, data controller, sub-processors, and how to export or delete your data."
+		content={m.gdpr_head_description({ brand: BRAND.name })}
 	/>
 </svelte:head>
 
 <!-- Hero -->
 <section class="section dark-section" style="padding:80px 0 64px">
 	<div class="container" style="position:relative;z-index:1">
-		<span class="eyebrow"><span class="bar"></span> Legal</span>
+		<span class="eyebrow"><span class="bar"></span> {m.gdpr_eyebrow()}</span>
 		<h1
 			style="font-family:var(--font-display);font-weight:400;font-size:52px;line-height:1.04;letter-spacing:-0.025em;color:#fff;margin:16px 0 16px;text-wrap:balance"
 		>
-			GDPR Statement
+			{m.gdpr_hero_title()}
 		</h1>
 		<p style="font-size:17px;color:rgba(255,255,255,0.62);max-width:54ch;line-height:1.6;margin:0">
-			{BRAND.name} is committed to the EU General Data Protection Regulation. This page explains our
-			lawful basis for processing, your rights, and how to exercise them.
+			{m.gdpr_hero_lead({ brand: BRAND.name })}
 		</p>
 		<p style="font-size:13px;color:rgba(255,255,255,0.4);margin:18px 0 0">
-			Last updated: {LAST_UPDATED}
+			{m.gdpr_hero_last_updated({ date: LAST_UPDATED })}
 		</p>
 	</div>
 </section>
@@ -39,16 +39,14 @@
 	<div class="container-narrow prose-wrap">
 		<!-- Data Controller -->
 		<div class="prose-section">
-			<h2 class="prose-h2">Data Controller</h2>
+			<h2 class="prose-h2">{m.gdpr_controller_h2()}</h2>
 			<p class="prose-p">
-				The data controller responsible for your personal data is <strong>{BRAND.name}</strong>. If
-				you have questions about how we handle your data or wish to exercise a data subject right,
-				contact our Data Protection Officer at:
+				{m.gdpr_controller_p_before()} <strong>{BRAND.name}</strong>{m.gdpr_controller_p_after()}
 			</p>
 			<div class="contact-card">
 				<ShieldCheck size={20} class="contact-card__ic" />
 				<div>
-					<div class="contact-card__name">{BRAND.name} — Data Protection Officer</div>
+					<div class="contact-card__name">{m.gdpr_controller_card_name({ brand: BRAND.name })}</div>
 					<div class="contact-card__detail">{CONTROLLER_ADDRESS}</div>
 					<a href="mailto:{DPO_EMAIL}" class="contact-card__email prose-link">{DPO_EMAIL}</a>
 				</div>
@@ -57,38 +55,34 @@
 
 		<!-- Lawful Basis -->
 		<div class="prose-section">
-			<h2 class="prose-h2">Lawful Basis for Processing</h2>
+			<h2 class="prose-h2">{m.gdpr_lawful_h2()}</h2>
 			<p class="prose-p">
-				Under Article 6 GDPR we rely on the following legal bases to process personal data:
+				{m.gdpr_lawful_intro()}
 			</p>
 
 			<div class="basis-grid">
 				<div class="basis-card">
-					<div class="basis-card__label">Contract performance</div>
+					<div class="basis-card__label">{m.gdpr_lawful_contract_label()}</div>
 					<p class="basis-card__text">
-						Processing your account details, QR code content, and hosted pages is necessary to
-						deliver the service you have contracted for (Article 6(1)(b)).
+						{m.gdpr_lawful_contract_text()}
 					</p>
 				</div>
 				<div class="basis-card">
-					<div class="basis-card__label">Legitimate interests</div>
+					<div class="basis-card__label">{m.gdpr_lawful_legint_label()}</div>
 					<p class="basis-card__text">
-						Aggregating anonymised scan analytics to improve the platform and prevent abuse
-						(Article 6(1)(f)). We have assessed that these interests do not override your rights.
+						{m.gdpr_lawful_legint_text()}
 					</p>
 				</div>
 				<div class="basis-card">
-					<div class="basis-card__label">Legal obligation</div>
+					<div class="basis-card__label">{m.gdpr_lawful_legalob_label()}</div>
 					<p class="basis-card__text">
-						Retaining billing records as required by EU accounting regulations (Article 6(1)(c)).
+						{m.gdpr_lawful_legalob_text()}
 					</p>
 				</div>
 				<div class="basis-card">
-					<div class="basis-card__label">Consent</div>
+					<div class="basis-card__label">{m.gdpr_lawful_consent_label()}</div>
 					<p class="basis-card__text">
-						We do not rely on consent as a primary basis for processing. If we ever introduce
-						optional communications or cookies beyond essential ones, we will ask for explicit,
-						granular consent.
+						{m.gdpr_lawful_consent_text()}
 					</p>
 				</div>
 			</div>
@@ -96,105 +90,86 @@
 
 		<!-- Data Subject Rights -->
 		<div class="prose-section">
-			<h2 class="prose-h2">Your Data Subject Rights</h2>
+			<h2 class="prose-h2">{m.gdpr_rights_h2()}</h2>
 			<p class="prose-p">
-				As a data subject under GDPR you have the following rights. You can exercise most of them
-				directly in the app; for anything else, email <a
-					href="mailto:{DPO_EMAIL}"
-					class="prose-link">{DPO_EMAIL}</a
-				>.
+				{m.gdpr_rights_intro_before()}
+				<a href="mailto:{DPO_EMAIL}" class="prose-link">{DPO_EMAIL}</a>{m.gdpr_rights_intro_after()}
 			</p>
 
 			<div class="rights-list">
 				<div class="right-item">
-					<div class="right-item__num">Art. 15</div>
+					<div class="right-item__num">{m.gdpr_rights_art15_num()}</div>
 					<div>
-						<div class="right-item__title">Right of Access</div>
+						<div class="right-item__title">{m.gdpr_rights_art15_title()}</div>
 						<p class="right-item__body">
-							You can request a copy of all personal data we hold about you. Use the
-							<strong>Export my data</strong> button in Settings for a full machine-readable JSON
-							export, or email us for a human-readable summary.
+							{m.gdpr_rights_art15_body()}
 						</p>
 					</div>
 				</div>
 
 				<div class="right-item">
-					<div class="right-item__num">Art. 16</div>
+					<div class="right-item__num">{m.gdpr_rights_art16_num()}</div>
 					<div>
-						<div class="right-item__title">Right to Rectification</div>
+						<div class="right-item__title">{m.gdpr_rights_art16_title()}</div>
 						<p class="right-item__body">
-							Update your name or email at any time in <strong>Settings → Profile</strong>. If any
-							other data is inaccurate, contact us and we'll correct it within 30 days.
+							{m.gdpr_rights_art16_body()}
 						</p>
 					</div>
 				</div>
 
 				<div class="right-item">
-					<div class="right-item__num">Art. 17</div>
+					<div class="right-item__num">{m.gdpr_rights_art17_num()}</div>
 					<div>
-						<div class="right-item__title">Right to Erasure ("Right to be Forgotten")</div>
+						<div class="right-item__title">{m.gdpr_rights_art17_title()}</div>
 						<p class="right-item__body">
-							You may delete individual QR codes and landing pages from the dashboard at any time.
-							To delete your entire account and all associated personal data, email us at <a
-								href="mailto:{DPO_EMAIL}"
-								class="prose-link">{DPO_EMAIL}</a
-							>. Erasure is completed within 30 days, except for billing records we must retain by
-							law.
+							{m.gdpr_rights_art17_body_before()}
+							<a href="mailto:{DPO_EMAIL}" class="prose-link">{DPO_EMAIL}</a>{m.gdpr_rights_art17_body_after()}
 						</p>
 					</div>
 				</div>
 
 				<div class="right-item">
-					<div class="right-item__num">Art. 18</div>
+					<div class="right-item__num">{m.gdpr_rights_art18_num()}</div>
 					<div>
-						<div class="right-item__title">Right to Restriction of Processing</div>
+						<div class="right-item__title">{m.gdpr_rights_art18_title()}</div>
 						<p class="right-item__body">
-							If you contest the accuracy of your data, or object to our processing, you can ask us
-							to restrict processing while we resolve the dispute. Email us to invoke this right.
+							{m.gdpr_rights_art18_body()}
 						</p>
 					</div>
 				</div>
 
 				<div class="right-item">
-					<div class="right-item__num">Art. 20</div>
+					<div class="right-item__num">{m.gdpr_rights_art20_num()}</div>
 					<div>
-						<div class="right-item__title">Right to Data Portability</div>
+						<div class="right-item__title">{m.gdpr_rights_art20_title()}</div>
 						<p class="right-item__body">
-							You have the right to receive your data in a structured, commonly used,
-							machine-readable format (JSON). Use <strong>Settings → Export my data</strong> to
-							download a complete export of your account, campaigns, landing pages, QR codes, and
-							scan history.
+							{m.gdpr_rights_art20_body()}
 						</p>
 						<div class="export-prompt">
 							<Download size={15} class="export-prompt__ic" />
 							<span
-								>Go to <a href="/app/settings" class="prose-link">Settings → Export my data</a> to
-								download your JSON export.</span
+								>{m.gdpr_rights_art20_export_prompt()}</span
 							>
 						</div>
 					</div>
 				</div>
 
 				<div class="right-item">
-					<div class="right-item__num">Art. 21</div>
+					<div class="right-item__num">{m.gdpr_rights_art21_num()}</div>
 					<div>
-						<div class="right-item__title">Right to Object</div>
+						<div class="right-item__title">{m.gdpr_rights_art21_title()}</div>
 						<p class="right-item__body">
-							You may object to processing based on our legitimate interests (e.g. aggregate
-							analytics). Email us stating your grounds and we will review whether compelling
-							legitimate grounds to continue exist.
+							{m.gdpr_rights_art21_body()}
 						</p>
 					</div>
 				</div>
 
 				<div class="right-item">
-					<div class="right-item__num">Art. 77</div>
+					<div class="right-item__num">{m.gdpr_rights_art77_num()}</div>
 					<div>
-						<div class="right-item__title">Right to Lodge a Complaint</div>
+						<div class="right-item__title">{m.gdpr_rights_art77_title()}</div>
 						<p class="right-item__body">
-							You have the right to lodge a complaint with the supervisory authority in your EU
-							member state. In Ireland this is the Data Protection Commission (dataprotection.ie);
-							in Poland, UODO (uodo.gov.pl).
+							{m.gdpr_rights_art77_body()}
 						</p>
 					</div>
 				</div>
@@ -203,114 +178,99 @@
 
 		<!-- Data Export -->
 		<div class="prose-section">
-			<h2 class="prose-h2">Data Export — "Export my data"</h2>
+			<h2 class="prose-h2">{m.gdpr_export_h2()}</h2>
 			<p class="prose-p">
-				{BRAND.name} provides a one-click GDPR data export from <strong
-					>Settings → Export my data</strong
-				>. The export is a JSON file containing:
+				{m.gdpr_export_intro({ brand: BRAND.name })}
 			</p>
 			<ul class="prose-list">
-				<li>Your account profile (name, email, plan, account creation date)</li>
-				<li>All your campaigns with names, colours, and codes counts</li>
-				<li>All your landing pages including their content data</li>
-				<li>
-					All your QR codes including content, design settings, destination history, and scan counts
-				</li>
+				<li>{m.gdpr_export_li_profile()}</li>
+				<li>{m.gdpr_export_li_campaigns()}</li>
+				<li>{m.gdpr_export_li_pages()}</li>
+				<li>{m.gdpr_export_li_qr()}</li>
 			</ul>
 			<p class="prose-p">
-				This export is available to all users at no additional cost. It is machine-readable (JSON)
-				and human-readable. You can use it to migrate to another platform or simply to keep a local
-				backup of your data.
+				{m.gdpr_export_outro()}
 			</p>
 			<div class="export-cta">
 				<a href="/app/settings" class="btn btn-gradient btn-sm">
 					<Download size={15} />
-					Export my data
+					{m.gdpr_export_cta_btn()}
 				</a>
 			</div>
 		</div>
 
 		<!-- Sub-processors -->
 		<div class="prose-section">
-			<h2 class="prose-h2">Sub-processors</h2>
+			<h2 class="prose-h2">{m.gdpr_subprocessors_h2()}</h2>
 			<p class="prose-p">
-				We use the following third-party sub-processors. Each is bound by a Data Processing
-				Agreement and by EU adequacy decisions or Standard Contractual Clauses where applicable.
+				{m.gdpr_subprocessors_intro()}
 			</p>
 
 			<div class="sub-table">
 				<div class="sub-row sub-row--head">
-					<span>Processor</span>
-					<span>Purpose</span>
-					<span>Location</span>
-					<span>Basis</span>
+					<span>{m.gdpr_subprocessors_col_processor()}</span>
+					<span>{m.gdpr_subprocessors_col_purpose()}</span>
+					<span>{m.gdpr_subprocessors_col_location()}</span>
+					<span>{m.gdpr_subprocessors_col_basis()}</span>
 				</div>
 				<div class="sub-row">
 					<strong>Hetzner / AWS</strong>
-					<span>Application hosting &amp; file storage (Active Storage)</span>
-					<span>EU (Germany / Ireland)</span>
-					<span>Adequacy</span>
+					<span>{m.gdpr_subprocessors_hetzner_purpose()}</span>
+					<span>{m.gdpr_subprocessors_hetzner_location()}</span>
+					<span>{m.gdpr_subprocessors_hetzner_basis()}</span>
 				</div>
 				<div class="sub-row">
 					<strong>Stripe</strong>
-					<span>Payment processing</span>
-					<span>US / EU</span>
-					<span>SCC</span>
+					<span>{m.gdpr_subprocessors_stripe_purpose()}</span>
+					<span>{m.gdpr_subprocessors_stripe_location()}</span>
+					<span>{m.gdpr_subprocessors_stripe_basis()}</span>
 				</div>
 				<div class="sub-row">
 					<strong>Postmark / SendGrid</strong>
-					<span>Transactional email (receipts, account notifications)</span>
-					<span>US</span>
-					<span>SCC</span>
+					<span>{m.gdpr_subprocessors_postmark_purpose()}</span>
+					<span>{m.gdpr_subprocessors_postmark_location()}</span>
+					<span>{m.gdpr_subprocessors_postmark_basis()}</span>
 				</div>
 				<div class="sub-row">
 					<strong>Cloudflare</strong>
-					<span>DNS, DDoS protection, CDN edge caching</span>
-					<span>EU / US</span>
-					<span>SCC</span>
+					<span>{m.gdpr_subprocessors_cloudflare_purpose()}</span>
+					<span>{m.gdpr_subprocessors_cloudflare_location()}</span>
+					<span>{m.gdpr_subprocessors_cloudflare_basis()}</span>
 				</div>
 			</div>
 
 			<p class="prose-p" style="margin-top:16px">
-				We will update this list when we add or remove sub-processors and notify existing users by
-				email with 30 days notice for material additions.
+				{m.gdpr_subprocessors_outro()}
 			</p>
 		</div>
 
 		<!-- International Transfers -->
 		<div class="prose-section">
-			<h2 class="prose-h2">International Data Transfers</h2>
+			<h2 class="prose-h2">{m.gdpr_transfers_h2()}</h2>
 			<p class="prose-p">
-				Our primary infrastructure is located within the European Economic Area. Where sub-processors
-				are based in third countries (e.g. the United States), transfers are covered by Standard
-				Contractual Clauses (SCCs) approved by the European Commission under GDPR Article 46(2)(c),
-				or by an applicable adequacy decision. No personal data is transferred to countries without
-				an appropriate safeguard.
+				{m.gdpr_transfers_p()}
 			</p>
 		</div>
 
 		<!-- Contact / DPO -->
 		<div class="prose-section">
-			<h2 class="prose-h2">Contact &amp; DPO</h2>
+			<h2 class="prose-h2">{m.gdpr_contact_h2()}</h2>
 			<p class="prose-p">
-				For all GDPR-related matters, including data subject rights requests, please contact our
-				Data Protection Officer at <a href="mailto:{DPO_EMAIL}" class="prose-link">{DPO_EMAIL}</a>.
-				We aim to respond within 5 business days and will always meet the 30-day statutory deadline.
+				{m.gdpr_contact_p1_before()}
+				<a href="mailto:{DPO_EMAIL}" class="prose-link">{DPO_EMAIL}</a>{m.gdpr_contact_p1_after()}
 			</p>
 			<p class="prose-p">
-				For a broader overview of our data practices, see our <a
-					href="/privacy"
-					class="prose-link">Privacy Policy</a
-				>.
+				{m.gdpr_contact_p2_before()}
+				<a href="/privacy" class="prose-link">{m.gdpr_nav_privacy()}</a>{m.gdpr_contact_p2_after()}
 			</p>
 		</div>
 
 		<!-- Bottom nav -->
 		<div class="prose-cta">
-			<a href="/privacy" class="btn btn-secondary btn-sm">Privacy Policy</a>
+			<a href="/privacy" class="btn btn-secondary btn-sm">{m.gdpr_nav_privacy()}</a>
 			<a href="/app/settings" class="btn btn-gradient btn-sm">
 				<Download size={14} />
-				Export my data
+				{m.gdpr_nav_export()}
 			</a>
 		</div>
 	</div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { m } from '$lib/paraglide/messages';
 	import type { QrMode, QrStatus } from '$types';
 
 	interface Props {
@@ -11,14 +12,14 @@
 
 {#if mode === 'dynamic'}
 	{#if status === 'paused'}
-		<span class="tag tag-paused">Paused</span>
+		<span class="tag tag-paused">{m.appui_status_paused()}</span>
 	{:else if status === 'safe_mode'}
-		<span class="tag tag-safe">Safe Mode</span>
+		<span class="tag tag-safe">{m.appui_status_safe_mode()}</span>
 	{:else}
-		<span class="tag-live">Live</span>
+		<span class="tag-live">{m.appui_status_live()}</span>
 	{/if}
 {:else}
-	<span class="tag-static">Static</span>
+	<span class="tag-static">{m.appui_status_static()}</span>
 {/if}
 
 <style>

@@ -1,0 +1,29 @@
+en:
+  qrgenie:
+    runtime:
+      powered_by: "Powered by"
+      paused:
+        title: "This QR code is paused"
+        body: "The owner has temporarily paused this code. Please check back later or contact the sender for more information."
+      payment:
+        title: "Bank Transfer"
+        scan_hint: "Scan with your banking app"
+        copy: "Copy"
+      vcard:
+        save: "Save Contact"
+        phone: "Phone"
+        email: "Email"
+        website: "Website"
+        address: "Address"
+      pdf:
+        download: "Download PDF"
+        open: "Open in browser"
+      event:
+        datetime: "Date & Time"
+        location: "Location"
+        register: "Register now"
+    errors:
+      qr_not_found: "QR code not found"
+      no_destination: "No destination configured"
+      page_not_found: "Page not found"
+      vcard_not_found: "vCard not found"

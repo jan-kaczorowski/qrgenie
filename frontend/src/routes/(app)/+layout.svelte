@@ -16,18 +16,20 @@
 	} from '@lucide/svelte';
 	import Wordmark from '$components/Wordmark.svelte';
 	import { BRAND } from '$lib/config/brand';
+	import { m } from '$lib/paraglide/messages';
+	import AppLocaleSwitcher from '$components/AppLocaleSwitcher.svelte';
 
 	let { children } = $props();
 
 	const navItems = [
-		{ href: '/app', label: 'Dashboard', icon: LayoutDashboard, exact: true },
-		{ href: '/app/create', label: 'Create', icon: Plus },
-		{ href: '/app/qr-codes', label: 'QR Codes', icon: QrCode },
-		{ href: '/app/campaigns', label: 'Campaigns', icon: Folder },
-		{ href: '/app/landing-pages', label: 'Landing Pages', icon: FileText },
-		{ href: '/app/analytics', label: 'Analytics', icon: BarChart2 },
-		{ href: '/app/settings', label: 'Settings', icon: Settings },
-		{ href: '/app/billing', label: 'Billing', icon: CreditCard }
+		{ href: '/app', label: () => m.appnav_nav_dashboard(), icon: LayoutDashboard, exact: true },
+		{ href: '/app/create', label: () => m.appnav_nav_create(), icon: Plus },
+		{ href: '/app/qr-codes', label: () => m.appnav_nav_qr_codes(), icon: QrCode },
+		{ href: '/app/campaigns', label: () => m.appnav_nav_campaigns(), icon: Folder },
+		{ href: '/app/landing-pages', label: () => m.appnav_nav_landing_pages(), icon: FileText },
+		{ href: '/app/analytics', label: () => m.appnav_nav_analytics(), icon: BarChart2 },
+		{ href: '/app/settings', label: () => m.appnav_nav_settings(), icon: Settings },
+		{ href: '/app/billing', label: () => m.appnav_nav_billing(), icon: CreditCard }
 	];
 
 	function isActive(href: string, exact: boolean | undefined) {
@@ -47,7 +49,7 @@
 	});
 
 	const pageTitle = $derived(
-		navItems.find((n) => isActive(n.href, n.exact))?.label ?? 'Dashboard'
+		navItems.find((n) => isActive(n.href, n.exact))?.label() ?? m.appnav_nav_dashboard()
 	);
 </script>
 
@@ -82,7 +84,7 @@
 						class:is-active={isActive(item.href, item.exact)}
 					>
 						<item.icon size={18} class="ic" />
-						<span>{item.label}</span>
+						<span>{item.label()}</span>
 					</a>
 				{/each}
 			</nav>
@@ -95,10 +97,11 @@
 					</div>
 					<div class="app-user__meta">
 						<div class="app-user__name">{authStore.user?.name}</div>
-						<div class="app-user__plan">{authStore.user?.plan} plan</div>
+						<div class="app-user__plan">{m.appnav_user_plan({ plan: authStore.user?.plan ?? '' })}</div>
 					</div>
 				</div>
-				<button class="app-user__logout" onclick={handleLogout} title="Log out">
+				<AppLocaleSwitcher />
+				<button class="app-user__logout" onclick={handleLogout} title={m.appnav_logout_title()}>
 					<LogOut size={16} />
 				</button>
 			</div>

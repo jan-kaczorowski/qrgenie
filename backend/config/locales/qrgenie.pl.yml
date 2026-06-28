@@ -1,0 +1,29 @@
+pl:
+  qrgenie:
+    runtime:
+      powered_by: "Obsługiwane przez"
+      paused:
+        title: "Ten kod QR jest wstrzymany"
+        body: "Właściciel tymczasowo wstrzymał ten kod. Sprawdź ponownie później lub skontaktuj się z nadawcą po więcej informacji."
+      payment:
+        title: "Przelew bankowy"
+        scan_hint: "Zeskanuj w aplikacji bankowej"
+        copy: "Kopiuj"
+      vcard:
+        save: "Zapisz kontakt"
+        phone: "Telefon"
+        email: "E-mail"
+        website: "Strona www"
+        address: "Adres"
+      pdf:
+        download: "Pobierz PDF"
+        open: "Otwórz w przeglądarce"
+      event:
+        datetime: "Data i godzina"
+        location: "Lokalizacja"
+        register: "Zarejestruj się"
+    errors:
+      qr_not_found: "Nie znaleziono kodu QR"
+      no_destination: "Nie skonfigurowano celu"
+      page_not_found: "Nie znaleziono strony"
+      vcard_not_found: "Nie znaleziono wizytówki"

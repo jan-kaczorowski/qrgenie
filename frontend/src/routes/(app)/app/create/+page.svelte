@@ -7,6 +7,7 @@
 	import QrBuilder from '$components/app/QrBuilder.svelte';
 	import ErrorAlert from '$components/app/ErrorAlert.svelte';
 	import { Save, Loader } from '@lucide/svelte';
+	import { m } from '$lib/paraglide/messages';
 
 	let mode: QrMode = $state('static');
 	let selectedType: QrType = $state('url');
@@ -30,7 +31,7 @@
 
 	async function save() {
 		if (!name.trim()) {
-			error = 'Please enter a name for your QR code.';
+			error = m.create_error_name_required();
 			return;
 		}
 		saving = true;
@@ -48,7 +49,7 @@
 			const code = await qrCodes.create(body);
 			goto(`/app/qr-codes/${code.id}`);
 		} catch (e) {
-			error = e instanceof ApiError ? e.message : 'Failed to save QR code';
+			error = e instanceof ApiError ? e.message : m.create_error_save_failed();
 		} finally {
 			saving = false;
 		}
@@ -57,16 +58,16 @@
 
 <div class="app-topbar">
 	<div>
-		<h1 class="page-title">Create QR code</h1>
-		<p class="page-sub">Design, configure, and save a new QR code to your dashboard.</p>
+		<h1 class="page-title">{m.create_page_title()}</h1>
+		<p class="page-sub">{m.create_page_sub()}</p>
 	</div>
 	<button class="btn btn-gradient" onclick={save} disabled={saving}>
 		{#if saving}
 			<Loader size={16} class="spin" />
-			Saving…
+			{m.create_saving()}
 		{:else}
 			<Save size={16} />
-			Save to dashboard
+			{m.create_save_to_dashboard()}
 		{/if}
 	</button>
 </div>
@@ -77,12 +78,12 @@
 
 {#if mode === 'dynamic'}
 	<div class="create-dest app-card">
-		<div class="create-dest__label">Destination URL</div>
-		<p class="create-dest__hint">Where should this QR code point? You can change this anytime after printing.</p>
+		<div class="create-dest__label">{m.create_dest_label()}</div>
+		<p class="create-dest__hint">{m.create_dest_hint()}</p>
 		<input
 			class="field__input"
 			type="url"
-			placeholder="https://your-destination.com"
+			placeholder={m.create_dest_placeholder()}
 			bind:value={destination}
 		/>
 	</div>
@@ -90,12 +91,12 @@
 
 {#if campaignList.length > 0}
 	<div class="create-campaign app-card">
-		<div class="create-campaign__label">Campaign <span class="create-campaign__opt">— optional</span></div>
+		<div class="create-campaign__label">{m.create_campaign_label()} <span class="create-campaign__opt">{m.create_campaign_optional()}</span></div>
 		<select
 			class="field__input"
 			bind:value={campaignId}
 		>
-			<option value={null}>No campaign</option>
+			<option value={null}>{m.create_campaign_none()}</option>
 			{#each campaignList as c}
 				<option value={c.id}>{c.name}</option>
 			{/each}

@@ -2,6 +2,8 @@ module Runtime
   class BaseController < ActionController::Base
     protect_from_forgery with: :null_session
 
+    before_action :set_locale
+
     # Expose the configurable brand name/domain to the runtime views
     # (/r paused page, /p hosted landing pages) without depending on a helper
     # module being autoloaded in this api_only app.
@@ -28,6 +30,16 @@ module Runtime
     end
 
     private
+
+    def set_locale
+      locale = if params[:lang].present?
+        requested = params[:lang].to_sym
+        I18n.available_locales.include?(requested) ? requested : I18n.default_locale
+      else
+        I18n.default_locale
+      end
+      I18n.locale = locale
+    end
 
     def log_scan(qr_code)
       ua = request.user_agent.to_s

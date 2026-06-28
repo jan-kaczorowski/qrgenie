@@ -45,7 +45,7 @@
 
 <div class="pay-card">
   <div class="pay-header">
-    <h1>Bank Transfer</h1>
+    <h1><%= t("qrgenie.runtime.payment.title") %></h1>
     <div class="sub"><%= @data[:payee] %></div>
   </div>
   <div class="pay-body">
@@ -63,7 +63,7 @@
         <label><%= region_pl? ? "Numer rachunku" : "IBAN" %></label>
         <div class="val">
           <span><%= @data[:iban] %></span>
-          <button class="copy-btn" onclick="navigator.clipboard.writeText('<%= @data[:iban] %>');this.textContent='✅'" title="Copy">📋</button>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('<%= @data[:iban] %>');this.textContent='✅'" title="<%= t("qrgenie.runtime.payment.copy") %>">📋</button>
         </div>
       </div>
     <% end %>
@@ -84,7 +84,7 @@
     <div class="qr-wrap">
       <img src="/api/v1/qr.svg?data=<%= CGI.escape(@pay_payload) %>&style=square&fg=%23030A17" alt="Scan to pay" />
       <div style="font-size:11px;color:#888;margin-top:6px">
-        <%= region_pl? ? "Zeskanuj w aplikacji bankowej" : "Scan with your banking app" %>
+        <%= t("qrgenie.runtime.payment.scan_hint") %>
       </div>
     </div>
   <% end %>

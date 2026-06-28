@@ -12,6 +12,7 @@
 	import { QR_TYPES, fieldsFor, encodeValue } from '$qr/schema';
 	import type { QrType, ModuleStyle } from '$types';
 	import { BRAND } from '$lib/config/brand';
+	import { m } from '$lib/paraglide/messages';
 
 	interface Props {
 		initialType?: QrType;
@@ -157,11 +158,8 @@
 	<div class="container">
 		<div class="create-head">
 			<div>
-				<h1 class="create-head__title">Create a QR code</h1>
-				<p class="create-head__sub">
-					Pick a type, add your content, make it yours — then download or make it editable after
-					printing.
-				</p>
+				<h1 class="create-head__title">{m.gen_head_title()}</h1>
+				<p class="create-head__sub">{m.gen_head_sub()}</p>
 			</div>
 			<div class="mode-toggle">
 				<span
@@ -172,7 +170,7 @@
 					tabindex="0"
 					onkeydown={(e) => e.key === 'Enter' && setMode('static')}
 				>
-					<InfinityIcon class="ic" /> Static · free forever
+					<InfinityIcon class="ic" /> {m.gen_mode_static()}
 				</span>
 				<span
 					class="mode-toggle__opt {mode === 'dynamic' ? 'is-active' : ''}"
@@ -182,7 +180,7 @@
 					tabindex="0"
 					onkeydown={(e) => e.key === 'Enter' && setMode('dynamic')}
 				>
-					<RefreshCw class="ic" /> Dynamic · editable
+					<RefreshCw class="ic" /> {m.gen_mode_dynamic()}
 				</span>
 			</div>
 		</div>
@@ -194,8 +192,8 @@
 				<div class="panel">
 					<div class="panel__head">
 						<span class="panel__num">1</span>
-						<span class="panel__title">Choose a type</span>
-						<span class="panel__hint">· dot = supports dynamic</span>
+						<span class="panel__title">{m.gen_panel1_title()}</span>
+						<span class="panel__hint">{m.gen_panel1_hint()}</span>
 					</div>
 					<div class="panel__body">
 						<div class="type-choose">
@@ -244,7 +242,7 @@
 				<div class="panel">
 					<div class="panel__head">
 						<span class="panel__num">2</span>
-						<span class="panel__title">Add your content</span>
+						<span class="panel__title">{m.gen_panel2_title()}</span>
 						<span class="panel__hint">{typeDef(activeType)?.name ?? ''}</span>
 					</div>
 					<div class="panel__body">
@@ -289,13 +287,13 @@
 				<div class="panel">
 					<div class="panel__head">
 						<span class="panel__num">3</span>
-						<span class="panel__title">Design it</span>
-						<span class="panel__hint">optional</span>
+						<span class="panel__title">{m.gen_panel3_title()}</span>
+						<span class="panel__hint">{m.gen_panel3_hint()}</span>
 					</div>
 					<div class="panel__body">
 						<div class="design-block">
 							<div class="design-row">
-								<span class="design-row__label">Code color</span>
+								<span class="design-row__label">{m.gen_design_code_color()}</span>
 								<div class="color-presets">
 									{#each COLOR_PRESETS as cp}
 										<span
@@ -310,7 +308,7 @@
 								</div>
 							</div>
 							<div class="design-row">
-								<span class="design-row__label">Module style</span>
+								<span class="design-row__label">{m.gen_design_module_style()}</span>
 								<div class="style-grid">
 									<span
 										class="style-opt {activeStyle === 'square' ? 'is-active' : ''}"
@@ -320,7 +318,7 @@
 										onkeydown={(e) => e.key === 'Enter' && (activeStyle = 'square')}
 									>
 										<svg viewBox="0 0 28 28"><g fill="currentColor"><rect x="3" y="3" width="6" height="6"/><rect x="11" y="3" width="6" height="6"/><rect x="3" y="11" width="6" height="6"/><rect x="19" y="19" width="6" height="6"/></g></svg>
-										<span>Square</span>
+										<span>{m.gen_style_square()}</span>
 									</span>
 									<span
 										class="style-opt {activeStyle === 'rounded' ? 'is-active' : ''}"
@@ -330,7 +328,7 @@
 										onkeydown={(e) => e.key === 'Enter' && (activeStyle = 'rounded')}
 									>
 										<svg viewBox="0 0 28 28"><g fill="currentColor"><rect x="3" y="3" width="6" height="6" rx="2"/><rect x="11" y="3" width="6" height="6" rx="2"/><rect x="3" y="11" width="6" height="6" rx="2"/><rect x="19" y="19" width="6" height="6" rx="2"/></g></svg>
-										<span>Rounded</span>
+										<span>{m.gen_style_rounded()}</span>
 									</span>
 									<span
 										class="style-opt {activeStyle === 'dots' ? 'is-active' : ''}"
@@ -340,22 +338,22 @@
 										onkeydown={(e) => e.key === 'Enter' && (activeStyle = 'dots')}
 									>
 										<svg viewBox="0 0 28 28"><g fill="currentColor"><circle cx="6" cy="6" r="3"/><circle cx="14" cy="6" r="3"/><circle cx="6" cy="14" r="3"/><circle cx="22" cy="22" r="3"/></g></svg>
-										<span>Dots</span>
+										<span>{m.gen_style_dots()}</span>
 									</span>
 								</div>
 							</div>
 							<div class="design-row">
-								<span class="design-row__label">Frame label</span>
+								<span class="design-row__label">{m.gen_design_frame_label()}</span>
 								<input
 									class="field__input"
 									bind:value={frameLabel}
 									spellcheck="false"
 									maxlength="18"
 								/>
-								<span class="field__help">Shown under the code to boost scans. Leave blank to hide.</span>
+								<span class="field__help">{m.gen_design_frame_label_help()}</span>
 							</div>
 							<div class="design-row">
-								<span class="design-row__label">Logo</span>
+								<span class="design-row__label">{m.gen_design_logo()}</span>
 								<button
 									class="toggle-row"
 									type="button"
@@ -363,8 +361,8 @@
 									onclick={() => (logo = !logo)}
 								>
 									<span class="toggle-row__txt">
-										Place {BRAND.name} mark in the center
-										<small>For demo — upload your own on a paid plan.</small>
+										{m.gen_design_logo_place({ brand: BRAND.name })}
+										<small>{m.gen_design_logo_help()}</small>
 									</span>
 									<span class="switch {logo ? 'is-on' : ''}"></span>
 								</button>
@@ -391,54 +389,48 @@
 						</div>
 						<div class="preview-meta" style="justify-content:center;margin-top:16px">
 							{#if mode === 'dynamic'}
-								<span class="tag-live">Dynamic</span>
-								<span>Editable destination · scan tracking on</span>
+								<span class="tag-live">{m.gen_preview_tag_dynamic()}</span>
+								<span>{m.gen_preview_meta_dynamic()}</span>
 							{:else}
-								<span class="tag-static">Static</span>
-								<span>Encoded once · never expires</span>
+								<span class="tag-static">{m.gen_preview_tag_static()}</span>
+								<span>{m.gen_preview_meta_static()}</span>
 							{/if}
 						</div>
 					</div>
 					<div class="preview-card__dl">
 						<div class="dl-row">
 							<a class="btn btn-ink btn-sm" href={getDownloadUrl('png')} download>
-								<Download class="ic" /> PNG
+								<Download class="ic" /> {m.gen_dl_png()}
 							</a>
-							<a class="btn btn-secondary btn-sm" href={getDownloadUrl('svg')} download>SVG</a>
-							<a class="btn btn-secondary btn-sm" href={getDownloadUrl('pdf')} download>PDF</a>
+							<a class="btn btn-secondary btn-sm" href={getDownloadUrl('svg')} download>{m.gen_dl_svg()}</a>
+							<a class="btn btn-secondary btn-sm" href={getDownloadUrl('pdf')} download>{m.gen_dl_pdf()}</a>
 						</div>
-						<span class="format-note">High-resolution, print-ready · CMYK on paid plans</span>
+						<span class="format-note">{m.gen_dl_format_note()}</span>
 					</div>
 				</div>
 
 				<div class="dyn-upsell {mode === 'dynamic' ? 'is-on' : ''}">
 					{#if mode === 'dynamic'}
 						<h4>
-							<CheckCircle2 class="ic" style="color:#4ddfa9" /> Dynamic mode is on
+							<CheckCircle2 class="ic" style="color:#4ddfa9" /> {m.gen_upsell_on_title()}
 						</h4>
-						<p>
-							You can change where this code points any time, schedule redirects, and watch scans
-							roll in — all without reprinting.
-						</p>
+						<p>{m.gen_upsell_on_body()}</p>
 						<a class="btn btn-on-dark btn-sm" href="/signup" style="width:100%;text-align:center">
-							Save to dashboard
+							{m.gen_upsell_on_cta()}
 						</a>
 					{:else}
 						<h4>
-							<RefreshCw class="ic" /> Make it editable after printing
+							<RefreshCw class="ic" /> {m.gen_upsell_off_title()}
 						</h4>
-						<p>
-							Switch to a dynamic code to change the destination any time, track scans, and never
-							reprint. The printed code stays the same.
-						</p>
+						<p>{m.gen_upsell_off_body()}</p>
 						<button class="btn btn-on-dark btn-sm" onclick={() => setMode('dynamic')} style="width:100%">
-							Make it dynamic
+							{m.gen_upsell_off_cta()}
 						</button>
 					{/if}
 				</div>
 
 				<p class="create-foot-note">
-					<ShieldCheck class="ic" /> No account needed to download a static code.
+					<ShieldCheck class="ic" /> {m.gen_foot_no_account()}
 				</p>
 			</aside>
 		</div>

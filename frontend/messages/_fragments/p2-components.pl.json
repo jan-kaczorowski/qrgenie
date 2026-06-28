@@ -1,0 +1,39 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "appui_status_static": "Statyczny",
+  "appui_status_live": "Aktywny",
+  "appui_status_paused": "Wstrzymany",
+  "appui_status_safe_mode": "Tryb bezpieczny",
+
+  "appui_builder_mode_static": "Statyczny",
+  "appui_builder_mode_dynamic": "Dynamiczny",
+  "appui_builder_mode_dynamic_hint": "Edytowalny po wydruku · Śledzenie skanowań",
+
+  "appui_builder_panel_name_title": "Nazwa kodu",
+  "appui_builder_name_label": "Nazwa (widoczna na pulpicie)",
+  "appui_builder_name_placeholder": "np. Menu wiosenne 2025",
+
+  "appui_builder_panel_type_title": "Typ QR",
+  "appui_builder_type_supports_dynamic": "Obsługuje tryb dynamiczny",
+
+  "appui_builder_panel_content_title": "Zawartość",
+  "appui_builder_content_static_only": "Tylko statyczny dla tego typu",
+
+  "appui_builder_panel_design_title": "Projekt",
+  "appui_builder_design_color_label": "Kolor",
+  "appui_builder_design_module_style_label": "Styl modułów",
+  "appui_builder_design_style_square": "Kwadratowy",
+  "appui_builder_design_style_rounded": "Zaokrąglony",
+  "appui_builder_design_style_dots": "Kropki",
+  "appui_builder_design_frame_label": "Etykieta ramki",
+  "appui_builder_design_include_logo": "Dodaj logo",
+
+  "appui_builder_color_brand_gradient": "Gradient marki",
+  "appui_builder_color_black": "Czarny",
+  "appui_builder_color_blue": "Niebieski",
+  "appui_builder_color_green": "Zielony",
+  "appui_builder_color_red": "Czerwony",
+
+  "appui_builder_preview_live": "Podgląd na żywo"
+}

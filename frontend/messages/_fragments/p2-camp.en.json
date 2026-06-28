@@ -1,0 +1,21 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"camp_page_title": "Campaigns",
+	"camp_page_sub": "Organise your codes into folders for easy management.",
+	"camp_btn_new": "New campaign",
+	"camp_create_form_title": "New campaign",
+	"camp_field_name_label": "Name",
+	"camp_field_name_placeholder": "Campaign name",
+	"camp_field_color_label": "Color",
+	"camp_btn_cancel": "Cancel",
+	"camp_btn_create": "Create",
+	"camp_btn_view_codes": "View codes",
+	"camp_btn_rename_title": "Rename",
+	"camp_btn_delete_title": "Delete",
+	"camp_confirm_delete": "Delete campaign \"{name}\"? Codes won't be deleted.",
+	"camp_empty_title": "No campaigns yet",
+	"camp_empty_body": "Group your QR codes into campaigns for easier analytics and management.",
+	"camp_empty_cta": "Create campaign",
+	"camp_stat_codes": "{count} codes",
+	"camp_stat_scans": "{count, number} scans"
+}

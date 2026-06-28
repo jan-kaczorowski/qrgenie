@@ -2,10 +2,12 @@
 // Consumed by the marketing /pricing page, the homepage pricing section, and
 // the in-app /app/billing page.
 
+import { m } from '$lib/paraglide/messages';
+
 export const LIFETIME_LOCK_PRICE = '49 zł';
 
 // Billed monthly; ~20% off on annual billing.
-export const ANNUAL_DISCOUNT_NOTE = 'Save ~20% billed annually';
+export const ANNUAL_DISCOUNT_NOTE = m.plan_annual_note();
 
 export interface PlanDef {
 	id: 'free' | 'pro' | 'business';
@@ -20,50 +22,50 @@ export interface PlanDef {
 export const PLANS: PlanDef[] = [
 	{
 		id: 'free',
-		name: 'Free',
+		name: m.plan_free_name(),
 		price: '0 zł',
-		period: '/forever',
-		desc: 'Try it out — codes that never expire.',
+		period: m.plan_free_period(),
+		desc: m.plan_free_desc(),
 		featured: false,
 		features: [
-			'Unlimited static codes',
-			'All QR types, incl. bank transfer',
-			'2 permanent dynamic codes',
-			'Logo & colour customisation',
-			'PNG download',
-			'Basic scan count'
+			m.plan_free_feature_1(),
+			m.plan_free_feature_2(),
+			m.plan_free_feature_3(),
+			m.plan_free_feature_4(),
+			m.plan_free_feature_5(),
+			m.plan_free_feature_6()
 		]
 	},
 	{
 		id: 'pro',
-		name: 'Pro',
+		name: m.plan_pro_name(),
 		price: '29 zł',
-		period: '/mo',
-		desc: 'For freelancers and small businesses.',
+		period: m.plan_pro_period(),
+		desc: m.plan_pro_desc(),
 		featured: true,
 		features: [
-			'25 dynamic codes',
-			'Full scan analytics',
-			'SVG & EPS export',
-			'Hosted landing pages',
-			'API access — 1,000 req/mo',
-			'Email support'
+			m.plan_pro_feature_1(),
+			m.plan_pro_feature_2(),
+			m.plan_pro_feature_3(),
+			m.plan_pro_feature_4(),
+			m.plan_pro_feature_5(),
+			m.plan_pro_feature_6()
 		]
 	},
 	{
 		id: 'business',
-		name: 'Business',
+		name: m.plan_business_name(),
 		price: '79 zł',
-		period: '/mo',
-		desc: 'For agencies and larger SMBs.',
+		period: m.plan_business_period(),
+		desc: m.plan_business_desc(),
 		featured: false,
 		features: [
-			'Unlimited dynamic codes',
-			'Bulk CSV creation (500/batch)',
-			'Custom domain redirect',
-			'API access — 10,000 req/mo',
-			'White-label (on request)',
-			'Priority support'
+			m.plan_business_feature_1(),
+			m.plan_business_feature_2(),
+			m.plan_business_feature_3(),
+			m.plan_business_feature_4(),
+			m.plan_business_feature_5(),
+			m.plan_business_feature_6()
 		]
 	}
 ];

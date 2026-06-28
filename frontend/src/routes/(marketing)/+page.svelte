@@ -25,32 +25,33 @@
 	import QrBuilder from '$components/marketing/QrBuilder.svelte';
 	import { BRAND } from '$lib/config/brand';
 	import { PLANS, LIFETIME_LOCK_PRICE } from '$lib/config/plans';
+	import { m } from '$lib/paraglide/messages';
 
 	// ---- FAQ state ----
 	const faqItems = [
 		{
-			q: 'Will my QR code stop working if I cancel?',
-			a: 'No. Static codes never expire. Dynamic codes keep redirecting to their last destination in safe mode after you cancel — editing and analytics simply pause until you reactivate. You can also buy a lifetime redirect lock to guarantee a code forever.',
+			q: m.home_faq_q1_q(),
+			a: m.home_faq_q1_a(),
 			open: true
 		},
 		{
-			q: "What's the difference between static and dynamic codes?",
-			a: "A static code encodes your content directly and can't be changed. A dynamic code points to a short link you control, so you can edit the destination, schedule changes, and track scans — all without reprinting the code.",
+			q: m.home_faq_q2_q(),
+			a: m.home_faq_q2_a(),
 			open: false
 		},
 		{
-			q: 'Do I need an account to download a QR code?',
-			a: 'Not for basic static codes — generate, customize, and download PNG or SVG with no signup. You only create an account when you want a code you can edit after printing.',
+			q: m.home_faq_q3_q(),
+			a: m.home_faq_q3_a(),
 			open: false
 		},
 		{
-			q: 'Can I host a menu or business card page?',
-			a: `Yes. Fill in a simple form and ${BRAND.name} renders a clean, fast mobile page — menu, vCard, PDF, event, or payment. No website or page builder required.`,
+			q: m.home_faq_q4_q(),
+			a: m.home_faq_q4_a({ brand: BRAND.name }),
 			open: false
 		},
 		{
-			q: 'Will the same printed code work after I change the link?',
-			a: 'Always. The printed pattern never changes for a dynamic code — only the destination behind it does. Update it as often as you like and every future scan follows the new link.',
+			q: m.home_faq_q5_q(),
+			a: m.home_faq_q5_a(),
 			open: false
 		}
 	];
@@ -136,8 +137,8 @@
 </script>
 
 <svelte:head>
-	<title>{BRAND.name} — QR codes that keep working</title>
-	<meta name="description" content="Create beautiful static and dynamic QR codes, change where they point after they're printed, track every scan, and host clean mobile pages — all from one calm dashboard." />
+	<title>{m.home_meta_title({ brand: BRAND.name })}</title>
+	<meta name="description" content={m.home_meta_description()} />
 </svelte:head>
 
 <!-- ===================== HERO ===================== -->
@@ -146,24 +147,23 @@
 	<div class="container">
 		<div class="hero__grid">
 			<div class="hero__left">
-				<span class="eyebrow"><span class="bar"></span> Dynamic QR platform for business</span>
-				<h1 class="hero__headline">QR codes that <span class="g">keep working.</span></h1>
+				<span class="eyebrow"><span class="bar"></span> {m.home_hero_eyebrow()}</span>
+				<h1 class="hero__headline">{m.home_hero_headline_plain()}<span class="g">{m.home_hero_headline_emphasis()}</span></h1>
 				<p class="hero__sub">
-					Create beautiful static and dynamic QR codes, change where they point after they're
-					printed, track every scan, and host clean mobile pages — all from one calm dashboard.
+					{m.home_hero_sub()}
 				</p>
 				<div class="hero__row">
 					<a class="btn btn-gradient btn-lg" href="/qr-code-generator">
-						Create QR code <ArrowRight class="ic" />
+						{m.home_hero_cta_primary()} <ArrowRight class="ic" />
 					</a>
 					<button class="btn btn-secondary btn-lg">
-						<Play class="ic" /> See dynamic demo
+						<Play class="ic" /> {m.home_hero_cta_secondary()}
 					</button>
 				</div>
 				<div class="hero__badges">
-					<span class="hero__badge"><Check class="ic" /> No credit card required</span>
-					<span class="hero__badge"><Check class="ic" /> Static codes never expire</span>
-					<span class="hero__badge"><Check class="ic" /> Transparent cancellation policy</span>
+					<span class="hero__badge"><Check class="ic" /> {m.home_hero_badge_no_card()}</span>
+					<span class="hero__badge"><Check class="ic" /> {m.home_hero_badge_never_expire()}</span>
+					<span class="hero__badge"><Check class="ic" /> {m.home_hero_badge_cancellation()}</span>
 				</div>
 			</div>
 
@@ -176,12 +176,12 @@
 <!-- ===================== TRUST STRIP ===================== -->
 <div class="strip">
 	<div class="container strip__inner">
-		<span class="strip__lbl">Trusted for real-world print campaigns</span>
+		<span class="strip__lbl">{m.home_trust_label()}</span>
 		<div class="strip__stats">
-			<div class="strip__stat"><b>2.4M+</b><span>QR codes generated</span></div>
-			<div class="strip__stat"><b>180+</b><span>countries scanning</span></div>
-			<div class="strip__stat"><b>99.99%</b><span>redirect uptime</span></div>
-			<div class="strip__stat"><b>4.9/5</b><span>average rating</span></div>
+			<div class="strip__stat"><b>2.4M+</b><span>{m.home_trust_stat_codes_label()}</span></div>
+			<div class="strip__stat"><b>180+</b><span>{m.home_trust_stat_countries_label()}</span></div>
+			<div class="strip__stat"><b>99.99%</b><span>{m.home_trust_stat_uptime_label()}</span></div>
+			<div class="strip__stat"><b>4.9/5</b><span>{m.home_trust_stat_rating_label()}</span></div>
 		</div>
 	</div>
 </div>
@@ -191,30 +191,27 @@
 	<div class="container">
 		<div class="split reveal">
 			<div class="split__copy">
-				<span class="eyebrow"><span class="bar"></span> Editable after printing</span>
-				<h3>Printed 5,000 flyers? Change the link, not the print run.</h3>
+				<span class="eyebrow"><span class="bar"></span> {m.home_editable_eyebrow()}</span>
+				<h3>{m.home_editable_heading()}</h3>
 				<p>
-					A dynamic QR code points to a destination you control. Update it any time — the printed
-					code stays exactly the same, and every scan follows your latest link.
+					{m.home_editable_body()}
 				</p>
 				<div class="checklist">
 					<div class="checklist__item">
-						<RefreshCw class="ic" /> Edit the destination after the code is in the wild — no
-						reprint.
+						<RefreshCw class="ic" /> {m.home_editable_item1()}
 					</div>
 					<div class="checklist__item">
-						<History class="ic" /> Full redirect history, so you always know where a code has
-						pointed.
+						<History class="ic" /> {m.home_editable_item2()}
 					</div>
 					<div class="checklist__item">
-						<CalendarClock class="ic" /> Schedule redirects for launches, seasons, or event days.
+						<CalendarClock class="ic" /> {m.home_editable_item3()}
 					</div>
 					<div class="checklist__item">
-						<Pause class="ic" /> Pause or unpause a code without losing it.
+						<Pause class="ic" /> {m.home_editable_item4()}
 					</div>
 				</div>
 				<a class="btn btn-ink btn-lg" href="/static-vs-dynamic-qr">
-					Explore dynamic codes <ArrowRight class="ic" />
+					{m.home_editable_cta()} <ArrowRight class="ic" />
 				</a>
 			</div>
 			<div class="split__visual">
@@ -225,14 +222,14 @@
 						</div>
 						<div class="editcard__meta">
 							<div class="editcard__name">
-								Spring menu — table tents <span class="tag-live">Dynamic</span>
+								{m.home_editcard_name()} <span class="tag-live">{m.home_editcard_tag_live()}</span>
 							</div>
-							<div class="editcard__sub">Printed Mar 4 · 1,280 scans · code unchanged</div>
+							<div class="editcard__sub">{m.home_editcard_sub()}</div>
 						</div>
 					</div>
 					<div class="redirect-row">
 						<div class="redirect-label">
-							<span>Redirect destination</span><span>Updated just now</span>
+							<span>{m.home_editcard_redirect_label()}</span><span>{m.home_editcard_redirect_updated()}</span>
 						</div>
 						<div class="redirect-old">{BRAND.domain}/menu/winter-2024.pdf</div>
 						<div class="redirect-arrow"><ArrowDown style="width:16px;height:16px" /></div>
@@ -242,7 +239,7 @@
 						</div>
 					</div>
 					<div class="editcard__foot">
-						<ShieldCheck class="ic" /> Same printed code · live in under a second
+						<ShieldCheck class="ic" /> {m.home_editcard_foot()}
 					</div>
 				</div>
 			</div>
@@ -254,11 +251,10 @@
 <section class="section-tight">
 	<div class="container">
 		<div class="section-head center reveal">
-			<span class="eyebrow"><span class="bar"></span> One builder, every format</span>
-			<h2 class="section-head__title">The QR types real businesses actually use</h2>
+			<span class="eyebrow"><span class="bar"></span> {m.home_types_eyebrow()}</span>
+			<h2 class="section-head__title">{m.home_types_heading()}</h2>
 			<p class="section-head__sub">
-				No 30-type junk drawer. Ten high-value formats — static or dynamic — each tuned for a real
-				business job.
+				{m.home_types_sub()}
 			</p>
 		</div>
 		<div class="type-grid reveal">
@@ -269,7 +265,7 @@
 					style="text-decoration:none"
 				>
 					{#if qrType.dynamic}
-						<span class="type-pill">Dynamic</span>
+						<span class="type-pill">{m.home_types_badge_dynamic()}</span>
 					{/if}
 					<div class="type-card__ic">
 						<!-- Inline SVG icons by lucide name -->
@@ -308,11 +304,10 @@
 	<div class="hero__decor" aria-hidden="true" style="opacity:.05;right:-120px;top:40px">{@html systemMapSVG}</div>
 	<div class="container">
 		<div class="section-head reveal">
-			<span class="eyebrow"><span class="bar"></span> The honest dynamic QR policy</span>
-			<h2 class="section-head__title">What happens to my QR codes if I cancel?</h2>
+			<span class="eyebrow"><span class="bar"></span> {m.home_lifecycle_eyebrow()}</span>
+			<h2 class="section-head__title">{m.home_lifecycle_heading()}</h2>
 			<p class="section-head__sub">
-				The biggest fear with dynamic QR codes is that they die when a subscription ends. We answer
-				it in plain language — on the page, not in the fine print.
+				{m.home_lifecycle_sub()}
 			</p>
 		</div>
 		<div class="lifecycle reveal">
@@ -322,10 +317,9 @@
 						<InfinityIcon style="width:18px;height:18px" />
 					</div>
 					<div>
-						<div class="life-state__title">Static codes never expire</div>
+						<div class="life-state__title">{m.home_lifecycle_static_title()}</div>
 						<div class="life-state__body">
-							A static QR is encoded once and belongs to you forever. Nothing we do can switch it
-							off.
+							{m.home_lifecycle_static_body()}
 						</div>
 					</div>
 				</div>
@@ -334,10 +328,9 @@
 						<ArrowRightLeft style="width:18px;height:18px" />
 					</div>
 					<div>
-						<div class="life-state__title">Dynamic codes keep redirecting</div>
+						<div class="life-state__title">{m.home_lifecycle_dynamic_title()}</div>
 						<div class="life-state__body">
-							If you cancel, your dynamic codes stay readable and keep pointing to their last
-							destination in safe mode.
+							{m.home_lifecycle_dynamic_body()}
 						</div>
 					</div>
 				</div>
@@ -346,10 +339,9 @@
 						<DownloadCloud style="width:18px;height:18px" />
 					</div>
 					<div>
-						<div class="life-state__title">Export anything, any time</div>
+						<div class="life-state__title">{m.home_lifecycle_export_title()}</div>
 						<div class="life-state__body">
-							Download your codes, destinations, and scan history whenever you like. No lock-in, no
-							hostage data.
+							{m.home_lifecycle_export_body()}
 						</div>
 					</div>
 				</div>
@@ -358,13 +350,12 @@
 				<div class="lock-card__ic">
 					<Lock style="width:24px;height:24px;color:#fff" />
 				</div>
-				<h4>Lifetime redirect lock</h4>
+				<h4>{m.home_lock_heading()}</h4>
 				<p>
-					Pay once to permanently guarantee a code's redirect — even if you cancel. Turn the
-					market's biggest fear into a printed code you can trust on packaging and signage.
+					{m.home_lock_body()}
 				</p>
-				<div class="lock-card__price"><b>{LIFETIME_LOCK_PRICE}</b><span>one-time, per code</span></div>
-				<button class="btn btn-on-dark btn-lg" style="width:100%">Lock a redirect forever</button>
+				<div class="lock-card__price"><b>{LIFETIME_LOCK_PRICE}</b><span>{m.home_lock_price_period()}</span></div>
+				<button class="btn btn-on-dark btn-lg" style="width:100%">{m.home_lock_cta()}</button>
 			</div>
 		</div>
 	</div>
@@ -374,11 +365,10 @@
 <section class="section">
 	<div class="container">
 		<div class="section-head center reveal">
-			<span class="eyebrow"><span class="bar"></span> Hosted business pages</span>
-			<h2 class="section-head__title">The scan is the start, not the end</h2>
+			<span class="eyebrow"><span class="bar"></span> {m.home_pages_eyebrow()}</span>
+			<h2 class="section-head__title">{m.home_pages_heading()}</h2>
 			<p class="section-head__sub">
-				The value isn't the square — it's the mobile experience after it. Fill in a form, and QR
-				Genie renders a clean, fast page. No website required.
+				{m.home_pages_sub({ brand: BRAND.name })}
 			</p>
 		</div>
 		<div class="phones reveal">
@@ -427,8 +417,8 @@
 						</div>
 					</div>
 				</div>
-				<div class="phone__label">Restaurant menu</div>
-				<div class="phone__sub">Update prices without reprinting</div>
+				<div class="phone__label">{m.home_phone_menu_label()}</div>
+				<div class="phone__sub">{m.home_phone_menu_sub()}</div>
 			</div>
 			<!-- VCARD -->
 			<div class="phone">
@@ -456,13 +446,13 @@
 									<svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
 									<span>Warsaw, PL</span>
 								</div>
-								<button class="vc-cta">Save to contacts</button>
+								<button class="vc-cta">{m.home_vcard_save_btn()}</button>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div class="phone__label">Digital business card</div>
-				<div class="phone__sub">One tap to save the contact</div>
+				<div class="phone__label">{m.home_phone_vcard_label()}</div>
+				<div class="phone__sub">{m.home_phone_vcard_sub()}</div>
 			</div>
 			<!-- PAYMENT -->
 			<div class="phone">
@@ -481,14 +471,14 @@
 									<div bind:this={payQrContainer} style="width:88px;height:88px;"></div>
 								</div>
 								<div style="text-align:center;font-size:10.5px;color:var(--fg-4);margin-top:8px">
-									Scan with your banking app
+									{m.home_payment_scan_hint()}
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div class="phone__label">Payment / invoice</div>
-				<div class="phone__sub">Bank-transfer QR, copy-ready</div>
+				<div class="phone__label">{m.home_phone_payment_label()}</div>
+				<div class="phone__sub">{m.home_phone_payment_sub()}</div>
 			</div>
 		</div>
 	</div>
@@ -503,27 +493,26 @@
 	<div class="container">
 		<div class="analytics reveal">
 			<div class="analytics__copy">
-				<span class="eyebrow"><span class="bar"></span> Campaign analytics</span>
+				<span class="eyebrow"><span class="bar"></span> {m.home_analytics_eyebrow()}</span>
 				<h3
 					style="font-size:38px;line-height:1.1;letter-spacing:-0.025em;font-weight:600;color:var(--ink);margin:16px 0 18px;text-wrap:balance"
 				>
-					Proof that your printed materials actually work
+					{m.home_analytics_heading()}
 				</h3>
 				<p
 					style="font-size:17px;line-height:1.6;color:var(--fg-2);margin:0 0 22px;max-width:42ch"
 				>
-					Business-readable numbers, not a data science project. See which codes get scanned,
-					where, on what device — and export it all to CSV.
+					{m.home_analytics_body()}
 				</p>
 				<div class="checklist">
 					<div class="checklist__item">
-						<TrendingUp class="ic" /> Scans over time, by code and by campaign.
+						<TrendingUp class="ic" /> {m.home_analytics_item1()}
 					</div>
 					<div class="checklist__item">
-						<Map class="ic" /> Country, city, and device breakdowns.
+						<Map class="ic" /> {m.home_analytics_item2()}
 					</div>
 					<div class="checklist__item">
-						<Bell class="ic" /> Email &amp; Slack alerts when a campaign takes off.
+						<Bell class="ic" /> {m.home_analytics_item3()}
 					</div>
 				</div>
 			</div>
@@ -532,24 +521,24 @@
 					<span class="dash__dot"></span><span class="dash__dot"></span><span
 						class="dash__dot"
 					></span>
-					<span class="dash__title">Spring campaign · last 14 days</span>
+					<span class="dash__title">{m.home_dash_title()}</span>
 				</div>
 				<div class="dash__body">
 					<div class="dash__kpis">
 						<div class="kpi">
 							<div class="kpi__v">8,412</div>
-							<div class="kpi__l">Total scans</div>
+							<div class="kpi__l">{m.home_dash_kpi_total_scans()}</div>
 							<div class="kpi__d">▲ 23%</div>
 						</div>
 						<div class="kpi">
 							<div class="kpi__v">6,109</div>
-							<div class="kpi__l">Unique scans</div>
+							<div class="kpi__l">{m.home_dash_kpi_unique_scans()}</div>
 							<div class="kpi__d">▲ 18%</div>
 						</div>
 						<div class="kpi">
 							<div class="kpi__v">73%</div>
-							<div class="kpi__l">Mobile</div>
-							<div class="kpi__d">iOS leads</div>
+							<div class="kpi__l">{m.home_dash_kpi_mobile()}</div>
+							<div class="kpi__d">{m.home_dash_kpi_mobile_note()}</div>
 						</div>
 					</div>
 					<div class="chart">
@@ -562,7 +551,7 @@
 					</div>
 					<div class="dash__split">
 						<div>
-							<div class="cust__label" style="margin-bottom:12px">Top countries</div>
+							<div class="cust__label" style="margin-bottom:12px">{m.home_dash_top_countries()}</div>
 							<div class="geo-row">
 								<span class="geo-row__n">Poland</span>
 								<span class="geo-row__track"><span class="geo-row__fill" style="width:78%"></span></span>
@@ -585,7 +574,7 @@
 							</div>
 						</div>
 						<div>
-							<div class="cust__label" style="margin-bottom:12px">Device mix</div>
+							<div class="cust__label" style="margin-bottom:12px">{m.home_dash_device_mix()}</div>
 							<div class="donut-wrap">
 								<svg width="86" height="86" viewBox="0 0 42 42">
 									<circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--bg-muted)" stroke-width="6"></circle>
@@ -594,13 +583,13 @@
 								</svg>
 								<div class="donut-legend">
 									<div class="donut-legend__i">
-										<span class="donut-legend__d" style="background:var(--brand-blue)"></span> Mobile 73%
+										<span class="donut-legend__d" style="background:var(--brand-blue)"></span> {m.home_dash_legend_mobile()}
 									</div>
 									<div class="donut-legend__i">
-										<span class="donut-legend__d" style="background:var(--brand-teal)"></span> Tablet 20%
+										<span class="donut-legend__d" style="background:var(--brand-teal)"></span> {m.home_dash_legend_tablet()}
 									</div>
 									<div class="donut-legend__i">
-										<span class="donut-legend__d" style="background:var(--bg-muted)"></span> Desktop 7%
+										<span class="donut-legend__d" style="background:var(--bg-muted)"></span> {m.home_dash_legend_desktop()}
 									</div>
 								</div>
 							</div>
@@ -616,18 +605,17 @@
 <section class="section">
 	<div class="container">
 		<div class="section-head center reveal">
-			<span class="eyebrow"><span class="bar"></span> Simple, honest pricing</span>
-			<h2 class="section-head__title">Plans that scale with your campaigns</h2>
+			<span class="eyebrow"><span class="bar"></span> {m.home_pricing_eyebrow()}</span>
+			<h2 class="section-head__title">{m.home_pricing_heading()}</h2>
 			<p class="section-head__sub">
-				Start free, no card. Upgrade when a printed code needs to be editable. Cancel any time —
-				your codes keep redirecting.
+				{m.home_pricing_sub()}
 			</p>
 		</div>
 		<div class="price-grid reveal">
 			{#each PLANS as plan}
 				<div class="price-card" class:is-featured={plan.featured}>
 					{#if plan.featured}
-						<span class="price-badge">Most popular</span>
+						<span class="price-badge">{m.home_pricing_badge_popular()}</span>
 					{/if}
 					<div class="price-card__name">{plan.name}</div>
 					<div class="price-card__desc">{plan.desc}</div>
@@ -638,7 +626,7 @@
 						class:btn-secondary={!plan.featured}
 						href="/signup"
 					>
-						{plan.id === 'free' ? 'Start free' : `Choose ${plan.name}`}
+						{plan.id === 'free' ? m.home_pricing_plan_start_free() : m.home_pricing_plan_choose({ plan_name: plan.name })}
 					</a>
 					<ul class="price-feats">
 						{#each plan.features as feat}
@@ -655,8 +643,8 @@
 <section class="section-tight" style="padding-bottom:104px">
 	<div class="container">
 		<div class="section-head center reveal">
-			<span class="eyebrow"><span class="bar"></span> Good questions</span>
-			<h2 class="section-head__title">The things people ask before printing</h2>
+			<span class="eyebrow"><span class="bar"></span> {m.home_faq_eyebrow()}</span>
+			<h2 class="section-head__title">{m.home_faq_heading()}</h2>
 		</div>
 		<div class="faq reveal">
 			{#each faqItems as item, i}
@@ -684,16 +672,15 @@
 <section class="final">
 	<div class="final__decor" aria-hidden="true">{@html systemMapSVG}</div>
 	<div class="container final__inner">
-		<h2>Make a QR code your business can <span class="g">trust.</span></h2>
+		<h2>{m.home_final_heading_plain()}<span class="g">{m.home_final_heading_emphasis()}</span></h2>
 		<p>
-			Create one in seconds, make it editable when you're ready, and never lose control of a printed
-			code again.
+			{m.home_final_body()}
 		</p>
 		<div class="final__row">
 			<a class="btn btn-gradient btn-lg" href="/qr-code-generator">
-				Create QR code <ArrowRight class="ic" />
+				{m.home_final_cta_primary()} <ArrowRight class="ic" />
 			</a>
-			<button class="btn btn-ghost-on-dark btn-lg">Talk to us</button>
+			<button class="btn btn-ghost-on-dark btn-lg">{m.home_final_cta_secondary()}</button>
 		</div>
 	</div>
 </section>

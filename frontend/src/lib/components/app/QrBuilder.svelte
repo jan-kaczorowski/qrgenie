@@ -4,6 +4,7 @@
 	import { downloadUrl } from '$qr/preview';
 	import QrPreview from './QrPreview.svelte';
 	import type { QrType, ModuleStyle, QrMode } from '$types';
+	import { m } from '$lib/paraglide/messages';
 	import {
 		Link,
 		FileText,
@@ -39,7 +40,7 @@
 		content?: Record<string, string>;
 		design?: { fg: string; style: ModuleStyle; frame_label: string; logo: boolean };
 		name?: string;
-		onModeChange?: (m: QrMode) => void;
+		onModeChange?: (newMode: QrMode) => void;
 		onTypeChange?: (t: QrType) => void;
 		onContentChange?: (c: Record<string, string>) => void;
 		onDesignChange?: (d: { fg: string; style: ModuleStyle; frame_label: string; logo: boolean }) => void;
@@ -59,21 +60,21 @@
 		onNameChange
 	}: Props = $props();
 
-	const COLOR_PRESETS = [
-		{ fg: 'gradient', bg: 'linear-gradient(155deg,#01B5B1,#0066F8)', label: 'Brand gradient' },
-		{ fg: '#030A17', bg: '#030A17', label: 'Black' },
-		{ fg: '#0176E4', bg: '#0176E4', label: 'Blue' },
-		{ fg: '#00A471', bg: '#00A471', label: 'Green' },
-		{ fg: '#C8324B', bg: '#C8324B', label: 'Red' }
-	];
+	const COLOR_PRESETS = $derived([
+		{ fg: 'gradient', bg: 'linear-gradient(155deg,#01B5B1,#0066F8)', label: m.appui_builder_color_brand_gradient() },
+		{ fg: '#030A17', bg: '#030A17', label: m.appui_builder_color_black() },
+		{ fg: '#0176E4', bg: '#0176E4', label: m.appui_builder_color_blue() },
+		{ fg: '#00A471', bg: '#00A471', label: m.appui_builder_color_green() },
+		{ fg: '#C8324B', bg: '#C8324B', label: m.appui_builder_color_red() }
+	]);
 
 	let fields = $derived(fieldsFor(selectedType));
 
 	let encodedValue = $derived(encodeValue(selectedType, content, mode, undefined));
 
-	function setMode(m: QrMode) {
-		mode = m;
-		onModeChange?.(m);
+	function setMode(newMode: QrMode) {
+		mode = newMode;
+		onModeChange?.(newMode);
 	}
 
 	function setType(t: QrType) {
@@ -140,7 +141,7 @@
 				onclick={() => setMode('static')}
 			>
 				<Lock size={15} class="ic" />
-				Static
+				{m.appui_builder_mode_static()}
 			</button>
 			<button
 				class="mode-toggle__opt"
@@ -149,11 +150,11 @@
 				onclick={() => setMode('dynamic')}
 			>
 				<Zap size={15} class="ic" />
-				Dynamic
+				{m.appui_builder_mode_dynamic()}
 			</button>
 		</div>
 		{#if mode === 'dynamic'}
-			<span class="qb__mode-hint">Editable after printing · Scan tracking</span>
+			<span class="qb__mode-hint">{m.appui_builder_mode_dynamic_hint()}</span>
 		{/if}
 	</div>
 
@@ -164,16 +165,16 @@
 			<div class="panel">
 				<div class="panel__head">
 					<span class="panel__num">0</span>
-					<span class="panel__title">Code name</span>
+					<span class="panel__title">{m.appui_builder_panel_name_title()}</span>
 				</div>
 				<div class="panel__body">
 					<div class="field">
-						<label class="field__label" for="qb-name">Name (for your dashboard)</label>
+						<label class="field__label" for="qb-name">{m.appui_builder_name_label()}</label>
 						<input
 							id="qb-name"
 							class="field__input"
 							type="text"
-							placeholder="e.g. Spring Menu 2025"
+							placeholder={m.appui_builder_name_placeholder()}
 							value={name}
 							oninput={(e) => setName(e.currentTarget.value)}
 						/>
@@ -185,7 +186,7 @@
 			<div class="panel">
 				<div class="panel__head">
 					<span class="panel__num">1</span>
-					<span class="panel__title">QR type</span>
+					<span class="panel__title">{m.appui_builder_panel_type_title()}</span>
 				</div>
 				<div class="panel__body">
 					<div class="type-choose">
@@ -198,7 +199,7 @@
 								title={t.tag}
 							>
 								{#if t.dynamic}
-									<span class="tchip__dyn" title="Supports dynamic"></span>
+									<span class="tchip__dyn" title={m.appui_builder_type_supports_dynamic()}></span>
 								{/if}
 								<div class="tchip__ic">
 									<Icon size={22} strokeWidth={2} />
@@ -214,9 +215,9 @@
 			<div class="panel">
 				<div class="panel__head">
 					<span class="panel__num">2</span>
-					<span class="panel__title">Content</span>
+					<span class="panel__title">{m.appui_builder_panel_content_title()}</span>
 					{#if mode === 'dynamic' && !QR_TYPES.find((t) => t.id === selectedType)?.dynamic}
-						<span class="panel__hint">Static only for this type</span>
+						<span class="panel__hint">{m.appui_builder_content_static_only()}</span>
 					{/if}
 				</div>
 				<div class="panel__body">
@@ -266,12 +267,12 @@
 			<div class="panel">
 				<div class="panel__head">
 					<span class="panel__num">3</span>
-					<span class="panel__title">Design</span>
+					<span class="panel__title">{m.appui_builder_panel_design_title()}</span>
 				</div>
 				<div class="panel__body">
 					<div class="design-block">
 						<div class="design-row">
-							<span class="design-row__label">Color</span>
+							<span class="design-row__label">{m.appui_builder_design_color_label()}</span>
 							<div class="color-presets">
 								{#each COLOR_PRESETS as preset}
 									<button
@@ -286,7 +287,7 @@
 						</div>
 
 						<div class="design-row">
-							<span class="design-row__label">Module style</span>
+							<span class="design-row__label">{m.appui_builder_design_module_style_label()}</span>
 							<div class="style-grid">
 								<button
 									class="style-opt"
@@ -306,7 +307,7 @@
 											height="5"
 										/>
 									</svg>
-									<span style="font-size:11px;font-weight:600;color:var(--fg-2)">Square</span>
+									<span style="font-size:11px;font-weight:600;color:var(--fg-2)">{m.appui_builder_design_style_square()}</span>
 								</button>
 								<button
 									class="style-opt"
@@ -328,7 +329,7 @@
 											rx="1.5"
 										/>
 									</svg>
-									<span style="font-size:11px;font-weight:600;color:var(--fg-2)">Rounded</span>
+									<span style="font-size:11px;font-weight:600;color:var(--fg-2)">{m.appui_builder_design_style_rounded()}</span>
 								</button>
 								<button
 									class="style-opt"
@@ -346,13 +347,13 @@
 											r="2.5"
 										/>
 									</svg>
-									<span style="font-size:11px;font-weight:600;color:var(--fg-2)">Dots</span>
+									<span style="font-size:11px;font-weight:600;color:var(--fg-2)">{m.appui_builder_design_style_dots()}</span>
 								</button>
 							</div>
 						</div>
 
 						<div class="design-row">
-							<span class="design-row__label">Frame label</span>
+							<span class="design-row__label">{m.appui_builder_design_frame_label()}</span>
 							<div class="field">
 								<input
 									class="field__input"
@@ -372,7 +373,7 @@
 									onchange={toggleLogo}
 									class="checkbox"
 								/>
-								<span class="design-row__label" style="margin:0">Include logo</span>
+								<span class="design-row__label" style="margin:0">{m.appui_builder_design_include_logo()}</span>
 							</label>
 						</div>
 					</div>
@@ -384,7 +385,7 @@
 		<div class="qb__rail">
 			<div class="qb__preview app-card">
 				<div class="qb__preview-head">
-					<span class="builder__live"><span class="dot"></span> Live preview</span>
+					<span class="builder__live"><span class="dot"></span> {m.appui_builder_preview_live()}</span>
 				</div>
 				<div class="qb__preview-qr">
 					<QrPreview

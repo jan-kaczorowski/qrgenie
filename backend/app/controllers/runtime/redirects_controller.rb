@@ -4,7 +4,7 @@ module Runtime
       qr = QrCode.find_by(slug: params[:slug], mode: "dynamic")
 
       unless qr
-        render plain: "QR code not found.", status: :not_found
+        render plain: t("qrgenie.errors.qr_not_found"), status: :not_found
         return
       end
 
@@ -20,7 +20,7 @@ module Runtime
       if destination.present?
         redirect_to destination, allow_other_host: true, status: :found
       else
-        render plain: "No destination configured.", status: :not_found
+        render plain: t("qrgenie.errors.no_destination"), status: :not_found
       end
     end
 

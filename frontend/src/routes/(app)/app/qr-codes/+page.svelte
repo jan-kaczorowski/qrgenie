@@ -19,6 +19,8 @@
 		ChevronDown,
 		Loader
 	} from '@lucide/svelte';
+	import { m } from '$lib/paraglide/messages';
+	import { formatNumber } from '$utils/format';
 
 	let codes: QrCode[] = $state([]);
 	let campaignList: Campaign[] = $state([]);
@@ -44,7 +46,7 @@
 			codes = codesData;
 			campaignList = campsData;
 		} catch (e) {
-			error = e instanceof ApiError ? e.message : 'Failed to load codes';
+			error = e instanceof ApiError ? e.message : m.codes_error_load_failed();
 		} finally {
 			loading = false;
 		}
@@ -88,7 +90,7 @@
 				: await qrCodes.pause(code.id);
 			codes = codes.map((c) => (c.id === code.id ? updated : c));
 		} catch (e) {
-			actionError = e instanceof ApiError ? e.message : 'Action failed';
+			actionError = e instanceof ApiError ? e.message : m.codes_action_error_failed();
 		} finally {
 			busyIds = new Set([...busyIds].filter((id) => id !== code.id));
 		}
@@ -100,20 +102,20 @@
 			const copy = await qrCodes.duplicate(code.id);
 			codes = [...codes, copy];
 		} catch (e) {
-			actionError = e instanceof ApiError ? e.message : 'Duplicate failed';
+			actionError = e instanceof ApiError ? e.message : m.codes_action_error_duplicate_failed();
 		} finally {
 			busyIds = new Set([...busyIds].filter((id) => id !== code.id));
 		}
 	}
 
 	async function doDelete(code: QrCode) {
-		if (!confirm(`Delete "${code.name}"? This cannot be undone.`)) return;
+		if (!confirm(m.codes_confirm_delete({ name: code.name }))) return;
 		busyIds = new Set([...busyIds, code.id]);
 		try {
 			await qrCodes.destroy(code.id);
 			codes = codes.filter((c) => c.id !== code.id);
 		} catch (e) {
-			actionError = e instanceof ApiError ? e.message : 'Delete failed';
+			actionError = e instanceof ApiError ? e.message : m.codes_action_error_delete_failed();
 		} finally {
 			busyIds = new Set([...busyIds].filter((id) => id !== code.id));
 		}
@@ -124,12 +126,12 @@
 
 <div class="app-topbar">
 	<div>
-		<h1 class="page-title">QR Codes</h1>
-		<p class="page-sub">{codes.length} total code{codes.length !== 1 ? 's' : ''}</p>
+		<h1 class="page-title">{m.codes_page_title()}</h1>
+		<p class="page-sub">{m.codes_page_sub({ count: codes.length })}</p>
 	</div>
 	<a href="/app/create" class="btn btn-gradient">
 		<Plus size={16} />
-		New code
+		{m.codes_new_code()}
 	</a>
 </div>
 
@@ -147,24 +149,24 @@
 		<input
 			class="qr-filters__input"
 			type="search"
-			placeholder="Search codes…"
+			placeholder={m.codes_search_placeholder()}
 			bind:value={searchQ}
 		/>
 	</div>
 	<select class="qr-filters__sel" bind:value={filterType}>
-		<option value="">All types</option>
+		<option value="">{m.codes_filter_all_types()}</option>
 		{#each QR_TYPES as t}
 			<option value={t}>{t}</option>
 		{/each}
 	</select>
 	<select class="qr-filters__sel" bind:value={filterMode}>
-		<option value="">All modes</option>
-		<option value="static">Static</option>
-		<option value="dynamic">Dynamic</option>
+		<option value="">{m.codes_filter_all_modes()}</option>
+		<option value="static">{m.codes_filter_mode_static()}</option>
+		<option value="dynamic">{m.codes_filter_mode_dynamic()}</option>
 	</select>
 	{#if campaignList.length > 0}
 		<select class="qr-filters__sel" bind:value={filterCampaign}>
-			<option value="">All campaigns</option>
+			<option value="">{m.codes_filter_all_campaigns()}</option>
 			{#each campaignList as camp}
 				<option value={String(camp.id)}>{camp.name}</option>
 			{/each}
@@ -182,22 +184,22 @@
 	<div class="app-card">
 		<EmptyState
 			icon={QrIcon}
-			title={codes.length === 0 ? 'No QR codes yet' : 'No codes match your filters'}
+			title={codes.length === 0 ? m.codes_empty_title_none() : m.codes_empty_title_filtered()}
 			body={codes.length === 0
-				? 'Create your first QR code to get started.'
-				: 'Try clearing the filters to see all codes.'}
-			cta={codes.length === 0 ? 'Create QR code' : undefined}
+				? m.codes_empty_body_none()
+				: m.codes_empty_body_filtered()}
+			cta={codes.length === 0 ? m.codes_empty_cta_none() : undefined}
 			href={codes.length === 0 ? '/app/create' : undefined}
 		/>
 	</div>
 {:else}
 	<div class="app-card codes-table">
 		<div class="codes-head">
-			<span>Code</span>
-			<span>Type / Mode</span>
-			<span>Scans</span>
-			<span>Status</span>
-			<span>Actions</span>
+			<span>{m.codes_col_code()}</span>
+			<span>{m.codes_col_type_mode()}</span>
+			<span>{m.codes_col_scans()}</span>
+			<span>{m.codes_col_status()}</span>
+			<span>{m.codes_col_actions()}</span>
 		</div>
 		{#each filtered as code}
 			<div class="codes-row" class:is-busy={busyIds.has(code.id)}>
@@ -223,7 +225,7 @@
 					<span class="type-badge">{code.qr_type}</span>
 				</div>
 				<div class="codes-row__scans">
-					{code.scan_count.toLocaleString()}
+					{formatNumber(code.scan_count)}
 				</div>
 				<div class="codes-row__status">
 					<StatusTag mode={code.mode} status={code.status} />
@@ -233,7 +235,7 @@
 					<div class="dl-menu" class:is-open={openDownload === code.id}>
 						<button
 							class="icon-btn"
-							title="Download"
+							title={m.codes_action_download()}
 							onclick={(e) => {
 								e.stopPropagation();
 								openDownload = openDownload === code.id ? null : code.id;
@@ -253,7 +255,7 @@
 					{#if code.mode === 'dynamic'}
 						<button
 							class="icon-btn"
-							title={code.status === 'paused' ? 'Unpause' : 'Pause'}
+							title={code.status === 'paused' ? m.codes_action_unpause() : m.codes_action_pause()}
 							onclick={() => doPause(code)}
 							disabled={busyIds.has(code.id)}
 						>
@@ -268,7 +270,7 @@
 					{/if}
 					<button
 						class="icon-btn"
-						title="Duplicate"
+						title={m.codes_action_duplicate()}
 						onclick={() => doDuplicate(code)}
 						disabled={busyIds.has(code.id)}
 					>
@@ -276,7 +278,7 @@
 					</button>
 					<button
 						class="icon-btn icon-btn--danger"
-						title="Delete"
+						title={m.codes_action_delete()}
 						onclick={() => doDelete(code)}
 						disabled={busyIds.has(code.id)}
 					>

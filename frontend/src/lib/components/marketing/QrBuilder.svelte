@@ -5,6 +5,7 @@
 	import { encodeValue } from '$qr/schema';
 	import type { QrType, ModuleStyle } from '$types';
 	import { BRAND } from '$lib/config/brand';
+	import { m } from '$lib/paraglide/messages';
 
 	// Builder tabs for the hero card
 	const TABS: { type: QrType; label: string; icon: any }[] = [
@@ -88,9 +89,9 @@
 			<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="display:inline-block;vertical-align:-2px">
 				<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
 			</svg>
-			Instant builder
+			{m.gen_builder_title()}
 		</span>
-		<span class="builder__live"><span class="dot"></span> Live preview</span>
+		<span class="builder__live"><span class="dot"></span> {m.gen_builder_live()}</span>
 	</div>
 
 	<div class="builder__tabs">
@@ -115,11 +116,11 @@
 				<input class="field__input" bind:value={fieldValue} spellcheck="false" />
 			</div>
 			<div class="field">
-				<label class="field__label">Frame label</label>
+				<label class="field__label">{m.gen_builder_frame_label()}</label>
 				<input class="field__input" value="SCAN TO VIEW" spellcheck="false" />
 			</div>
 			<div class="cust">
-				<span class="cust__label">Color</span>
+				<span class="cust__label">{m.gen_builder_color()}</span>
 				<div class="swatches">
 					{#each SWATCHES as sw}
 						<span
@@ -134,7 +135,7 @@
 				</div>
 			</div>
 			<div class="cust">
-				<span class="cust__label">Module style</span>
+				<span class="cust__label">{m.gen_builder_module_style()}</span>
 				<div class="style-row">
 					<span
 						class="style-chip {activeStyle === 'square' ? 'is-active' : ''}"
@@ -180,7 +181,7 @@
 				</a>
 				<a class="btn btn-secondary btn-sm" href={getDownloadUrl('svg')} download style="flex:1">SVG</a>
 			</div>
-			<span class="qr-cap">Make it editable after printing →</span>
+			<span class="qr-cap">{m.gen_builder_editable_cta()}</span>
 		</div>
 	</div>
 </div>

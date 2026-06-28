@@ -50,7 +50,7 @@
       <div class="event-row">
         <span class="icon">⏰</span>
         <div>
-          <div class="label">Date & Time</div>
+          <div class="label"><%= t("qrgenie.runtime.event.datetime") %></div>
           <div class="val"><%= @data[:starts_at] %><% if @data[:ends_at].present? %> → <%= @data[:ends_at] %><% end %></div>
         </div>
       </div>
@@ -59,13 +59,13 @@
       <div class="event-row">
         <span class="icon">📍</span>
         <div>
-          <div class="label">Location</div>
+          <div class="label"><%= t("qrgenie.runtime.event.location") %></div>
           <div class="val"><%= @data[:location] %></div>
         </div>
       </div>
     <% end %>
   </div>
   <% if @data[:registration_url].present? %>
-    <a href="<%= @data[:registration_url] %>" class="register-btn" target="_blank">Register now →</a>
+    <a href="<%= @data[:registration_url] %>" class="register-btn" target="_blank"><%= t("qrgenie.runtime.event.register") %> →</a>
   <% end %>
 </div>

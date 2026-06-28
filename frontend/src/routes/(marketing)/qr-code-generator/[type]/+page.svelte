@@ -4,6 +4,7 @@
 	import { QR_TYPES } from '$qr/schema';
 	import type { QrType } from '$types';
 	import { BRAND } from '$lib/config/brand';
+	import { m } from '$lib/paraglide/messages';
 
 	const slug = $derived($page.params.type as string);
 	const validType = $derived(
@@ -13,8 +14,8 @@
 </script>
 
 <svelte:head>
-	<title>Create {typeName} QR code — {BRAND.name}</title>
-	<meta name="description" content="Create a {typeName} QR code for free. Customize colors, module style, and frame label. Download PNG or SVG instantly." />
+	<title>{m.gen_type_page_title({ type_name: typeName, brand: BRAND.name })}</title>
+	<meta name="description" content={m.gen_type_page_description({ type_name: typeName })} />
 </svelte:head>
 
 <GeneratorWorkspace initialType={validType} />

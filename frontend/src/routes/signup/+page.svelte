@@ -4,6 +4,7 @@
 	import { ArrowRight, Check } from '@lucide/svelte';
 	import Wordmark from '$components/Wordmark.svelte';
 	import { BRAND } from '$lib/config/brand';
+	import { m } from '$lib/paraglide/messages';
 
 	let name = $state('');
 	let email = $state('');
@@ -14,11 +15,11 @@
 	async function handleSubmit(e: Event) {
 		e.preventDefault();
 		if (!name || !email || !password) {
-			error = 'Please fill in all fields.';
+			error = m.auth_signup_error_fields_required();
 			return;
 		}
 		if (password.length < 8) {
-			error = 'Password must be at least 8 characters.';
+			error = m.auth_signup_error_password_length();
 			return;
 		}
 		error = '';
@@ -27,7 +28,7 @@
 			await authStore.signup(name, email, password);
 			goto('/app');
 		} catch (err: any) {
-			error = err?.message ?? 'Could not create account. Please try again.';
+			error = err?.message ?? m.auth_signup_error_generic();
 		} finally {
 			loading = false;
 		}
@@ -35,7 +36,7 @@
 </script>
 
 <svelte:head>
-	<title>Create account — {BRAND.name}</title>
+	<title>{m.auth_signup_page_title({ brand: BRAND.name })}</title>
 </svelte:head>
 
 <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper);padding:24px">
@@ -48,12 +49,12 @@
 	<div style="width:100%;max-width:440px;background:#fff;border:1px solid var(--border-subtle);border-radius:var(--r-2xl);box-shadow:var(--shadow-lg);overflow:hidden">
 		<div style="height:3px;background:var(--gradient-brand)"></div>
 		<div style="padding:36px 36px 32px">
-			<h1 style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-0.02em;margin:0 0 6px">Create your account</h1>
-			<p style="font-size:14px;color:var(--fg-3);margin:0 0 22px">Free forever for static codes. No credit card required.</p>
+			<h1 style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-0.02em;margin:0 0 6px">{m.auth_signup_heading()}</h1>
+			<p style="font-size:14px;color:var(--fg-3);margin:0 0 22px">{m.auth_signup_subtitle()}</p>
 
 			<!-- Badges -->
 			<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px">
-				{#each ['No credit card', 'Static codes free forever', '2 dynamic codes free'] as badge}
+				{#each [m.auth_signup_badge_no_card(), m.auth_signup_badge_static_free(), m.auth_signup_badge_dynamic_free()] as badge}
 					<span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--fg-2);background:var(--success-subtle);padding:5px 10px;border-radius:var(--r-pill)">
 						<Check style="width:13px;height:13px;color:var(--success)" /> {badge}
 					</span>
@@ -68,39 +69,39 @@
 
 			<form onsubmit={handleSubmit}>
 				<div class="field" style="margin-bottom:14px">
-					<label class="field__label" for="signup-name">Your name</label>
+					<label class="field__label" for="signup-name">{m.auth_field_name_label()}</label>
 					<input
 						id="signup-name"
 						class="field__input"
 						type="text"
 						bind:value={name}
-						placeholder="Marta Kowalska"
+						placeholder={m.auth_field_name_placeholder()}
 						autocomplete="name"
 						required
 						style="width:100%"
 					/>
 				</div>
 				<div class="field" style="margin-bottom:14px">
-					<label class="field__label" for="signup-email">Email</label>
+					<label class="field__label" for="signup-email">{m.auth_field_email_label()}</label>
 					<input
 						id="signup-email"
 						class="field__input"
 						type="email"
 						bind:value={email}
-						placeholder="you@example.com"
+						placeholder={m.auth_field_email_placeholder()}
 						autocomplete="email"
 						required
 						style="width:100%"
 					/>
 				</div>
 				<div class="field" style="margin-bottom:22px">
-					<label class="field__label" for="signup-password">Password</label>
+					<label class="field__label" for="signup-password">{m.auth_field_password_label()}</label>
 					<input
 						id="signup-password"
 						class="field__input"
 						type="password"
 						bind:value={password}
-						placeholder="At least 8 characters"
+						placeholder={m.auth_field_password_new_placeholder()}
 						autocomplete="new-password"
 						minlength="8"
 						required
@@ -114,25 +115,25 @@
 					style="width:100%;justify-content:center"
 				>
 					{#if loading}
-						Creating account…
+						{m.auth_signup_submit_loading()}
 					{:else}
-						Create free account <ArrowRight class="ic" />
+						{m.auth_signup_submit()} <ArrowRight class="ic" />
 					{/if}
 				</button>
 			</form>
 
 			<p style="font-size:11.5px;color:var(--fg-4);text-align:center;margin:16px 0 0;line-height:1.55">
-				By signing up you agree to our terms of service and privacy policy.
+				{m.auth_signup_tos()}
 			</p>
 		</div>
 		<div style="padding:18px 36px;border-top:1px solid var(--border-subtle);background:var(--bg-sunken);text-align:center;font-size:13.5px;color:var(--fg-3)">
-			Already have an account?
-			<a href="/login" style="color:var(--accent);font-weight:600;text-decoration:none">Sign in</a>
+			{m.auth_signup_have_account()}
+			<a href="/login" style="color:var(--accent);font-weight:600;text-decoration:none">{m.auth_signup_have_account_link()}</a>
 		</div>
 	</div>
 
 	<p style="margin-top:20px;font-size:12px;color:var(--fg-4);text-align:center">
-		<a href="/" style="color:var(--fg-4);text-decoration:none">← Back to home</a>
+		<a href="/" style="color:var(--fg-4);text-decoration:none">{m.auth_back_to_home()}</a>
 	</p>
 </div>
 

@@ -1,132 +1,78 @@
 <script lang="ts">
 	import { page } from '$app/stores';
-	import { ArrowRight, Check, Users, UtensilsCrossed, CalendarDays, Receipt, Building2 } from '@lucide/svelte';
+	import { ArrowRight, Check, UtensilsCrossed, CalendarDays, Receipt, Building2 } from '@lucide/svelte';
 	import { QR_TYPES } from '$qr/schema';
 	import { BRAND } from '$lib/config/brand';
+	import { m } from '$lib/paraglide/messages';
 
 	type UseCaseSlug = 'agencies' | 'restaurants' | 'events' | 'invoices';
 
 	interface UseCase {
-		title: string;
-		headline: string;
-		sub: string;
-		eyebrow: string;
 		icon: any;
 		heroColor: string;
-		benefits: string[];
 		types: string[];
-		quote?: { text: string; author: string; role: string };
 	}
 
 	const USE_CASES: Record<UseCaseSlug, UseCase> = {
 		agencies: {
-			title: 'Agencies',
-			headline: 'Manage QR campaigns for every client — from one dashboard.',
-			sub: 'Create, brand, and hand off dynamic QR codes to clients. Track every scan across all campaigns. White-label reports in one click.',
-			eyebrow: 'For design & marketing agencies',
 			icon: Building2,
 			heroColor: 'var(--gradient-deep)',
-			benefits: [
-				'Client folders keep each account separate',
-				'Branded PDF reports to impress clients',
-				'Bulk CSV creation for large print runs',
-				'Custom domain for short links',
-				'Manage up to 150 dynamic codes per workspace'
-			],
-			types: ['url', 'pdf', 'menu', 'event', 'links'],
-			quote: {
-				text: `We switched from a competitor after they killed our client's restaurant menu codes mid-campaign. ${BRAND.name}'s safe mode gave us the guarantee we needed.`,
-				author: 'Marta K.',
-				role: 'Creative Director, Northbridge Studio'
-			}
+			types: ['url', 'pdf', 'menu', 'event', 'links']
 		},
 		restaurants: {
-			title: 'Restaurants',
-			headline: 'Update your menu once. Every table keeps working.',
-			sub: 'Print table cards once, update prices and dishes any time from your phone. A hosted menu page loads in under a second on any device.',
-			eyebrow: 'For restaurants & cafés',
 			icon: UtensilsCrossed,
 			heroColor: 'linear-gradient(135deg, #00D292 0%, #01B5B1 100%)',
-			benefits: [
-				'Hosted menu page — no website needed',
-				'Update prices and dishes without reprinting',
-				'Schedule seasonal menu swaps',
-				'Track which codes get the most scans',
-				'No app required for customers'
-			],
-			types: ['menu', 'url', 'pdf', 'vcard'],
-			quote: {
-				text: "We used to reprint the table cards every month. Now we update the menu on Tuesday morning and it's live by lunch.",
-				author: 'Tomasz B.',
-				role: 'Owner, Café Lumière'
-			}
+			types: ['menu', 'url', 'pdf', 'vcard']
 		},
 		events: {
-			title: 'Events',
-			headline: 'Print once. Update the details as they change.',
-			sub: 'Event posters and tickets with QR codes that still work even if the venue changes, the time shifts, or registration fills up.',
-			eyebrow: 'For event organisers',
 			icon: CalendarDays,
 			heroColor: 'linear-gradient(135deg, #01B5B1 0%, #0066F8 100%)',
-			benefits: [
-				'Schedule redirects ahead of the event date',
-				'Point to registration, live stream, or recap after',
-				'Track scans over time and by location',
-				'Add-to-calendar QR encodes all event details',
-				'Works on posters, tickets, badges, and swag'
-			],
-			types: ['event', 'url', 'links', 'pdf'],
-			quote: {
-				text: 'Venue changed 48 hours before the conference. We updated 3,000 printed lanyards with one click.',
-				author: 'Anna R.',
-				role: 'Event Manager, Spring Launch Night'
-			}
+			types: ['event', 'url', 'links', 'pdf']
 		},
 		invoices: {
-			title: 'Invoices & Payments',
-			headline: 'Bank-transfer QR on every invoice. Paid faster.',
-			sub: 'Add a SEPA-standard QR code to PDF invoices. Clients scan with their banking app and the transfer is pre-filled — no IBAN typos, no chasing.',
-			eyebrow: 'For freelancers & small businesses',
 			icon: Receipt,
 			heroColor: 'linear-gradient(135deg, #0176E4 0%, #005DF5 100%)',
-			benefits: [
-				'SEPA-compliant EPC QR, scannable by all EU banking apps',
-				'Pre-fills IBAN, amount, and reference automatically',
-				'Works as static — no subscription needed',
-				'Embed in PDF invoices or print on paper',
-				'Also works as a stand-alone payment page'
-			],
-			types: ['payment', 'vcard', 'url'],
-			quote: {
-				text: 'Since adding the QR to my invoices, average payment time dropped from 12 days to 4. Clients just scan and go.',
-				author: 'Piotr W.',
-				role: 'Freelance Consultant'
-			}
+			types: ['payment', 'vcard', 'url']
 		}
 	};
 
 	const slug = $derived($page.params.slug as UseCaseSlug);
 	const useCase = $derived(USE_CASES[slug] ?? USE_CASES.restaurants);
 	const relevantTypes = $derived(QR_TYPES.filter((t) => useCase.types.includes(t.id)));
+
+	const title = $derived(m[`usecase_${slug}_title` as keyof typeof m]());
+	const headline = $derived(m[`usecase_${slug}_headline` as keyof typeof m]());
+	const sub = $derived(m[`usecase_${slug}_sub` as keyof typeof m]());
+	const eyebrow = $derived(m[`usecase_${slug}_eyebrow` as keyof typeof m]());
+	const quoteText = $derived(m[`usecase_${slug}_quote_text` as keyof typeof m]({ brand: BRAND.name }));
+	const quoteAuthor = $derived(m[`usecase_${slug}_quote_author` as keyof typeof m]());
+	const quoteRole = $derived(m[`usecase_${slug}_quote_role` as keyof typeof m]());
+	const benefits = $derived([
+		m[`usecase_${slug}_benefit_1` as keyof typeof m](),
+		m[`usecase_${slug}_benefit_2` as keyof typeof m](),
+		m[`usecase_${slug}_benefit_3` as keyof typeof m](),
+		m[`usecase_${slug}_benefit_4` as keyof typeof m](),
+		m[`usecase_${slug}_benefit_5` as keyof typeof m]()
+	]);
 </script>
 
 <svelte:head>
-	<title>{BRAND.name} for {useCase.title} — QR codes for real business</title>
-	<meta name="description" content={useCase.sub} />
+	<title>{m.usecase_meta_title({ brand: BRAND.name, title })}</title>
+	<meta name="description" content={m.usecase_meta_description({ description: sub })} />
 </svelte:head>
 
 <!-- Hero -->
 <section class="hero" style="padding:80px 0 96px">
 	<div class="container">
 		<div style="max-width:680px">
-			<span class="eyebrow"><span class="bar"></span> {useCase.eyebrow}</span>
-			<h1 class="hero__headline" style="font-size:60px;max-width:18ch">{useCase.headline}</h1>
-			<p class="hero__sub">{useCase.sub}</p>
+			<span class="eyebrow"><span class="bar"></span> {eyebrow}</span>
+			<h1 class="hero__headline" style="font-size:60px;max-width:18ch">{headline}</h1>
+			<p class="hero__sub">{sub}</p>
 			<div class="hero__row">
 				<a class="btn btn-gradient btn-lg" href="/qr-code-generator">
-					Create free QR code <ArrowRight class="ic" />
+					{m.usecase_hero_cta_primary()} <ArrowRight class="ic" />
 				</a>
-				<a class="btn btn-secondary btn-lg" href="/pricing">See pricing</a>
+				<a class="btn btn-secondary btn-lg" href="/pricing">{m.usecase_hero_cta_secondary()}</a>
 			</div>
 		</div>
 	</div>
@@ -135,12 +81,12 @@
 <!-- Benefits -->
 <div class="strip">
 	<div class="container strip__inner">
-		<span class="strip__lbl">{useCase.title} trust {BRAND.name}</span>
+		<span class="strip__lbl">{m.usecase_strip_label({ title, brand: BRAND.name })}</span>
 		<div class="strip__stats">
-			<div class="strip__stat"><b>2.4M+</b><span>QR codes generated</span></div>
-			<div class="strip__stat"><b>180+</b><span>countries</span></div>
-			<div class="strip__stat"><b>99.99%</b><span>uptime</span></div>
-			<div class="strip__stat"><b>Free</b><span>to start</span></div>
+			<div class="strip__stat"><b>{m.usecase_strip_stat_codes_value()}</b><span>{m.usecase_strip_stat_codes_label()}</span></div>
+			<div class="strip__stat"><b>{m.usecase_strip_stat_countries_value()}</b><span>{m.usecase_strip_stat_countries_label()}</span></div>
+			<div class="strip__stat"><b>{m.usecase_strip_stat_uptime_value()}</b><span>{m.usecase_strip_stat_uptime_label()}</span></div>
+			<div class="strip__stat"><b>{m.usecase_strip_stat_free_value()}</b><span>{m.usecase_strip_stat_free_label()}</span></div>
 		</div>
 	</div>
 </div>
@@ -149,35 +95,33 @@
 	<div class="container">
 		<div class="split">
 			<div class="split__copy">
-				<span class="eyebrow"><span class="bar"></span> Why {useCase.title.toLowerCase()} choose {BRAND.name}</span>
-				<h3>Everything you need, nothing you don't.</h3>
+				<span class="eyebrow"><span class="bar"></span> {m.usecase_benefits_eyebrow({ title, brand: BRAND.name })}</span>
+				<h3>{m.usecase_benefits_heading()}</h3>
 				<div class="checklist">
-					{#each useCase.benefits as benefit}
+					{#each benefits as benefit}
 						<div class="checklist__item">
 							<Check class="ic" /> {benefit}
 						</div>
 					{/each}
 				</div>
 				<a class="btn btn-ink btn-lg" href="/signup" style="margin-top:8px">
-					Start for free <ArrowRight class="ic" />
+					{m.usecase_benefits_cta()} <ArrowRight class="ic" />
 				</a>
 			</div>
 			<div class="split__visual">
-				{#if useCase.quote}
-					<div style="background:var(--bg-inverse);border-radius:var(--r-xl);padding:36px;color:#fff;position:relative">
-						<div style="font-size:48px;line-height:1;color:rgba(255,255,255,0.15);font-family:var(--font-display);margin-bottom:16px">"</div>
-						<p style="font-size:17px;color:rgba(255,255,255,0.85);line-height:1.6;margin:0 0 24px;max-width:none;font-style:italic">{useCase.quote.text}</p>
-						<div style="display:flex;align-items:center;gap:12px">
-							<div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-brand);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:600">
-								{useCase.quote.author[0]}
-							</div>
-							<div>
-								<div style="font-size:14px;font-weight:600;color:#fff">{useCase.quote.author}</div>
-								<div style="font-size:12px;color:rgba(255,255,255,0.5)">{useCase.quote.role}</div>
-							</div>
+				<div style="background:var(--bg-inverse);border-radius:var(--r-xl);padding:36px;color:#fff;position:relative">
+					<div style="font-size:48px;line-height:1;color:rgba(255,255,255,0.15);font-family:var(--font-display);margin-bottom:16px">"</div>
+					<p style="font-size:17px;color:rgba(255,255,255,0.85);line-height:1.6;margin:0 0 24px;max-width:none;font-style:italic">{quoteText}</p>
+					<div style="display:flex;align-items:center;gap:12px">
+						<div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-brand);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:600">
+							{quoteAuthor[0]}
+						</div>
+						<div>
+							<div style="font-size:14px;font-weight:600;color:#fff">{quoteAuthor}</div>
+							<div style="font-size:12px;color:rgba(255,255,255,0.5)">{quoteRole}</div>
 						</div>
 					</div>
-				{/if}
+				</div>
 			</div>
 		</div>
 	</div>
@@ -187,8 +131,8 @@
 <section class="section-tight" style="background:rgba(255,255,255,0.5);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);padding:56px 0">
 	<div class="container">
 		<div class="section-head center" style="margin-bottom:36px">
-			<span class="eyebrow"><span class="bar"></span> QR types for {useCase.title.toLowerCase()}</span>
-			<h2 class="section-head__title">The formats that matter for your use case</h2>
+			<span class="eyebrow"><span class="bar"></span> {m.usecase_types_eyebrow({ title: title.toLowerCase() })}</span>
+			<h2 class="section-head__title">{m.usecase_types_heading()}</h2>
 		</div>
 		<div class="type-grid" style="grid-template-columns:repeat({Math.min(relevantTypes.length, 5)},1fr)">
 			{#each relevantTypes as qrType}
@@ -198,7 +142,7 @@
 					style="text-decoration:none"
 				>
 					{#if qrType.dynamic}
-						<span class="type-pill">Dynamic</span>
+						<span class="type-pill">{m.usecase_type_pill_dynamic()}</span>
 					{/if}
 					<div class="type-card__ic">
 						{#if qrType.icon === 'link'}
@@ -230,13 +174,13 @@
 <!-- CTA -->
 <section class="final">
 	<div class="container final__inner">
-		<h2>Ready to create QR codes that <span class="g">keep working?</span></h2>
-		<p>Free forever for static codes. No credit card required to start.</p>
+		<h2>{m.usecase_cta_heading_plain()}<span class="g">{m.usecase_cta_heading_emphasis()}</span></h2>
+		<p>{m.usecase_cta_sub()}</p>
 		<div class="final__row">
 			<a class="btn btn-gradient btn-lg" href="/qr-code-generator">
-				Create free QR code <ArrowRight class="ic" />
+				{m.usecase_cta_primary()} <ArrowRight class="ic" />
 			</a>
-			<a class="btn btn-ghost-on-dark btn-lg" href="/pricing">View pricing</a>
+			<a class="btn btn-ghost-on-dark btn-lg" href="/pricing">{m.usecase_cta_secondary()}</a>
 		</div>
 	</div>
 </section>

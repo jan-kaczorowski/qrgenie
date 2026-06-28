@@ -49,8 +49,8 @@
       end
     %>
     <% if file_href.present? %>
-      <a href="<%= file_href %>" class="pdf-download" download>⬇ Download PDF</a>
-      <a href="<%= file_href %>" class="pdf-open" target="_blank">Open in browser →</a>
+      <a href="<%= file_href %>" class="pdf-download" download>⬇ <%= t("qrgenie.runtime.pdf.download") %></a>
+      <a href="<%= file_href %>" class="pdf-open" target="_blank"><%= t("qrgenie.runtime.pdf.open") %> →</a>
     <% end %>
   </div>
 </div>

@@ -3,6 +3,7 @@
 import type { QrType } from '$types';
 import { BRAND } from '$lib/config/brand';
 import { isPL } from '$lib/config/region';
+import { m } from '$lib/paraglide/messages';
 
 export interface QrTypeDef {
 	id: QrType;
@@ -14,16 +15,16 @@ export interface QrTypeDef {
 
 // The ten high-business-value types from the brief (no 30-type junk drawer).
 export const QR_TYPES: QrTypeDef[] = [
-	{ id: 'url', name: 'Website / URL', icon: 'link', tag: 'Link to any page', dynamic: true },
-	{ id: 'pdf', name: 'PDF document', icon: 'file-text', tag: 'Menus, manuals, specs', dynamic: true },
-	{ id: 'menu', name: 'Restaurant menu', icon: 'utensils', tag: 'Hosted, editable page', dynamic: true },
-	{ id: 'vcard', name: 'vCard', icon: 'contact', tag: 'Save-to-contacts card', dynamic: true },
-	{ id: 'wifi', name: 'WiFi', icon: 'wifi', tag: 'One-tap join', dynamic: false },
-	{ id: 'whatsapp', name: 'WhatsApp', icon: 'message-circle', tag: 'Start a chat', dynamic: false },
-	{ id: 'event', name: 'Event', icon: 'calendar', tag: 'Details + add to calendar', dynamic: true },
-	{ id: 'links', name: 'Link page', icon: 'layout-list', tag: 'Link-in-bio style', dynamic: true },
-	{ id: 'payment', name: 'Payment', icon: 'banknote', tag: 'Bank transfer QR', dynamic: false },
-	{ id: 'text', name: 'Plain text', icon: 'type', tag: 'Any short message', dynamic: false }
+	{ id: 'url', name: m.qrtype_url_name(), icon: 'link', tag: m.qrtype_url_tag(), dynamic: true },
+	{ id: 'pdf', name: m.qrtype_pdf_name(), icon: 'file-text', tag: m.qrtype_pdf_tag(), dynamic: true },
+	{ id: 'menu', name: m.qrtype_menu_name(), icon: 'utensils', tag: m.qrtype_menu_tag(), dynamic: true },
+	{ id: 'vcard', name: m.qrtype_vcard_name(), icon: 'contact', tag: m.qrtype_vcard_tag(), dynamic: true },
+	{ id: 'wifi', name: m.qrtype_wifi_name(), icon: 'wifi', tag: m.qrtype_wifi_tag(), dynamic: false },
+	{ id: 'whatsapp', name: m.qrtype_whatsapp_name(), icon: 'message-circle', tag: m.qrtype_whatsapp_tag(), dynamic: false },
+	{ id: 'event', name: m.qrtype_event_name(), icon: 'calendar', tag: m.qrtype_event_tag(), dynamic: true },
+	{ id: 'links', name: m.qrtype_links_name(), icon: 'layout-list', tag: m.qrtype_links_tag(), dynamic: true },
+	{ id: 'payment', name: m.qrtype_payment_name(), icon: 'banknote', tag: m.qrtype_payment_tag(), dynamic: false },
+	{ id: 'text', name: m.qrtype_text_name(), icon: 'type', tag: m.qrtype_text_tag(), dynamic: false }
 ];
 
 export interface FieldDef {
@@ -40,50 +41,50 @@ export interface FieldDef {
 export function fieldsFor(type: QrType): FieldDef[] {
 	switch (type) {
 		case 'url':
-			return [{ key: 'url', label: 'Destination URL', value: `https://${BRAND.domain}/spring`, placeholder: 'https://…' }];
+			return [{ key: 'url', label: m.field_url_url_label(), value: `https://${BRAND.domain}/spring`, placeholder: 'https://…' }];
 		case 'pdf':
 			return [
-				{ key: 'title', label: 'Document name', value: 'spring-menu-2025.pdf' },
-				{ key: 'file_url', label: 'Hosted at', value: `https://${BRAND.domain}/d/9f2a1` }
+				{ key: 'title', label: m.field_pdf_title_label(), value: 'spring-menu-2025.pdf' },
+				{ key: 'file_url', label: m.field_pdf_file_url_label(), value: `https://${BRAND.domain}/d/9f2a1` }
 			];
 		case 'menu':
 			return [
-				{ key: 'restaurant', label: 'Restaurant name', value: 'Café Lumière' },
-				{ key: 'url', label: 'Menu link or PDF', value: `https://${BRAND.domain}/cafe-lumiere` }
+				{ key: 'restaurant', label: m.field_menu_restaurant_label(), value: 'Café Lumière' },
+				{ key: 'url', label: m.field_menu_url_label(), value: `https://${BRAND.domain}/cafe-lumiere` }
 			];
 		case 'vcard':
 			return [
-				{ key: 'name', label: 'Full name', value: 'Marta Kowalska' },
-				{ key: 'role', label: 'Role', value: 'Founder' },
-				{ key: 'company', label: 'Company', value: 'Northbridge Studio' },
-				{ key: 'phone', label: 'Phone', value: '+48 600 120 340' },
-				{ key: 'email', label: 'Email', value: 'marta@northbridge.co' },
-				{ key: 'website', label: 'Website', value: 'https://northbridge.co' }
+				{ key: 'name', label: m.field_vcard_name_label(), value: 'Marta Kowalska' },
+				{ key: 'role', label: m.field_vcard_role_label(), value: 'Founder' },
+				{ key: 'company', label: m.field_vcard_company_label(), value: 'Northbridge Studio' },
+				{ key: 'phone', label: m.field_vcard_phone_label(), value: '+48 600 120 340' },
+				{ key: 'email', label: m.field_vcard_email_label(), value: 'marta@northbridge.co' },
+				{ key: 'website', label: m.field_vcard_website_label(), value: 'https://northbridge.co' }
 			];
 		case 'wifi':
 			return [
-				{ key: 'ssid', label: 'Network name (SSID)', value: 'Cafe-Lumiere-Guest' },
-				{ key: 'password', label: 'Password', value: 'lumiere2025' },
-				{ key: 'security', label: 'Security', value: 'WPA2', select: ['WPA2', 'WPA3', 'WEP', 'nopass'] }
+				{ key: 'ssid', label: m.field_wifi_ssid_label(), value: 'Cafe-Lumiere-Guest' },
+				{ key: 'password', label: m.field_wifi_password_label(), value: 'lumiere2025' },
+				{ key: 'security', label: m.field_wifi_security_label(), value: 'WPA2', select: ['WPA2', 'WPA3', 'WEP', 'nopass'] }
 			];
 		case 'whatsapp':
 			return [
-				{ key: 'phone', label: 'WhatsApp number', value: '+48 600 120 340' },
-				{ key: 'message', label: 'Pre-filled message', value: 'Hi! I scanned your code.', area: true }
+				{ key: 'phone', label: m.field_whatsapp_phone_label(), value: '+48 600 120 340' },
+				{ key: 'message', label: m.field_whatsapp_message_label(), value: 'Hi! I scanned your code.', area: true }
 			];
 		case 'event':
 			return [
-				{ key: 'title', label: 'Event title', value: 'Spring Launch Night' },
-				{ key: 'starts_at', label: 'Date & time', value: '2025-06-14 19:00' },
-				{ key: 'location', label: 'Location', value: 'Northbridge Studio, Warsaw' },
-				{ key: 'registration_url', label: 'Registration link', value: `https://${BRAND.domain}/rsvp` }
+				{ key: 'title', label: m.field_event_title_label(), value: 'Spring Launch Night' },
+				{ key: 'starts_at', label: m.field_event_starts_at_label(), value: '2025-06-14 19:00' },
+				{ key: 'location', label: m.field_event_location_label(), value: 'Northbridge Studio, Warsaw' },
+				{ key: 'registration_url', label: m.field_event_registration_url_label(), value: `https://${BRAND.domain}/rsvp` }
 			];
 		case 'links':
 			return [
-				{ key: 'title', label: 'Page title', value: 'Northbridge Studio' },
+				{ key: 'title', label: m.field_links_title_label(), value: 'Northbridge Studio' },
 				{
 					key: 'links',
-					label: 'Links (one per line: Label — url)',
+					label: m.field_links_links_label(),
 					value: 'Website — https://northbridge.co\nInstagram — https://instagram.com/northbridge\nBook a call — https://cal.com/north',
 					area: true
 				}
@@ -92,29 +93,29 @@ export function fieldsFor(type: QrType): FieldDef[] {
 			// PL → Polish ZBP bank-transfer fields; EU → SEPA/EPC fields.
 			return isPL
 				? [
-						{ key: 'payee', label: 'Recipient name (max 20)', value: 'Northbridge Sp. z o.o.' },
-						{ key: 'iban', label: 'Account number (NRB / IBAN)', value: 'PL61109010140000071219814321' },
-						{ key: 'amount', label: 'Amount (PLN) — 0 lets the payer enter it', value: '128.00' },
-						{ key: 'reference', label: 'Transfer title (max 32)', value: 'FV 2025-0418' },
-						{ key: 'nip', label: 'NIP (optional — required for companies)', value: '' }
+						{ key: 'payee', label: m.field_payment_pl_payee_label(), value: 'Northbridge Sp. z o.o.' },
+						{ key: 'iban', label: m.field_payment_pl_iban_label(), value: 'PL61109010140000071219814321' },
+						{ key: 'amount', label: m.field_payment_pl_amount_label(), value: '128.00' },
+						{ key: 'reference', label: m.field_payment_pl_reference_label(), value: 'FV 2025-0418' },
+						{ key: 'nip', label: m.field_payment_pl_nip_label(), value: '' }
 					]
 				: [
-						{ key: 'payee', label: 'Payee', value: 'Northbridge Studio' },
-						{ key: 'iban', label: 'IBAN', value: 'DE89370400440532013000' },
-						{ key: 'amount', label: 'Amount (EUR)', value: '128.00' },
-						{ key: 'reference', label: 'Reference', value: 'INV-0418' }
+						{ key: 'payee', label: m.field_payment_eu_payee_label(), value: 'Northbridge Studio' },
+						{ key: 'iban', label: m.field_payment_eu_iban_label(), value: 'DE89370400440532013000' },
+						{ key: 'amount', label: m.field_payment_eu_amount_label(), value: '128.00' },
+						{ key: 'reference', label: m.field_payment_eu_reference_label(), value: 'INV-0418' }
 					];
 		case 'text':
 			return [
 				{
 					key: 'text',
-					label: 'Text content',
+					label: m.field_text_text_label(),
 					value: 'Thanks for scanning! Show this at the counter for 10% off.',
 					area: true
 				}
 			];
 		default:
-			return [{ key: 'content', label: 'Content', value: '' }];
+			return [{ key: 'content', label: m.field_default_content_label(), value: '' }];
 	}
 }
 

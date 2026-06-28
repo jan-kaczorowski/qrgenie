@@ -80,6 +80,7 @@ export interface LandingPage {
 	title: string;
 	data: Record<string, unknown>;
 	published: boolean;
+	language?: string | null;
 	public_url: string;
 	file_url?: string | null;
 	file_name?: string | null;

@@ -4,6 +4,12 @@ module Runtime
       @landing_page = LandingPage.find_by!(slug: params[:slug])
       @data = (@landing_page.data || {}).with_indifferent_access
 
+      # Override locale to the page's configured language (clamp to available)
+      if @landing_page.language.present?
+        page_locale = @landing_page.language.to_sym
+        I18n.locale = I18n.available_locales.include?(page_locale) ? page_locale : I18n.default_locale
+      end
+
       # Log a scan if there's a linked QR code
       qr = QrCode.find_by(landing_page_id: @landing_page.id)
       log_scan(qr) if qr
@@ -13,7 +19,7 @@ module Runtime
 
       render template_name, layout: "landing_page"
     rescue ActiveRecord::RecordNotFound
-      render plain: "Page not found.", status: :not_found
+      render plain: t("qrgenie.errors.page_not_found"), status: :not_found
     end
 
     def vcf
@@ -26,7 +32,7 @@ module Runtime
                 type: "text/vcard",
                 disposition: "attachment"
     rescue ActiveRecord::RecordNotFound
-      render plain: "vCard not found.", status: :not_found
+      render plain: t("qrgenie.errors.vcard_not_found"), status: :not_found
     end
 
     private

@@ -67,7 +67,7 @@ module Api
       end
 
       def landing_page_params
-        params.require(:landing_page).permit(:template, :title, :published, data: {})
+        params.require(:landing_page).permit(:template, :title, :published, :language, data: {})
       end
 
       def serialize(lp)

@@ -27,14 +27,15 @@
 		AlertCircle
 	} from '@lucide/svelte';
 	import { landingPages as lp } from '$api';
+	import { m } from '$lib/paraglide/messages';
 
-	const TEMPLATES: { id: LandingTemplate; label: string; icon: typeof FileText; desc: string }[] = [
-		{ id: 'menu', label: 'Restaurant menu', icon: Utensils, desc: 'Sections + items with prices' },
-		{ id: 'vcard', label: 'vCard / Contact', icon: Contact, desc: 'Digital business card' },
-		{ id: 'pdf', label: 'PDF viewer', icon: FileText, desc: 'Hosted PDF with title' },
-		{ id: 'event', label: 'Event details', icon: Calendar, desc: 'Date, location, registration' },
-		{ id: 'payment', label: 'Payment', icon: Banknote, desc: 'Bank transfer + EPC QR' }
-	];
+	const TEMPLATES: { id: LandingTemplate; label: string; icon: typeof FileText; desc: string }[] = $derived([
+		{ id: 'menu', label: m.landing_tpl_menu_label(), icon: Utensils, desc: m.landing_tpl_menu_desc() },
+		{ id: 'vcard', label: m.landing_tpl_vcard_label(), icon: Contact, desc: m.landing_tpl_vcard_desc() },
+		{ id: 'pdf', label: m.landing_tpl_pdf_label(), icon: FileText, desc: m.landing_tpl_pdf_desc() },
+		{ id: 'event', label: m.landing_tpl_event_label(), icon: Calendar, desc: m.landing_tpl_event_desc() },
+		{ id: 'payment', label: m.landing_tpl_payment_label(), icon: Banknote, desc: m.landing_tpl_payment_desc() }
+	]);
 
 	const TEMPLATE_ICONS: Record<LandingTemplate, typeof FileText> = {
 		menu: Utensils,
@@ -54,10 +55,16 @@
 	let newTemplate = $state<LandingTemplate>('menu');
 	let creating = $state(false);
 
+	const LANGUAGES = [
+		{ value: 'en', label: 'English' },
+		{ value: 'pl', label: 'Polski' }
+	];
+
 	let editingId = $state<string | null>(null);
 	let editData = $state<Record<string, unknown>>({});
 	let editTitle = $state('');
 	let editPublished = $state(false);
+	let editLanguage = $state<string>('');
 	let editBoundCode = $state<string | null>(null);
 	let editSaving = $state(false);
 
@@ -72,7 +79,7 @@
 			pages = pagesData;
 			qrList = codesData;
 		} catch (e) {
-			error = e instanceof ApiError ? e.message : 'Failed to load landing pages';
+			error = e instanceof ApiError ? e.message : m.landing_load_error();
 		} finally {
 			loading = false;
 		}
@@ -114,6 +121,7 @@
 		editTitle = page.title;
 		editData = { ...(page.data as Record<string, unknown>) };
 		editPublished = page.published;
+		editLanguage = page.language ?? '';
 		const bound = qrList.find((c) => c.landing_page_id === page.id);
 		editBoundCode = bound ? bound.id : null;
 	}
@@ -125,7 +133,8 @@
 			const updated = await landingPages.update(page.id, {
 				title: editTitle,
 				data: editData,
-				published: editPublished
+				published: editPublished,
+				language: editLanguage || null
 			});
 			pages = pages.map((p) => (p.id === page.id ? updated : p));
 			if (editBoundCode !== null) {
@@ -155,7 +164,7 @@
 	}
 
 	async function doDelete(page: LandingPage) {
-		if (!confirm(`Delete "${page.title}"? This cannot be undone.`)) return;
+		if (!confirm(m.landing_confirm_delete({ title: page.title }))) return;
 		busyIds = new Set([...busyIds, page.id]);
 		try {
 			await landingPages.destroy(page.id);
@@ -226,12 +235,12 @@
 
 <div class="app-topbar">
 	<div>
-		<h1 class="page-title">Landing Pages</h1>
-		<p class="page-sub">Hosted mobile pages your QR codes can point to.</p>
+		<h1 class="page-title">{m.landing_page_title()}</h1>
+		<p class="page-sub">{m.landing_page_sub()}</p>
 	</div>
 	<button class="btn btn-gradient" onclick={() => (showCreate = !showCreate)}>
 		<Plus size={16} />
-		New page
+		{m.landing_btn_new()}
 	</button>
 </div>
 
@@ -244,7 +253,7 @@
 
 {#if showCreate}
 	<div class="app-card create-form">
-		<div class="create-form__title">Choose template</div>
+		<div class="create-form__title">{m.landing_create_form_title()}</div>
 		<div class="template-grid">
 			{#each TEMPLATES as tpl}
 				{@const Icon = tpl.icon}
@@ -262,10 +271,10 @@
 			{/each}
 		</div>
 		<div class="create-form__actions">
-			<button class="btn btn-secondary btn-sm" onclick={() => (showCreate = false)}>Cancel</button>
+			<button class="btn btn-secondary btn-sm" onclick={() => (showCreate = false)}>{m.landing_btn_cancel()}</button>
 			<button class="btn btn-gradient btn-sm" onclick={createPage} disabled={creating}>
 				{#if creating}<Loader size={14} class="spin" />{/if}
-				Create page
+				{m.landing_btn_create_page()}
 			</button>
 		</div>
 	</div>
@@ -281,9 +290,9 @@
 	<div class="app-card">
 		<EmptyState
 			icon={FileText}
-			title="No landing pages yet"
-			body="Create hosted mobile pages for your menus, contacts, events, and more."
-			cta="Create landing page"
+			title={m.landing_empty_title()}
+			body={m.landing_empty_body()}
+			cta={m.landing_empty_cta()}
 			onclick={() => (showCreate = true)}
 		/>
 	</div>
@@ -296,14 +305,14 @@
 					<!-- Edit form -->
 					<div class="page-edit">
 						<div class="page-edit__header">
-							<div class="page-edit__title">Edit: {page.title}</div>
+							<div class="page-edit__title">{m.landing_edit_header({ title: page.title })}</div>
 							<div style="display:flex;gap:6px">
 								<button class="btn btn-secondary btn-sm" onclick={() => (editingId = null)}>
-									<X size={14} /> Cancel
+									<X size={14} /> {m.landing_btn_cancel()}
 								</button>
 								<button class="btn btn-gradient btn-sm" onclick={() => saveEdit(page)} disabled={editSaving}>
 									{#if editSaving}<Loader size={14} class="spin" />{:else}<Check size={14} />{/if}
-									Save
+									{m.landing_btn_save()}
 								</button>
 							</div>
 						</div>
@@ -311,46 +320,56 @@
 						<div class="page-edit__body">
 							<!-- Common: title + published -->
 							<div class="field">
-								<label class="field__label" for="pe-title">Page title</label>
+								<label class="field__label" for="pe-title">{m.landing_field_page_title()}</label>
 								<input id="pe-title" class="field__input" type="text" bind:value={editTitle} />
 							</div>
 							<label class="pe-toggle">
 								<input type="checkbox" bind:checked={editPublished} />
-								<span>Published (visible at public URL)</span>
+								<span>{m.landing_field_published_toggle()}</span>
 							</label>
+
+							<div class="field">
+								<label class="field__label" for="pe-lang">Page language</label>
+								<select id="pe-lang" class="field__input" bind:value={editLanguage}>
+									<option value="">Default</option>
+									{#each LANGUAGES as lang}
+										<option value={lang.value}>{lang.label}</option>
+									{/each}
+								</select>
+							</div>
 
 							<!-- Template-specific fields -->
 							{#if page.template === 'menu'}
-								<div class="field"><label class="field__label">Restaurant name</label>
+								<div class="field"><label class="field__label">{m.landing_field_restaurant_name()}</label>
 									<input class="field__input" type="text" value={getStr('restaurant')} oninput={(e) => setDataField('restaurant', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Hours</label>
+								<div class="field"><label class="field__label">{m.landing_field_hours()}</label>
 									<input class="field__input" type="text" placeholder="Mon–Sat 11–22" value={getStr('hours')} oninput={(e) => setDataField('hours', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Address</label>
+								<div class="field"><label class="field__label">{m.landing_field_address()}</label>
 									<input class="field__input" type="text" value={getStr('address')} oninput={(e) => setDataField('address', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Phone</label>
+								<div class="field"><label class="field__label">{m.landing_field_phone()}</label>
 									<input class="field__input" type="text" value={getStr('phone')} oninput={(e) => setDataField('phone', e.currentTarget.value)} /></div>
 							{:else if page.template === 'vcard'}
-								<div class="field"><label class="field__label">Full name</label>
+								<div class="field"><label class="field__label">{m.landing_field_full_name()}</label>
 									<input class="field__input" type="text" value={getStr('name')} oninput={(e) => setDataField('name', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Role</label>
+								<div class="field"><label class="field__label">{m.landing_field_role()}</label>
 									<input class="field__input" type="text" value={getStr('role')} oninput={(e) => setDataField('role', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Company</label>
+								<div class="field"><label class="field__label">{m.landing_field_company()}</label>
 									<input class="field__input" type="text" value={getStr('company')} oninput={(e) => setDataField('company', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Phone</label>
+								<div class="field"><label class="field__label">{m.landing_field_phone()}</label>
 									<input class="field__input" type="tel" value={getStr('phone')} oninput={(e) => setDataField('phone', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Email</label>
+								<div class="field"><label class="field__label">{m.landing_field_email()}</label>
 									<input class="field__input" type="email" value={getStr('email')} oninput={(e) => setDataField('email', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Website</label>
+								<div class="field"><label class="field__label">{m.landing_field_website()}</label>
 									<input class="field__input" type="url" value={getStr('website')} oninput={(e) => setDataField('website', e.currentTarget.value)} /></div>
 							{:else if page.template === 'pdf'}
-								<div class="field"><label class="field__label">Document title</label>
+								<div class="field"><label class="field__label">{m.landing_field_doc_title()}</label>
 									<input class="field__input" type="text" value={getStr('title')} oninput={(e) => setDataField('title', e.currentTarget.value)} /></div>
 								<!-- PDF upload — only available after the page is saved (has an id) -->
 								{#if page.id}
 									<div class="pdf-upload-block">
 										<div class="pdf-upload-block__label">
 											<Upload size={13} />
-											PDF file
+											{m.landing_pdf_file_label()}
 										</div>
 										{#if page.file_name && page.file_url}
 											<div class="pdf-file-row">
@@ -358,7 +377,7 @@
 												<span class="pdf-file-name">{page.file_name}</span>
 												<a href={page.file_url} target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="margin-left:auto">
 													<Download size={13} />
-													Download
+													{m.landing_pdf_btn_download()}
 												</a>
 												<button
 													class="btn btn-secondary btn-sm"
@@ -366,18 +385,18 @@
 													disabled={fileUploading.has(page.id)}
 												>
 													{#if fileUploading.has(page.id)}<Loader size={13} class="spin" />{:else}<X size={13} />{/if}
-													Remove
+													{m.landing_pdf_btn_remove()}
 												</button>
 											</div>
 										{:else}
 											<label class="pdf-upload-zone" class:is-busy={fileUploading.has(page.id)}>
 												{#if fileUploading.has(page.id)}
 													<Loader size={20} class="spin" />
-													<span>Uploading…</span>
+													<span>{m.landing_pdf_uploading()}</span>
 												{:else}
 													<Upload size={20} />
-													<span>Click to upload PDF</span>
-													<span class="pdf-upload-hint">Max 20 MB · application/pdf</span>
+													<span>{m.landing_pdf_upload_click()}</span>
+													<span class="pdf-upload-hint">{m.landing_pdf_upload_hint()}</span>
 												{/if}
 												<input
 													type="file"
@@ -397,37 +416,37 @@
 								{:else}
 									<div class="pdf-unsaved-hint">
 										<AlertCircle size={13} />
-										Save the page first, then you can upload a PDF file.
+										{m.landing_pdf_unsaved_hint()}
 									</div>
 								{/if}
 							{:else if page.template === 'event'}
-								<div class="field"><label class="field__label">Event title</label>
+								<div class="field"><label class="field__label">{m.landing_field_event_title()}</label>
 									<input class="field__input" type="text" value={getStr('title')} oninput={(e) => setDataField('title', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Starts at</label>
+								<div class="field"><label class="field__label">{m.landing_field_starts_at()}</label>
 									<input class="field__input" type="datetime-local" value={getStr('starts_at')} oninput={(e) => setDataField('starts_at', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Ends at</label>
+								<div class="field"><label class="field__label">{m.landing_field_ends_at()}</label>
 									<input class="field__input" type="datetime-local" value={getStr('ends_at')} oninput={(e) => setDataField('ends_at', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Location</label>
+								<div class="field"><label class="field__label">{m.landing_field_location()}</label>
 									<input class="field__input" type="text" value={getStr('location')} oninput={(e) => setDataField('location', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Registration URL</label>
+								<div class="field"><label class="field__label">{m.landing_field_registration_url()}</label>
 									<input class="field__input" type="url" value={getStr('registration_url')} oninput={(e) => setDataField('registration_url', e.currentTarget.value)} /></div>
 							{:else if page.template === 'payment'}
-								<div class="field"><label class="field__label">Payee name</label>
+								<div class="field"><label class="field__label">{m.landing_field_payee_name()}</label>
 									<input class="field__input" type="text" value={getStr('payee')} oninput={(e) => setDataField('payee', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">IBAN</label>
+								<div class="field"><label class="field__label">{m.landing_field_iban()}</label>
 									<input class="field__input" type="text" placeholder="PL61…" value={getStr('iban')} oninput={(e) => setDataField('iban', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Amount</label>
+								<div class="field"><label class="field__label">{m.landing_field_amount()}</label>
 									<input class="field__input" type="number" step="0.01" value={getStr('amount')} oninput={(e) => setDataField('amount', e.currentTarget.value)} /></div>
-								<div class="field"><label class="field__label">Reference</label>
+								<div class="field"><label class="field__label">{m.landing_field_reference()}</label>
 									<input class="field__input" type="text" value={getStr('reference')} oninput={(e) => setDataField('reference', e.currentTarget.value)} /></div>
 							{/if}
 
 							<!-- Bind to dynamic code -->
 							{#if qrList.length > 0}
 								<div class="field">
-									<label class="field__label" for="pe-code">Bind to QR code (optional)</label>
+									<label class="field__label" for="pe-code">{m.landing_field_bind_code()}</label>
 									<select id="pe-code" class="field__input" bind:value={editBoundCode}>
-										<option value={null}>No binding</option>
+										<option value={null}>{m.landing_field_bind_no_code()}</option>
 										{#each qrList as c}
 											<option value={c.id}>{c.name}</option>
 										{/each}
@@ -448,9 +467,9 @@
 						</div>
 						<div style="display:flex;gap:4px;align-items:center;margin-left:auto">
 							{#if page.published}
-								<span class="tag-live">Published</span>
+								<span class="tag-live">{m.landing_tag_published()}</span>
 							{:else}
-								<span class="tag-static">Draft</span>
+								<span class="tag-static">{m.landing_tag_draft()}</span>
 							{/if}
 						</div>
 					</div>
@@ -461,10 +480,10 @@
 							<a href={page.public_url} target="_blank" rel="noopener" class="page-url__link">
 								{page.public_url}
 							</a>
-							<button class="icon-btn-sm" onclick={() => copyUrl(page.public_url)} title="Copy URL">
+							<button class="icon-btn-sm" onclick={() => copyUrl(page.public_url)} title={m.landing_url_copy_title()}>
 								<Copy size={13} />
 							</button>
-							<a href={page.public_url} target="_blank" rel="noopener" class="icon-btn-sm" title="Open">
+							<a href={page.public_url} target="_blank" rel="noopener" class="icon-btn-sm" title={m.landing_url_open_title()}>
 								<ExternalLink size={13} />
 							</a>
 						</div>
@@ -476,11 +495,11 @@
 							onclick={() => togglePublish(page)}
 							disabled={busyIds.has(page.id)}
 						>
-							{page.published ? 'Unpublish' : 'Publish'}
+							{page.published ? m.landing_btn_unpublish() : m.landing_btn_publish()}
 						</button>
 						<button class="btn btn-secondary btn-sm" onclick={() => startEdit(page)}>
 							<Pencil size={14} />
-							Edit
+							{m.landing_btn_edit()}
 						</button>
 						<button
 							class="icon-btn icon-btn--danger"

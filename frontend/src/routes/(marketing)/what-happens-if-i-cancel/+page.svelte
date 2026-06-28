@@ -2,6 +2,7 @@
 	import { ArrowRight, Infinity as InfinityIcon, ArrowRightLeft, DownloadCloud, Lock, ShieldCheck, Check } from '@lucide/svelte';
 	import { BRAND } from '$lib/config/brand';
 	import { LIFETIME_LOCK_PRICE } from '$lib/config/plans';
+	import { m } from '$lib/paraglide/messages';
 
 	const systemMapSVG = `<svg viewBox="0 0 520 520" width="520" height="520" xmlns="http://www.w3.org/2000/svg">
 		<defs><linearGradient id="dec2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01B5B1"/><stop offset="1" stop-color="#0066F8"/></linearGradient></defs>
@@ -14,8 +15,8 @@
 </script>
 
 <svelte:head>
-	<title>What happens if I cancel? — {BRAND.name}</title>
-	<meta name="description" content="Honest answer: your QR codes keep working. Static codes never expire. Dynamic codes stay in safe mode, keep redirecting to their last destination." />
+	<title>{m.cancel_head_title({ brand: BRAND.name })}</title>
+	<meta name="description" content={m.cancel_head_description()} />
 </svelte:head>
 
 <!-- Dark hero -->
@@ -23,13 +24,12 @@
 	<div class="hero__decor" aria-hidden="true" style="opacity:.05;right:-120px;top:40px">{@html systemMapSVG}</div>
 	<div class="container" style="position:relative;z-index:1">
 		<div class="section-head" style="max-width:720px">
-			<span class="eyebrow"><span class="bar"></span> The honest dynamic QR policy</span>
+			<span class="eyebrow"><span class="bar"></span> {m.cancel_hero_eyebrow()}</span>
 			<h1 style="font-family:var(--font-display);font-weight:400;font-size:62px;line-height:1.02;letter-spacing:-0.025em;color:#fff;margin:0 0 20px;text-wrap:balance">
-				What happens to my QR codes if I cancel?
+				{m.cancel_hero_h1()}
 			</h1>
 			<p style="font-size:19px;color:rgba(255,255,255,0.65);line-height:1.6;max-width:52ch;margin:0">
-				The biggest fear with dynamic QR codes is that they die when a subscription ends. We answer
-				it in plain language — on the page, not in the fine print.
+				{m.cancel_hero_body()}
 			</p>
 		</div>
 	</div>
@@ -44,11 +44,9 @@
 					<InfinityIcon style="width:18px;height:18px" />
 				</div>
 				<div>
-					<div style="font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px">Static codes never expire</div>
+					<div style="font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px">{m.cancel_state_static_title()}</div>
 					<div style="font-size:14.5px;color:var(--fg-2);line-height:1.55">
-						A static QR code encodes your content directly into its pattern. It is mathematically
-						complete and belongs to you — no server, no subscription, no expiry. It will scan in 50
-						years from the same printed paper.
+						{m.cancel_state_static_body()}
 					</div>
 				</div>
 			</div>
@@ -57,11 +55,9 @@
 					<ArrowRightLeft style="width:18px;height:18px" />
 				</div>
 				<div>
-					<div style="font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px">Dynamic codes enter safe mode, not the bin</div>
+					<div style="font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px">{m.cancel_state_dynamic_title()}</div>
 					<div style="font-size:14.5px;color:var(--fg-2);line-height:1.55">
-						When you cancel, your dynamic codes are not deleted. They switch to <b>safe mode</b> —
-						they keep redirecting to the last destination you set. Editing, analytics, and scheduling
-						are paused. You can reactivate any time.
+						{@html m.cancel_state_dynamic_body()}
 					</div>
 				</div>
 			</div>
@@ -70,10 +66,9 @@
 					<DownloadCloud style="width:18px;height:18px" />
 				</div>
 				<div>
-					<div style="font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px">Export everything, any time</div>
+					<div style="font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px">{m.cancel_state_export_title()}</div>
 					<div style="font-size:14.5px;color:var(--fg-2);line-height:1.55">
-						Download your QR code images (PNG, SVG), your destination history, and your scan
-						analytics as CSV at any point — before you cancel or after. No data hostage, ever.
+						{m.cancel_state_export_body()}
 					</div>
 				</div>
 			</div>
@@ -88,15 +83,13 @@
 						<Lock style="width:24px;height:24px;color:#fff" />
 					</div>
 					<h3 style="font-size:24px;font-weight:600;color:#fff;letter-spacing:-0.015em;margin-bottom:12px">
-						Lifetime redirect lock — {LIFETIME_LOCK_PRICE} once
+						{m.cancel_lock_h3({ price: LIFETIME_LOCK_PRICE })}
 					</h3>
 					<p style="font-size:15px;color:rgba(255,255,255,0.65);line-height:1.55;margin-bottom:20px;max-width:52ch">
-						For printed materials that must never go stale — packaging, outdoor signage, high-value
-						assets. Pay once per code to guarantee the redirect works forever, independent of your
-						subscription. The code is yours.
+						{m.cancel_lock_body()}
 					</p>
 					<div style="display:flex;flex-direction:column;gap:8px">
-						{#each ['Redirect guaranteed forever, subscription-independent', 'Full scan history preserved', 'Code image always downloadable', 'Can be re-activated to full dynamic mode at any time'] as feat}
+						{#each [m.cancel_lock_feat_redirect(), m.cancel_lock_feat_history(), m.cancel_lock_feat_download(), m.cancel_lock_feat_reactivate()] as feat}
 							<div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:rgba(255,255,255,0.75)">
 								<ShieldCheck style="width:15px;height:15px;color:#4ddfa9;flex-shrink:0;margin-top:2px" /> {feat}
 							</div>
@@ -105,8 +98,8 @@
 				</div>
 				<div style="text-align:center">
 					<div style="font-size:40px;font-weight:600;color:#fff;font-family:var(--font-display);letter-spacing:-0.01em;line-height:1">{LIFETIME_LOCK_PRICE}</div>
-					<div style="font-size:13px;color:rgba(255,255,255,0.5);margin:4px 0 20px">one-time per code</div>
-					<a class="btn btn-on-dark" href="/signup" style="white-space:nowrap">Lock a redirect</a>
+					<div style="font-size:13px;color:rgba(255,255,255,0.5);margin:4px 0 20px">{m.cancel_lock_price_label()}</div>
+					<a class="btn btn-on-dark" href="/signup" style="white-space:nowrap">{m.cancel_lock_cta()}</a>
 				</div>
 			</div>
 		</div>
@@ -116,14 +109,14 @@
 <!-- FAQ-style commitments -->
 <section class="section-tight" style="border-top:1px solid var(--border-subtle);padding-bottom:80px">
 	<div class="container" style="max-width:760px;text-align:center">
-		<span class="eyebrow"><span class="bar"></span> Our commitment</span>
-		<h2 class="section-head__title" style="margin:16px auto 40px">In plain language</h2>
+		<span class="eyebrow"><span class="bar"></span> {m.cancel_commit_eyebrow()}</span>
+		<h2 class="section-head__title" style="margin:16px auto 40px">{m.cancel_commit_h2()}</h2>
 		<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left">
 			{#each [
-				{ title: 'We will never delete a code you created', body: 'Your codes — static or dynamic — are not deleted on cancellation. They are archived and stay in your account.' },
-				{ title: 'We will never silently break a redirect', body: 'Safe mode means a code keeps pointing to its last destination. No one will scan your code and hit a dead page.' },
-				{ title: 'We will always let you export your data', body: 'Your images, destinations, and scan history belong to you. You can export them at any time, for free.' },
-				{ title: 'We give you 30 days to reconsider', body: 'If you cancel and then change your mind, reactivating restores all your codes and history instantly.' }
+				{ title: m.cancel_commit_1_title(), body: m.cancel_commit_1_body() },
+				{ title: m.cancel_commit_2_title(), body: m.cancel_commit_2_body() },
+				{ title: m.cancel_commit_3_title(), body: m.cancel_commit_3_body() },
+				{ title: m.cancel_commit_4_title(), body: m.cancel_commit_4_body() }
 			] as c}
 				<div style="background:#fff;border:1px solid var(--border-subtle);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-xs)">
 					<div style="font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:8px">{c.title}</div>
@@ -136,13 +129,13 @@
 
 <section class="final">
 	<div class="container final__inner">
-		<h2>QR codes that <span class="g">stay yours.</span></h2>
-		<p>No surprise expiry. No locked data. No reprint nightmares. Start free.</p>
+		<h2>{m.cancel_final_h2_plain()}<span class="g">{m.cancel_final_h2_highlight()}</span></h2>
+		<p>{m.cancel_final_body()}</p>
 		<div class="final__row">
 			<a class="btn btn-gradient btn-lg" href="/qr-code-generator">
-				Create free QR code <ArrowRight class="ic" />
+				{m.cancel_final_cta_create()} <ArrowRight class="ic" />
 			</a>
-			<a class="btn btn-ghost-on-dark btn-lg" href="/pricing">See pricing</a>
+			<a class="btn btn-ghost-on-dark btn-lg" href="/pricing">{m.cancel_final_cta_pricing()}</a>
 		</div>
 	</div>
 </section>

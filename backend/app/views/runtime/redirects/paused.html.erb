@@ -45,9 +45,9 @@
 <body>
   <div class="card">
     <div class="icon">⏸</div>
-    <h1>This QR code is paused</h1>
-    <p>The owner has temporarily paused this code. Please check back later or contact the sender for more information.</p>
-    <div class="badge">Powered by <span><%= brand_name %></span></div>
+    <h1><%= t("qrgenie.runtime.paused.title") %></h1>
+    <p><%= t("qrgenie.runtime.paused.body") %></p>
+    <div class="badge"><%= t("qrgenie.runtime.powered_by") %> <span><%= brand_name %></span></div>
   </div>
 </body>
 </html>

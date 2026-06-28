@@ -19,6 +19,15 @@ ARG RUBY_VERSION=3.3.7
 # ──────────────────────────────────────────────────────────────────────────
 FROM oven/bun:1 AS frontend
 WORKDIR /fe
+# Per-instance config baked into the static SPA (Vite exposes VITE_* from the
+# environment). qrgenie.io → en ; skanuj.io → pl + PL region. Keep the backend
+# DEFAULT_LOCALE/AVAILABLE_LOCALES/QRGENIE_REGION env in sync (deploy.yml).
+ARG VITE_DEFAULT_LOCALE=en
+ARG VITE_AVAILABLE_LOCALES=en,pl
+ARG VITE_QRGENIE_REGION=PL
+ENV VITE_DEFAULT_LOCALE=$VITE_DEFAULT_LOCALE \
+    VITE_AVAILABLE_LOCALES=$VITE_AVAILABLE_LOCALES \
+    VITE_QRGENIE_REGION=$VITE_QRGENIE_REGION
 COPY frontend/package.json frontend/bun.lock ./
 RUN bun install --frozen-lockfile
 COPY frontend/ ./
