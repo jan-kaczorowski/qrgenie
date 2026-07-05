@@ -79,7 +79,10 @@ env:
     # Thruster must bind 5000. NOTE: set HTTP_PORT, NOT PORT — PORT would point
     # Puma itself at 5000 and collide with Thruster.
     HTTP_PORT: 5000
-    # Run the Solid Queue supervisor inside the Puma process (single web role).
+    # Solid Queue supervisor inside Puma (adds ~4 Ruby processes: supervisor,
+    # dispatcher, worker, scheduler). Needs headroom — it OOM'd a 256 MB box;
+    # fine on the current 2 GB instance. Set to "false" only on a tiny instance,
+    # in which case jobs fall back to running inline (see production.rb).
     SOLID_QUEUE_IN_PUMA: true
     # Serve the built SPA + fingerprinted assets from public/.
     RAILS_SERVE_STATIC_FILES: true

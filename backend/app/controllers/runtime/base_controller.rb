@@ -84,13 +84,12 @@ module Runtime
       end
     end
 
-    # Very minimal IP→country mapping (best-effort stub).
-    # Real geo would use a MaxMind DB or similar.
+    # Resolve the visitor's country from their IP via the offline GeoIp database
+    # (private/loopback IPs and a missing DB both yield nil). request.remote_ip
+    # already unwraps X-Forwarded-For from trusted proxies, so it's the real
+    # client behind the Miget/Kamal load balancer.
     def parse_country
-      ip = request.remote_ip.to_s
-      # RFC1918 private ranges → return nil (dev environment)
-      return nil if ip =~ /\A(10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.|127\.|::1)/
-      nil # In production, integrate a geo IP service
+      GeoIp.country_for(request.remote_ip)
     end
   end
 end

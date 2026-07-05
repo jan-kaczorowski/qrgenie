@@ -969,5 +969,6 @@
 	"dash_time_minutes_ago": "{mins} min. temu",
 	"dash_time_hours_ago": "{hrs} godz. temu",
 	"dash_time_days_ago": "{days} dnia temu",
-	"footer_tagline": "Kody QR, które zawsze działają — dynamiczne kody, hostowane strony i rzetelna analityka dla biznesu w realnym świecie."
+	"footer_tagline": "Kody QR, które zawsze działają — dynamiczne kody, hostowane strony i rzetelna analityka dla biznesu w realnym świecie.",
+	"footer_geoip_credit": "Geolokalizacja IP:"
 }

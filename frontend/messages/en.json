@@ -957,5 +957,6 @@
 	"dash_time_minutes_ago": "{mins} mins ago",
 	"dash_time_hours_ago": "{hrs} hrs ago",
 	"dash_time_days_ago": "{days} days ago",
-	"footer_tagline": "QR codes that keep working — dynamic codes, hosted pages, and honest analytics for real-world business."
+	"footer_tagline": "QR codes that keep working — dynamic codes, hosted pages, and honest analytics for real-world business.",
+	"footer_geoip_credit": "IP geolocation by"
 }

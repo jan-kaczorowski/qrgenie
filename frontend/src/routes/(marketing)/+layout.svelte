@@ -115,6 +115,10 @@
 		<div class="footer__bar">
 			<span>{m.footer_copyright({ brand: BRAND.name })}</span>
 			<span>{m.footer_slogan()}</span>
+			<span class="footer__credit">
+				{m.footer_geoip_credit()}
+				<a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">DB-IP</a>
+			</span>
 		</div>
 	</div>
 </footer>

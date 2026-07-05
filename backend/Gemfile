@@ -48,6 +48,10 @@ gem "jsonapi-serializer"
 gem "rqrcode", "~> 2.2"
 gem "chunky_png" # PNG raster export from the QR matrix
 gem "prawn"      # print-ready PDF export
+
+# Offline IP→country lookup for scan analytics (reads a local MaxMind-format
+# .mmdb; we ship the free DB-IP Lite database — see lib/tasks/geoip.rake).
+gem "maxminddb"
 gem "prawn-svg"
 
 # Pagination

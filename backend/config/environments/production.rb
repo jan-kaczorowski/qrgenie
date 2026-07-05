@@ -54,8 +54,12 @@ Rails.application.configure do
   # Replace the default in-process memory cache store with a durable alternative.
   config.cache_store = :solid_cache_store
 
-  # Replace the default in-process and non-durable queuing backend for Active Job.
-  config.active_job.queue_adapter = :solid_queue
+  # Active Job backend. Only use Solid Queue (a separate worker/dispatcher/
+  # scheduler process tree) when it is actually running in-Puma — on small
+  # instances we keep it OFF and run the rare job (ActiveStorage file analysis)
+  # inline, which avoids forking ~4 extra Ruby processes that would blow a tight
+  # memory limit. Flip SOLID_QUEUE_IN_PUMA=true (with enough RAM) to go async.
+  config.active_job.queue_adapter = ENV["SOLID_QUEUE_IN_PUMA"] == "true" ? :solid_queue : :inline
   # Solid Queue shares the single primary database (see config/database.yml), so
   # no separate connection is configured.
 

@@ -25,3 +25,6 @@ backend/storage/*.sqlite3-*
 backend/config/master.key
 backend/config/credentials/*.key
 backend/spec/
+
+# GeoIP DB is fetched fresh inside the build (see backend/Dockerfile)
+backend/db/geoip/

@@ -72,6 +72,19 @@ RUN bundle install && \
 # Copy the Rails application code
 COPY backend/ .
 
+# Fetch the free DB-IP IP-to-Country database (CC-BY-4.0) for scan geolocation.
+# Best-effort: an offline build still succeeds, country lookup just stays
+# disabled (GeoIp returns nil when the file is absent). Tries the current month,
+# then the previous one.
+RUN set -e; mkdir -p db/geoip; \
+    for ym in "$(date -u +%Y-%m)" "$(date -u -d '1 month ago' +%Y-%m 2>/dev/null || echo '')"; do \
+      [ -n "$ym" ] || continue; \
+      if curl -fsSL "https://download.db-ip.com/free/dbip-country-lite-${ym}.mmdb.gz" -o /tmp/geoip.gz; then \
+        gzip -dc /tmp/geoip.gz > db/geoip/dbip-country-lite.mmdb && rm -f /tmp/geoip.gz && \
+        echo "geoip: fetched ${ym} build" && break; \
+      fi; \
+    done || echo "geoip: DB fetch skipped (offline build) — country geolocation disabled"
+
 # Drop the built SPA into public/ so Rails (via Thruster) serves it statically,
 # with index.html as the client-side-routing fallback.
 COPY --from=frontend /fe/build ./public
