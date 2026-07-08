@@ -57,6 +57,9 @@ gem "prawn-svg"
 # Pagination
 gem "kaminari"
 
+# Payments
+gem "stripe"
+
 # Standard library gems (explicit for Ruby 3.4+ compat)
 gem "csv"
 

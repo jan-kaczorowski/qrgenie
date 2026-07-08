@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_28_133905) do
+ActiveRecord::Schema[8.0].define(version: 2026_07_08_163416) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -71,6 +71,53 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_28_133905) do
     t.string "language"
     t.index ["slug"], name: "index_landing_pages_on_slug", unique: true
     t.index ["user_id"], name: "index_landing_pages_on_user_id"
+  end
+
+  create_table "orders", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.uuid "product_id", null: false
+    t.integer "amount_cents", null: false
+    t.string "currency", default: "PLN", null: false
+    t.string "order_type", null: false
+    t.string "status", default: "pending", null: false
+    t.string "stripe_payment_intent_id"
+    t.jsonb "metadata", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "stripe_checkout_session_id"
+    t.index ["product_id"], name: "index_orders_on_product_id"
+    t.index ["status"], name: "index_orders_on_status"
+    t.index ["stripe_checkout_session_id"], name: "index_orders_on_stripe_checkout_session_id", unique: true, where: "(stripe_checkout_session_id IS NOT NULL)"
+    t.index ["stripe_payment_intent_id"], name: "index_orders_on_stripe_payment_intent_id", unique: true, where: "(stripe_payment_intent_id IS NOT NULL)"
+    t.index ["user_id", "status"], name: "index_orders_on_user_id_and_status"
+    t.index ["user_id"], name: "index_orders_on_user_id"
+  end
+
+  create_table "payment_accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "provider", default: "stripe", null: false
+    t.string "external_customer_id"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["provider", "external_customer_id"], name: "index_payment_accounts_on_provider_and_external_customer_id", unique: true, where: "(external_customer_id IS NOT NULL)"
+    t.index ["user_id", "provider"], name: "index_payment_accounts_on_user_id_and_provider", unique: true
+    t.index ["user_id"], name: "index_payment_accounts_on_user_id"
+  end
+
+  create_table "products", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "name", null: false
+    t.text "description"
+    t.string "plan_key", null: false
+    t.string "interval", null: false
+    t.integer "amount_cents", null: false
+    t.string "currency", default: "PLN", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_products_on_active"
+    t.index ["plan_key", "interval"], name: "index_products_on_plan_key_and_interval", unique: true
+    t.index ["plan_key"], name: "index_products_on_plan_key"
   end
 
   create_table "qr_codes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -263,6 +310,23 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_28_133905) do
     t.index ["key"], name: "index_solid_queue_semaphores_on_key", unique: true
   end
 
+  create_table "subscriptions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.uuid "product_id"
+    t.string "external_id", null: false
+    t.string "status", null: false
+    t.datetime "current_period_start"
+    t.datetime "current_period_end"
+    t.boolean "cancel_at_period_end", default: false, null: false
+    t.integer "quantity", default: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["external_id"], name: "index_subscriptions_on_external_id", unique: true
+    t.index ["product_id"], name: "index_subscriptions_on_product_id"
+    t.index ["status"], name: "index_subscriptions_on_status"
+    t.index ["user_id"], name: "index_subscriptions_on_user_id"
+  end
+
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -275,10 +339,27 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_28_133905) do
     t.index ["jti"], name: "index_users_on_jti", unique: true
   end
 
+  create_table "webhooks", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "provider", null: false
+    t.string "event_type", null: false
+    t.string "stripe_event_id"
+    t.text "payload", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "processed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["provider"], name: "index_webhooks_on_provider"
+    t.index ["status"], name: "index_webhooks_on_status"
+    t.index ["stripe_event_id"], name: "index_webhooks_on_stripe_event_id", unique: true
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "campaigns", "users"
   add_foreign_key "landing_pages", "users"
+  add_foreign_key "orders", "products"
+  add_foreign_key "orders", "users"
+  add_foreign_key "payment_accounts", "users"
   add_foreign_key "qr_codes", "campaigns"
   add_foreign_key "qr_codes", "landing_pages"
   add_foreign_key "qr_codes", "users"
@@ -290,4 +371,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_28_133905) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "subscriptions", "products"
+  add_foreign_key "subscriptions", "users"
 end

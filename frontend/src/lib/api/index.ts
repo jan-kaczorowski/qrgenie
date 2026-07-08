@@ -71,3 +71,28 @@ export const analytics = {
 	overview: (range = '14d') => request<Analytics>('analytics', { query: { range } }),
 	csvUrl: (range = '14d') => `/api/v1/analytics.csv?range=${range}`
 };
+
+export type BillingInterval = 'month' | 'year';
+
+export interface BillingSubscription {
+	status: string;
+	current_period_end: string;
+	cancel_at_period_end: boolean;
+	product: {
+		name: string;
+		plan_key: string;
+		interval: BillingInterval;
+	};
+}
+
+export interface BillingStatus {
+	plan: string;
+	subscription: BillingSubscription | null;
+}
+
+export const billing = {
+	checkout: (body: { plan: string; interval: BillingInterval }) =>
+		request<{ url: string }>('checkout', { method: 'POST', body }),
+	billingStatus: () => request<BillingStatus>('billing'),
+	billingPortal: () => request<{ url: string }>('billing_portal', { method: 'POST' })
+};

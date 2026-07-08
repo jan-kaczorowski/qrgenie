@@ -47,6 +47,14 @@ Rails.application.routes.draw do
         end
       end
 
+      # Stripe webhook (no auth, raw body required)
+      post "webhooks/stripe" => "webhooks#stripe"
+
+      # Billing — JWT-authed
+      get  "billing"         => "billing#show"
+      post "checkout"        => "billing#checkout"
+      post "billing_portal"  => "billing#billing_portal"
+
       # Data export
       get "export" => "exports#show"
 
