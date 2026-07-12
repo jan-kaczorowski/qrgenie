@@ -72,7 +72,13 @@ env:
     # Provided via .kamal/secrets; reachable only from inside Miget's network,
     # which is where migrations run (db:prepare on boot).
     - DATABASE_URL
-    # Add Stripe / AWS (S3) secrets here once the payments branch merges.
+    # wFirma invoicing (XML API v2). Same account for prod + staging (wFirma has
+    # no sandbox), so the app issues DRAFT invoices — nothing is filed live
+    # without a human approving it in the wFirma UI. Values come from the
+    # per-destination secrets file (.kamal/secrets[.staging]) → shell env.
+    - WFIRMA_ACCESS_KEY
+    - WFIRMA_SECRET_KEY
+    - WFIRMA_APP_KEY
   clear:
     # Our image boots via Thruster, which listens on HTTP_PORT and reverse-proxies
     # to Puma (TARGET_PORT, default 3000). Miget routes to app_port 5000, so

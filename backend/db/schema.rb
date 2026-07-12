@@ -85,6 +85,13 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_08_163416) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "stripe_checkout_session_id"
+    t.string "invoice_id"
+    t.string "accounting_svc_company_id"
+    t.string "correction_invoice_id"
+    t.integer "refunded_amount_cents", default: 0
+    t.jsonb "billing_snapshot", default: {}
+    t.index ["correction_invoice_id"], name: "index_orders_on_correction_invoice_id"
+    t.index ["invoice_id"], name: "index_orders_on_invoice_id"
     t.index ["product_id"], name: "index_orders_on_product_id"
     t.index ["status"], name: "index_orders_on_status"
     t.index ["stripe_checkout_session_id"], name: "index_orders_on_stripe_checkout_session_id", unique: true, where: "(stripe_checkout_session_id IS NOT NULL)"
@@ -335,6 +342,14 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_08_163416) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "jti", default: "", null: false
+    t.string "buyer_type", default: "person"
+    t.string "company_name"
+    t.string "nip"
+    t.string "street"
+    t.string "city"
+    t.string "zip"
+    t.string "countrycode", default: "PL"
+    t.index ["buyer_type"], name: "index_users_on_buyer_type"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["jti"], name: "index_users_on_jti", unique: true
   end

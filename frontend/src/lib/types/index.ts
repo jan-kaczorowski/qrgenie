@@ -2,11 +2,34 @@
 
 export type Plan = 'free' | 'pro' | 'business';
 
+export type BuyerType = 'person' | 'company';
+
 export interface User {
 	id: string;
 	email: string;
 	name: string;
 	plan: Plan;
+	created_at: string;
+	// M2 billing info fields (optional — absent on older serialised responses)
+	buyer_type?: BuyerType;
+	company_name?: string | null;
+	nip?: string | null;
+	street?: string | null;
+	city?: string | null;
+	zip?: string | null;
+	countrycode?: string | null;
+}
+
+// M2: issued invoices surfaced in GET /api/v1/invoices
+export interface Invoice {
+	id: string;
+	order_id: string;
+	amount_cents: number;
+	currency: string;
+	status: 'succeeded' | 'refunded';
+	invoice_id: string | null;
+	document_url: string | null;
+	correction_document_url: string | null;
 	created_at: string;
 }
 

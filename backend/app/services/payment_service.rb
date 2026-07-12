@@ -14,17 +14,32 @@ class PaymentService
   class << self
     # Returns the Stripe Checkout Session URL for the given user + product.
     # Creates a Stripe Customer / PaymentAccount if the user doesn't have one yet.
+    #
+    # B2B guard: a company buyer must pass user.has_complete_billing? before we
+    # open a checkout session.  This requires company_name, a valid tax ID
+    # (NipValidator checksum for PL; presence for non-PL), and a postal address.
+    # VIES validity is NOT required — a VIES failure only affects VAT treatment,
+    # never blocks payment.  Person buyers only need has_complete_billing? to be
+    # consistent (address required), but the guard only fires for company here
+    # because person completeness is enforced at the profile-save step.
     def create_checkout_session(user, product)
       raise InvalidProductError, "Product not found or inactive" unless product&.active?
+
+      if user.buyer_type == "company" && !user.has_complete_billing?
+        raise InvalidProductError,
+              "Company billing profile is incomplete — " \
+              "company name, tax ID (NIP/VAT), and address are all required before checkout"
+      end
 
       payment_account = find_or_create_payment_account(user)
 
       session = Stripe::Checkout::Session.create(
-        customer: payment_account.external_customer_id,
-        mode: "subscription",
-        line_items: [ product.to_stripe_line_item ],
-        success_url: "#{base_url}/app/billing?checkout=success",
-        cancel_url:  "#{base_url}/app/billing?checkout=cancel",
+        customer:                    payment_account.external_customer_id,
+        mode:                        "subscription",
+        billing_address_collection:  "required",
+        line_items:                  [ product.to_stripe_line_item ],
+        success_url:                 "#{base_url}/app/billing?checkout=success",
+        cancel_url:                  "#{base_url}/app/billing?checkout=cancel",
         metadata: {
           user_id:    user.id,
           product_id: product.id,

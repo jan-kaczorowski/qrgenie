@@ -1,5 +1,5 @@
 // Resource-oriented API surface. See docs/api.md.
-import type { Analytics, Campaign, LandingPage, QrCode, User } from '$types';
+import type { Analytics, Campaign, Invoice, LandingPage, QrCode, User } from '$types';
 import { request, setToken, getToken, ApiError } from './client';
 
 export * from './client';
@@ -13,7 +13,14 @@ export const auth = {
 		await request<void>('logout', { method: 'DELETE' }).catch(() => undefined);
 		setToken(null);
 	},
-	me: () => request<User>('me')
+	me: () => request<User>('me'),
+	updateMe: (user: Partial<Pick<User, 'name' | 'email' | 'buyer_type' | 'company_name' | 'nip' | 'street' | 'city' | 'zip' | 'countrycode'>>) =>
+		request<User>('me', { method: 'PATCH', body: { user } })
+};
+
+export const invoices = {
+	list: () => request<Invoice[]>('invoices'),
+	documentUrl: (id: string) => `/api/v1/invoices/${id}/document`
 };
 
 export const qrCodes = {

@@ -55,6 +55,14 @@ Rails.application.routes.draw do
       post "checkout"        => "billing#checkout"
       post "billing_portal"  => "billing#billing_portal"
 
+      # Invoices — JWT-authed; document routes never expose raw Storage URLs
+      resources :invoices, only: [:index] do
+        member do
+          get :document
+          get :correction_document
+        end
+      end
+
       # Data export
       get "export" => "exports#show"
 

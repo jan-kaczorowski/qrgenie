@@ -80,13 +80,33 @@ class PaymentEventHandler
     metadata = event_data["metadata"] || {}
     product  = Product.find_by(id: metadata["product_id"])
 
+    order = nil
+
     ActiveRecord::Base.transaction do
-      find_or_create_order(user, product, event_data)
+      order = find_or_create_order(user, product, event_data)
+
+      # M2: populate billing_snapshot on first capture only.
+      # The snapshot is a point-in-time record of buyer details and VAT
+      # treatment at purchase time; it must never be overwritten by a webhook
+      # replay (e.g. Stripe retries after transient failure) — the user may
+      # have edited their billing profile between the original event and the
+      # replay, and the invoice must reflect the original purchase data.
+      if order && order.billing_snapshot.blank?
+        order.update!(billing_snapshot: build_billing_snapshot(user, product, event_data))
+      end
 
       if event_data["mode"] == "subscription" && event_data["subscription"].present?
         stripe_sub = Stripe::Subscription.retrieve(event_data["subscription"])
         upsert_subscription(user, normalise(stripe_sub), metadata)
       end
+    end
+
+    # M2: enqueue invoicing outside the transaction so a job-queue hiccup
+    # doesn't roll back order creation.  Guard on WFIRMA_* presence so dev
+    # environments without credentials don't attempt API calls.
+    if order && wfirma_configured?
+      InvoicingJob.perform_later(order.id)
+      Rails.logger.info "[PaymentEventHandler] InvoicingJob enqueued for order=#{order.id}"
     end
 
     Rails.logger.info "[PaymentEventHandler] checkout.session.completed — user=#{user.id}"
@@ -147,6 +167,28 @@ class PaymentEventHandler
       return { status: :ignored, error: "Subscription not found" }
     end
 
+    # Codex #8: capture the invoice's payment_intent onto the subscription
+    # Order so that a later charge.refunded event can locate the order by
+    # stripe_payment_intent_id.  Subscription checkouts have a nil
+    # payment_intent at the session level; the actual charge ID only arrives
+    # here on the invoice event.
+    payment_intent_id = event_data["payment_intent"]
+    if payment_intent_id.present?
+      order = subscription.user.orders
+                          .where(stripe_payment_intent_id: nil)
+                          .where(metadata: subscription.id) # fast path for the sub's order
+                          .or(
+                            subscription.user.orders
+                              .where(stripe_payment_intent_id: nil)
+                              .where("metadata->>'stripe_subscription_id' = ?", event_data["subscription"])
+                          )
+                          .first
+      if order
+        order.update_columns(stripe_payment_intent_id: payment_intent_id)
+        Rails.logger.info "[PaymentEventHandler] Captured payment_intent #{payment_intent_id} onto order=#{order.id}"
+      end
+    end
+
     # Restore to active if Stripe healed a past_due subscription.
     if subscription.status == "past_due"
       subscription.update!(status: "active")
@@ -193,11 +235,55 @@ class PaymentEventHandler
     payment_intent_id = event_data["payment_intent"] || event_data["id"]
     order = pa.user.orders.find_by(stripe_payment_intent_id: payment_intent_id)
 
+    # amount_refunded is in the smallest currency unit (cents/grosze), same as
+    # amount_cents — use directly.
+    refunded_cents = event_data["amount_refunded"].to_i
+
+    # Detect whether a correction invoice was already issued for a prior refund
+    # on this order.  Stripe's amount_refunded is cumulative, so a second partial
+    # refund arrives as a higher cumulative value on the same charge.
+    #
+    # Decision (product): issue exactly ONE automatic correction on the first
+    # refund; flag subsequent refunds for manual accountant handling.
+    # Full auto multi-correction is deferred pending wFirma sandbox verification
+    # of the correction/parent_id linkage (already [VERIFY] in WfirmaService).
+    already_corrected = order&.correction_invoice_id.present?
+    prior_refunded    = order&.refunded_amount_cents.to_i
+
     if order
-      order.update!(status: "refunded")
-      Rails.logger.info "[PaymentEventHandler] charge.refunded — order=#{order.id}"
+      order.update!(
+        status:                "refunded",
+        refunded_amount_cents: refunded_cents
+      )
+      Rails.logger.info "[PaymentEventHandler] charge.refunded — order=#{order.id} refunded=#{refunded_cents}"
     else
       Rails.logger.warn "[PaymentEventHandler] charge.refunded — no order found for payment_intent=#{payment_intent_id}"
+    end
+
+    # M2: enqueue refund invoicing even if we couldn't find the order — the
+    # job will back off gracefully when order_id is nil.  Guard on WFIRMA_*.
+    #
+    # Three cases when a correction is already on record:
+    #   a) new cumulative > prior: second/partial refund — alert loudly for
+    #      manual accountant handling; do NOT enqueue another job.
+    #   b) new cumulative == prior: duplicate Stripe delivery — silent no-op;
+    #      correction was already issued, nothing more to do.
+    # When no correction has been issued yet, enqueue the job as normal.
+    if already_corrected
+      if refunded_cents > prior_refunded
+        Rails.logger.error \
+          "[MANUAL CORRECTION REQUIRED] order=#{order.id} already has " \
+          "correction=#{order.correction_invoice_id} but refund increased " \
+          "from #{prior_refunded} to #{refunded_cents} — " \
+          "issue a correction invoice manually in wFirma"
+      else
+        Rails.logger.info \
+          "[PaymentEventHandler] charge.refunded duplicate delivery — " \
+          "correction already issued for order=#{order&.id}; skipping"
+      end
+    elsif wfirma_configured?
+      RefundInvoicingJob.perform_later(order&.id, payment_intent_id)
+      Rails.logger.info "[PaymentEventHandler] RefundInvoicingJob enqueued for order=#{order&.id}"
     end
 
     { status: :ok, order_id: order&.id }
@@ -312,6 +398,69 @@ class PaymentEventHandler
     new_plan = active_plan_keys.max_by { |k| PLAN_TIER.fetch(k, 0) } || "free"
 
     user.update!(plan: new_plan) unless user.plan == new_plan
+  end
+
+  # Build the point-in-time billing snapshot stored on the Order for wFirma
+  # invoice generation.  Captures buyer details from both user fields and the
+  # Stripe session's customer_details (in case the user hasn't saved their
+  # billing profile yet), plus product line-item info and VAT treatment.
+  #
+  # The snapshot is intentionally frozen at order creation time — subsequent
+  # edits to user billing fields don't affect already-issued invoices.
+  def build_billing_snapshot(user, product, session_data)
+    customer_details = session_data["customer_details"] || {}
+
+    buyer = {
+      "name"         => user.name,
+      "email"        => user.email,
+      "buyer_type"   => user.buyer_type,
+      "company_name" => user.company_name,
+      "nip"          => user.nip,
+      "street"       => user.street.presence || customer_details.dig("address", "line1"),
+      "city"         => user.city.presence    || customer_details.dig("address", "city"),
+      "zip"          => user.zip.presence     || customer_details.dig("address", "postal_code"),
+      # Countrycode intentionally PREFERS the Stripe-collected billing country
+      # (checkout uses billing_address_collection: "required" so it is reliable
+      # and reflects the actual buyer at purchase time).  The user profile field
+      # is only used as a fallback for edge cases where Stripe omits the country.
+      # This guards against the DB default "PL" masking non-PL buyers who never
+      # updated their profile — wrong countrycode → wrong VAT treatment.
+      "countrycode"  => customer_details.dig("address", "country").presence&.upcase ||
+                        user.countrycode&.upcase
+    }
+
+    line_item = {
+      "product_name" => product&.name,
+      "plan_key"     => product&.plan_key,
+      "interval"     => product&.interval,
+      "amount_cents" => session_data["amount_total"].to_i,
+      "currency"     => (session_data["currency"] || "pln").upcase
+    }
+
+    # Resolve VAT treatment now and embed it in the snapshot so InvoicingJob
+    # doesn't need to call VIES again (and the audit record is immutable).
+    # live_vies is gated on wfirma_configured? — with no wFirma creds (test/CI)
+    # ViesService.check is never called, avoiding any network access to VIES.
+    vat = VatTreatment.for(buyer, live_vies: wfirma_configured?)
+
+    {
+      "buyer"        => buyer,
+      "line_item"    => line_item,
+      "vat_treatment" => vat[:treatment].to_s,
+      "vat_code"     => vat[:vat_code],
+      "vat_annotation" => vat[:annotation],
+      "vies_valid"   => vat[:vies_valid]
+    }
+  end
+
+  # Guard: only enqueue invoicing jobs when ALL three wFirma credentials are
+  # present.  This acts as the kill-switch — with any key absent (dev/test/
+  # staging without real creds) no InvoicingJob or RefundInvoicingJob is ever
+  # enqueued, so no live wFirma API call can happen.
+  def wfirma_configured?
+    ENV["WFIRMA_ACCESS_KEY"].present? &&
+      ENV["WFIRMA_SECRET_KEY"].present? &&
+      ENV["WFIRMA_APP_KEY"].present?
   end
 
   # Normalise a Stripe::StripeObject (or Hash) to a plain Ruby Hash with string

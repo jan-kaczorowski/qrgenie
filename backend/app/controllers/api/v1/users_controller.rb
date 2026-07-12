@@ -17,16 +17,29 @@ module Api
       private
 
       def user_params
-        params.require(:user).permit(:name, :email)
+        params.require(:user).permit(
+          :name, :email,
+          # Billing fields (M2) — persisted via PATCH /api/v1/me
+          :buyer_type, :company_name, :nip,
+          :street, :city, :zip, :countrycode
+        )
       end
 
       def serialize_user(user)
         {
-          id: user.id,
-          email: user.email,
-          name: user.name,
-          plan: user.plan,
-          created_at: user.created_at
+          id:           user.id,
+          email:        user.email,
+          name:         user.name,
+          plan:         user.plan,
+          created_at:   user.created_at,
+          # Billing fields — included so the settings form can pre-fill
+          buyer_type:   user.buyer_type,
+          company_name: user.company_name,
+          nip:          user.nip,
+          street:       user.street,
+          city:         user.city,
+          zip:          user.zip,
+          countrycode:  user.countrycode
         }
       end
     end
