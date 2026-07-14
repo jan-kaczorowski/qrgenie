@@ -16,6 +16,8 @@ require "nokogiri"
 #
 # Configuration:
 #   WFIRMA_ACCESS_KEY, WFIRMA_SECRET_KEY, WFIRMA_APP_KEY — required to activate
+#   WFIRMA_COMPANY_ID — scope requests to a specific company in the account
+#     (keys are account-wide; without this the account default company is used)
 #   WFIRMA_SERIES_ID — invoice series; falls back to the constant below
 #
 # ⚠️  wFirma field names for B2B contractors (nip, tax_id_type) and for
@@ -54,6 +56,11 @@ class WfirmaService
     @access_key      = ENV["WFIRMA_ACCESS_KEY"]
     @secret_key      = ENV["WFIRMA_SECRET_KEY"]
     @app_key         = ENV["WFIRMA_APP_KEY"]
+    # wFirma API keys authenticate the ACCOUNT, not a company. An account can
+    # hold several companies; without company_id the API uses the account's
+    # DEFAULT company — which is NOT necessarily the one you want. Set
+    # WFIRMA_COMPANY_ID to scope every request to the intended company.
+    @company_id      = ENV["WFIRMA_COMPANY_ID"]
     @series_id       = ENV.fetch("WFIRMA_SERIES_ID", DEFAULT_SERIES_ID)
     @invoice_type    = ENV.fetch("WFIRMA_INVOICE_TYPE", DEFAULT_INVOICE_TYPE)
     @correction_type = ENV.fetch("WFIRMA_CORRECTION_TYPE", DEFAULT_CORRECTION_TYPE)
@@ -289,7 +296,10 @@ class WfirmaService
   # ── HTTP ─────────────────────────────────────────────────────────────────────
 
   def send_request(endpoint, xml_body)
-    uri  = URI.parse("#{API_BASE_URL}#{endpoint}?outputFormat=xml&inputFormat=xml")
+    # company_id scopes the write to the intended company (see #initialize).
+    query = "outputFormat=xml&inputFormat=xml"
+    query += "&company_id=#{@company_id}" if @company_id.present?
+    uri  = URI.parse("#{API_BASE_URL}#{endpoint}?#{query}")
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl      = true
     http.verify_mode  = OpenSSL::SSL::VERIFY_PEER
@@ -313,7 +323,10 @@ class WfirmaService
   end
 
   def download_invoice_pdf(invoice_id, company_id)
-    uri  = URI.parse("#{API_BASE_URL}/invoices/download/#{invoice_id}?outputFormat=xml&inputFormat=xml&companyId=#{company_id}")
+    # Scope to the configured company when set, else fall back to the id stored
+    # from the create response.
+    scope = @company_id.presence || company_id
+    uri  = URI.parse("#{API_BASE_URL}/invoices/download/#{invoice_id}?outputFormat=xml&inputFormat=xml&companyId=#{scope}")
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl      = true
     http.verify_mode  = OpenSSL::SSL::VERIFY_PEER

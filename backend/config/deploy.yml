@@ -79,6 +79,8 @@ env:
     - WFIRMA_ACCESS_KEY
     - WFIRMA_SECRET_KEY
     - WFIRMA_APP_KEY
+    # Scope invoices to the intended company in the account (keys are account-wide).
+    - WFIRMA_COMPANY_ID
   clear:
     # Our image boots via Thruster, which listens on HTTP_PORT and reverse-proxies
     # to Puma (TARGET_PORT, default 3000). Miget routes to app_port 5000, so
