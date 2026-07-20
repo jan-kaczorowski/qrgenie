@@ -44,6 +44,16 @@ gem "devise"
 gem "devise-jwt"
 gem "jsonapi-serializer"
 
+# Social login (Google, Microsoft, Facebook) via OmniAuth. Mounted as Rack
+# middleware (API-only), NOT through Devise :omniauthable — see
+# config/initializers/omniauth.rb. We deliberately omit omniauth-rails_csrf_protection
+# (it requires a Rails authenticity token the JWT SPA can't supply); the OAuth2 `state`
+# param protects the callback instead.
+gem "omniauth", "~> 2.1"
+gem "omniauth-google-oauth2", "~> 1.1"
+gem "omniauth-facebook", "~> 10.0"
+gem "omniauth-entra-id", "~> 3.0"
+
 # QR code generation (real, scannable encoding)
 gem "rqrcode", "~> 2.2"
 gem "chunky_png" # PNG raster export from the QR matrix

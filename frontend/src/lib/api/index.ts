@@ -18,6 +18,18 @@ export const auth = {
 		request<User>('me', { method: 'PATCH', body: { user } })
 };
 
+// Social login (OmniAuth). The provider flow is a full-page navigation to the backend
+// (`/api/v1/auth/:provider`), which redirects to /auth/callback?code=… on success.
+// `exchange` swaps that one-time code for a JWT — the response's Authorization header is
+// captured by the request wrapper (client.ts), so the token is stored just like login.
+export type OauthProvider = 'google_oauth2' | 'entra_id' | 'facebook';
+
+export const oauth = {
+	authorizeUrl: (provider: OauthProvider) => `/api/v1/auth/${provider}`,
+	exchange: (code: string) =>
+		request<{ token: string }>('oauth/exchange', { method: 'POST', body: { code }, auth: false })
+};
+
 export const invoices = {
 	list: () => request<Invoice[]>('invoices'),
 	documentUrl: (id: string) => `/api/v1/invoices/${id}/document`

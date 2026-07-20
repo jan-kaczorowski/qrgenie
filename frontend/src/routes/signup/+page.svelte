@@ -3,6 +3,7 @@
 	import { authStore } from '$stores/auth.svelte';
 	import { ArrowRight, Check } from '@lucide/svelte';
 	import Wordmark from '$components/Wordmark.svelte';
+	import OauthButtons from '$components/OauthButtons.svelte';
 	import { BRAND } from '$lib/config/brand';
 	import { m } from '$lib/paraglide/messages';
 
@@ -121,6 +122,8 @@
 					{/if}
 				</button>
 			</form>
+
+			<OauthButtons />
 
 			<p style="font-size:11.5px;color:var(--fg-4);text-align:center;margin:16px 0 0;line-height:1.55">
 				{m.auth_signup_tos()}

@@ -1017,5 +1017,13 @@
 	"dash_time_hours_ago": "{hrs} godz. temu",
 	"dash_time_days_ago": "{days} dnia temu",
 	"footer_tagline": "Kody QR, które zawsze działają — dynamiczne kody, hostowane strony i rzetelna analityka dla biznesu w realnym świecie.",
-	"footer_geoip_credit": "Geolokalizacja IP:"
+	"footer_geoip_credit": "Geolokalizacja IP:",
+	"auth_oauth_divider": "lub",
+	"auth_oauth_google": "Kontynuuj z Google",
+	"auth_oauth_microsoft": "Kontynuuj z Microsoft",
+	"auth_oauth_facebook": "Kontynuuj z Facebookiem",
+	"auth_oauth_callback_loading": "Logowanie…",
+	"auth_oauth_error_generic": "Logowanie społecznościowe nie powiodło się. Spróbuj ponownie.",
+	"auth_oauth_error_email_unverified": "Adres e-mail konta nie jest zweryfikowany u tego dostawcy, więc nie mogliśmy Cię zalogować.",
+	"auth_oauth_error_email_missing": "Ten dostawca nie udostępnił adresu e-mail, który jest potrzebny do zalogowania."
 }

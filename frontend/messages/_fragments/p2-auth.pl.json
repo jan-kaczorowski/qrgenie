@@ -34,5 +34,14 @@
 	"auth_field_name_label": "Imię i nazwisko",
 	"auth_field_name_placeholder": "Marta Kowalska",
 
-	"auth_back_to_home": "← Wróć na stronę główną"
+	"auth_back_to_home": "← Wróć na stronę główną",
+
+	"auth_oauth_divider": "lub",
+	"auth_oauth_google": "Kontynuuj z Google",
+	"auth_oauth_microsoft": "Kontynuuj z Microsoft",
+	"auth_oauth_facebook": "Kontynuuj z Facebookiem",
+	"auth_oauth_callback_loading": "Logowanie…",
+	"auth_oauth_error_generic": "Logowanie społecznościowe nie powiodło się. Spróbuj ponownie.",
+	"auth_oauth_error_email_unverified": "Adres e-mail konta nie jest zweryfikowany u tego dostawcy, więc nie mogliśmy Cię zalogować.",
+	"auth_oauth_error_email_missing": "Ten dostawca nie udostępnił adresu e-mail, który jest potrzebny do zalogowania."
 }

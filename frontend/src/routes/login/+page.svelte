@@ -1,15 +1,26 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { authStore } from '$stores/auth.svelte';
 	import { ArrowRight } from '@lucide/svelte';
 	import Wordmark from '$components/Wordmark.svelte';
+	import OauthButtons from '$components/OauthButtons.svelte';
 	import { BRAND } from '$lib/config/brand';
 	import { m } from '$lib/paraglide/messages';
 
 	let email = $state('');
 	let password = $state('');
-	let error = $state('');
 	let loading = $state(false);
+
+	// Surface an error bounced back from the OAuth callback (?oauth_error=…).
+	function oauthErrorMessage(code: string): string {
+		if (code === 'email_unverified') return m.auth_oauth_error_email_unverified();
+		if (code === 'email_missing') return m.auth_oauth_error_email_missing();
+		return m.auth_oauth_error_generic();
+	}
+	let oauthError = $derived(page.url.searchParams.get('oauth_error'));
+	let error = $state('');
+	let displayError = $derived(error || (oauthError ? oauthErrorMessage(oauthError) : ''));
 
 	async function handleSubmit(e: Event) {
 		e.preventDefault();
@@ -47,9 +58,9 @@
 			<h1 style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-0.02em;margin:0 0 6px">{m.auth_login_heading()}</h1>
 			<p style="font-size:14px;color:var(--fg-3);margin:0 0 28px">{m.auth_login_subtitle()}</p>
 
-			{#if error}
+			{#if displayError}
 				<div style="background:var(--danger-subtle);border:1px solid rgba(200,50,75,0.2);border-radius:var(--r-md);padding:12px 14px;margin-bottom:20px;font-size:13.5px;color:var(--danger)">
-					{error}
+					{displayError}
 				</div>
 			{/if}
 
@@ -93,6 +104,8 @@
 					{/if}
 				</button>
 			</form>
+
+			<OauthButtons />
 		</div>
 		<div style="padding:18px 36px;border-top:1px solid var(--border-subtle);background:var(--bg-sunken);text-align:center;font-size:13.5px;color:var(--fg-3)">
 			{m.auth_login_no_account()}

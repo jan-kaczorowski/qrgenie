@@ -34,5 +34,14 @@
 	"auth_field_name_label": "Your name",
 	"auth_field_name_placeholder": "Marta Kowalska",
 
-	"auth_back_to_home": "← Back to home"
+	"auth_back_to_home": "← Back to home",
+
+	"auth_oauth_divider": "or",
+	"auth_oauth_google": "Continue with Google",
+	"auth_oauth_microsoft": "Continue with Microsoft",
+	"auth_oauth_facebook": "Continue with Facebook",
+	"auth_oauth_callback_loading": "Signing you in…",
+	"auth_oauth_error_generic": "Social sign-in didn't complete. Please try again.",
+	"auth_oauth_error_email_unverified": "Your account email isn't verified with that provider, so we couldn't sign you in.",
+	"auth_oauth_error_email_missing": "That provider didn't share an email address, which we need to sign you in."
 }

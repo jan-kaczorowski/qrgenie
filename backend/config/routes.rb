@@ -21,6 +21,16 @@ Rails.application.routes.draw do
       get   "me" => "users#me"
       patch "me" => "users#update_me"
 
+      # ── Social login (OmniAuth) ──────────────────────────────────────────
+      # The request phase (/api/v1/auth/:provider) is answered by the OmniAuth
+      # Rack middleware and needs no route. We only route the provider callbacks,
+      # the failure endpoint, and the one-time-code exchange.
+      get  "auth/google_oauth2/callback" => "omniauth_callbacks#google_oauth2"
+      get  "auth/facebook/callback"      => "omniauth_callbacks#facebook"
+      get  "auth/entra_id/callback"      => "omniauth_callbacks#entra_id"
+      match "auth/failure",              to: "omniauth_callbacks#failure", via: [:get, :post]
+      post "oauth/exchange"              => "oauth#exchange"
+
       # QR image rendering (public, no auth)
       match "qr.svg",  to: "qr_images#svg",  via: [:get, :post]
       match "qr.png",  to: "qr_images#png",  via: [:get, :post]
