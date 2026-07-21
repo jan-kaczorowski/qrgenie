@@ -16,6 +16,19 @@ OmniAuth.config.allowed_request_methods = %i[get]
 OmniAuth.config.silence_get_warning = true
 OmniAuth.config.logger = Rails.logger
 
+# Pin the callback host to our canonical origin so the OAuth `redirect_uri` sent to the
+# provider is stable and always matches what's registered in the provider console —
+# instead of being rebuilt from the incoming request, which is unreliable behind the
+# Miget TLS proxy (X-Forwarded-* rewriting). When APP_BASE_URL is unset (e.g. a bare
+# local run), this is nil and OmniAuth falls back to the request URL.
+#
+# Consequence: the redirect URI to register everywhere is
+#   <APP_BASE_URL>/api/v1/auth/<provider>/callback
+# In prod/staging APP_BASE_URL is always set (config/deploy*.yml); locally, set it to your
+# SPA origin (e.g. http://localhost:5173) so both the redirect_uri and the post-login SPA
+# redirect share that host (the Vite dev server proxies /api → :3000).
+OmniAuth.config.full_host = ENV["APP_BASE_URL"].presence
+
 # On any provider/strategy error, hand off to our controller's #failure action, which
 # redirects the browser back to the SPA login page with an error code.
 OmniAuth.config.on_failure = proc do |env|
