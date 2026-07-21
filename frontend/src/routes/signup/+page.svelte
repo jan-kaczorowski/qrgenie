@@ -126,7 +126,10 @@
 			<OauthButtons />
 
 			<p style="font-size:11.5px;color:var(--fg-4);text-align:center;margin:16px 0 0;line-height:1.55">
-				{m.auth_signup_tos()}
+				{m.auth_tos_before()}
+				<a href="/terms" style="color:var(--fg-3);text-decoration:underline;text-underline-offset:2px">{m.auth_tos_terms()}</a>
+				{m.auth_tos_and()}
+				<a href="/privacy" style="color:var(--fg-3);text-decoration:underline;text-underline-offset:2px">{m.auth_tos_privacy()}</a>.
 			</p>
 		</div>
 		<div style="padding:18px 36px;border-top:1px solid var(--border-subtle);background:var(--bg-sunken);text-align:center;font-size:13.5px;color:var(--fg-3)">

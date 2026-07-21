@@ -11,6 +11,7 @@ const PATHS = [
 	'/static-vs-dynamic-qr',
 	'/what-happens-if-i-cancel',
 	'/privacy',
+	'/terms',
 	'/gdpr',
 	...['url', 'pdf', 'menu', 'vcard', 'wifi', 'whatsapp', 'event', 'links', 'payment', 'text'].map(
 		(t) => `/qr-code-generator/${t}`

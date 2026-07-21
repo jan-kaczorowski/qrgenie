@@ -101,6 +101,7 @@
 				<span class="footer__link">{m.footer_about()}</span>
 				<a class="footer__link" href="/what-happens-if-i-cancel">{m.footer_cancellation()}</a>
 				<a class="footer__link" href="/privacy">{m.footer_privacy()}</a>
+				<a class="footer__link" href="/terms">{m.footer_terms()}</a>
 				<a class="footer__link" href="/gdpr">{m.footer_gdpr()}</a>
 				<span class="footer__link">{m.footer_contact()}</span>
 			</div>

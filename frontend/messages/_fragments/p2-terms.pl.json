@@ -1,0 +1,73 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+
+	"terms_meta_title": "Regulamin — {brand}",
+	"terms_meta_description": "Warunki korzystania z {brand} — konta, dozwolone użycie, płatności i Twoje prawa.",
+	"terms_eyebrow": "Informacje prawne",
+	"terms_hero_heading": "Regulamin",
+	"terms_hero_lead": "Niniejszy regulamin określa zasady korzystania z {brand}. Zakładając konto lub korzystając z serwisu, akceptujesz go.",
+	"terms_hero_last_updated": "Ostatnia aktualizacja: {date}",
+
+	"terms_s1_heading": "1. Akceptacja regulaminu",
+	"terms_s1_p": "Niniejszy Regulamin („Regulamin”) stanowi wiążącą umowę między Tobą a {brand} („my”, „nas”). Rejestrując się, uzyskując dostęp lub korzystając z serwisu, akceptujesz Regulamin. Jeśli się na niego nie zgadzasz, nie korzystaj z serwisu. Jeśli korzystasz z serwisu w imieniu organizacji, potwierdzasz, że jesteś upoważniony do jej reprezentowania.",
+
+	"terms_s2_heading": "2. Serwis",
+	"terms_s2_p": "{brand} umożliwia tworzenie statycznych i dynamicznych kodów QR, hostowanie stron docelowych oraz przeglądanie statystyk skanowań. Kody dynamiczne pozwalają zmienić cel kodu już po jego wydrukowaniu. Z czasem możemy dodawać, zmieniać lub usuwać funkcje, rozwijając serwis.",
+
+	"terms_s3_heading": "3. Konta i wymagania",
+	"terms_s3_p": "Musisz podać prawdziwe dane rejestracyjne i dbać o bezpieczeństwo konta. Odpowiadasz za wszelką aktywność na swoim koncie oraz za ochronę hasła lub połączonego dostawcy logowania (Google, Microsoft, Facebook). Aby korzystać z serwisu, musisz mieć ukończone 16 lat lub osiągnąć wiek zgody cyfrowej obowiązujący w Twoim kraju. Niezwłocznie powiadom nas o każdym nieautoryzowanym użyciu konta.",
+
+	"terms_s4_heading": "4. Dozwolone użycie",
+	"terms_s4_intro": "Zobowiązujesz się nie używać {brand} do tworzenia, hostowania lub linkowania treści, które:",
+	"terms_s4_li_illegal": "są niezgodne z prawem, oszukańcze lub naruszają czyjeś prawa;",
+	"terms_s4_li_malware": "rozpowszechniają złośliwe oprogramowanie, phishing lub zwodnicze przekierowania;",
+	"terms_s4_li_harmful": "są zniesławiające, nękające, nawołujące do nienawiści lub wykorzystujące seksualnie;",
+	"terms_s4_li_spam": "wysyłają spam lub naruszają prywatność innych; lub",
+	"terms_s4_li_abuse": "próbują zakłócić działanie serwisu, poddać go inżynierii wstecznej albo uzyskać nieautoryzowany dostęp do niego lub jego infrastruktury.",
+	"terms_s4_outro": "Możemy zawiesić lub usunąć treści i konta naruszające te zasady.",
+
+	"terms_s5_heading": "5. Twoje treści i cele dynamiczne",
+	"terms_s5_p": "Zachowujesz własność tworzonych treści — celów kodów QR, stron docelowych i przesłanych plików. Ponosisz wyłączną odpowiedzialność za te treści oraz za to, dokąd kierują Twoje kody QR, także po zmianie celu kodu dynamicznego. Udzielasz nam ograniczonej licencji niezbędnej do hostowania, przetwarzania i wyświetlania Twoich treści w celu świadczenia usługi.",
+
+	"terms_s6_heading": "6. Plany, płatności i odnowienia",
+	"terms_s6_p": "Serwis oferuje plany bezpłatne i płatne. Subskrypcje płatne są rozliczane z góry za pośrednictwem operatora płatności (Stripe) i odnawiają się automatycznie na kolejny taki sam okres do momentu anulowania. Ceny mogą ulec zmianie za powiadomieniem, ze skutkiem dla przyszłych okresów rozliczeniowych. W stosownych przypadkach faktury i VAT są obsługiwane zgodnie z podanymi danymi rozliczeniowymi, a Ty odpowiadasz za poprawność tych danych podatkowych.",
+
+	"terms_s7_heading": "7. Anulowanie i zwroty",
+	"terms_s7_p_pre": "Plan płatny możesz anulować w każdej chwili w ustawieniach konta; dostęp trwa do końca bieżącego okresu rozliczeniowego. Szczegóły dotyczące tego, co dzieje się z kodami i danymi po anulowaniu, znajdziesz w sekcji",
+	"terms_s7_cancel_link": "co się dzieje po anulowaniu",
+	"terms_s7_p_post": ". Poza przypadkami wymaganymi przez prawo płatności nie podlegają zwrotowi.",
+
+	"terms_s8_heading": "8. Własność intelektualna",
+	"terms_s8_p": "Sam serwis — jego oprogramowanie, projekt i marka — należy do nas i jest chroniony prawem. Niniejszy Regulamin nie przyznaje Ci żadnych praw do naszych znaków towarowych ani kodu poza korzystaniem z serwisu zgodnie z jego przeznaczeniem.",
+
+	"terms_s9_heading": "9. Usługi zewnętrzne",
+	"terms_s9_p": "Serwis integruje podmioty zewnętrzne, takie jak dostawcy logowania (Google, Microsoft, Facebook) oraz operator płatności (Stripe). Korzystanie z tych funkcji może również podlegać ich własnym regulaminom i politykom prywatności. Nie odpowiadamy za usługi zewnętrzne, nad którymi nie sprawujemy kontroli.",
+
+	"terms_s10_heading": "10. Dostępność i wyłączenie odpowiedzialności",
+	"terms_s10_p": "Dokładamy starań, aby serwis działał niezawodnie, jednak jest on udostępniany „w stanie, w jakim jest” i „w miarę dostępności”, bez jakichkolwiek gwarancji, wyraźnych ani dorozumianych. Nie gwarantujemy, że serwis będzie działał nieprzerwanie i bezbłędnie ani że statystyki skanowań będą idealnie dokładne.",
+
+	"terms_s11_heading": "11. Ograniczenie odpowiedzialności",
+	"terms_s11_p": "W maksymalnym zakresie dozwolonym przez prawo {brand} nie ponosi odpowiedzialności za szkody pośrednie, uboczne lub następcze ani za utracone zyski czy dane. Nasza łączna odpowiedzialność z tytułu jakiegokolwiek roszczenia dotyczącego serwisu jest ograniczona do kwoty zapłaconej nam w ciągu dwunastu miesięcy poprzedzających roszczenie. Żadne z postanowień Regulaminu nie ogranicza odpowiedzialności, której nie można wyłączyć na mocy prawa.",
+
+	"terms_s12_heading": "12. Rozwiązanie umowy",
+	"terms_s12_p": "W każdej chwili możesz zaprzestać korzystania z serwisu i usunąć konto. Możemy zawiesić lub zakończyć Twój dostęp w razie naruszenia Regulaminu lub gdy jest to konieczne dla ochrony serwisu lub innych użytkowników. Z chwilą rozwiązania umowy Twoje prawo do korzystania z serwisu wygasa; postanowienia, które ze swej natury powinny obowiązywać dalej (jak odpowiedzialność za treści, wyłączenia gwarancji i ograniczenia odpowiedzialności), pozostają w mocy.",
+
+	"terms_s13_heading": "13. Zmiany regulaminu",
+	"terms_s13_p": "Od czasu do czasu możemy aktualizować Regulamin. W przypadku istotnych zmian zaktualizujemy datę powyżej oraz, w stosownych przypadkach, powiadomimy Cię o nich. Dalsze korzystanie z serwisu po wejściu zmian w życie oznacza akceptację zmienionego Regulaminu.",
+
+	"terms_s14_heading": "14. Prawo właściwe",
+	"terms_s14_p": "Niniejszy Regulamin podlega prawu polskiemu, z wyłączeniem norm kolizyjnych. Bezwzględnie obowiązujące prawa konsumenckie w Twoim kraju zamieszkania pozostają nienaruszone.",
+
+	"terms_s15_heading": "15. Kontakt",
+	"terms_s15_p_intro": "Masz pytania dotyczące Regulaminu? Napisz do nas na",
+
+	"terms_cta_privacy": "Przeczytaj Politykę prywatności",
+	"terms_cta_home": "Powrót do strony głównej",
+
+	"footer_terms": "Regulamin",
+
+	"auth_tos_before": "Rejestrując się, akceptujesz nasz",
+	"auth_tos_terms": "Regulamin",
+	"auth_tos_and": "oraz",
+	"auth_tos_privacy": "Politykę prywatności"
+}
