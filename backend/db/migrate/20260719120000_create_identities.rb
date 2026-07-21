@@ -6,9 +6,9 @@ class CreateIdentities < ActiveRecord::Migration[8.0]
       t.string   :provider, null: false
       t.string   :uid,      null: false
       t.string   :email
-      t.string   :access_token
-      t.string   :refresh_token
-      t.datetime :token_expires_at
+      # We deliberately do NOT persist provider access/refresh tokens: nothing in the
+      # app calls provider APIs, so storing them would be sensitive data at rest with no
+      # use. Add them back (encrypted) if a provider-API feature is ever built.
 
       t.timestamps
     end

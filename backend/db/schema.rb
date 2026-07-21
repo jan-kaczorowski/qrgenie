@@ -56,9 +56,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_19_120000) do
     t.string "provider", null: false
     t.string "uid", null: false
     t.string "email"
-    t.string "access_token"
-    t.string "refresh_token"
-    t.datetime "token_expires_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["provider", "uid"], name: "index_identities_on_provider_and_uid", unique: true

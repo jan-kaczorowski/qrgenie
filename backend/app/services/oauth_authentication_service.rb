@@ -1,17 +1,19 @@
-# Resolves an OmniAuth callback into a qrgenie User, creating or linking as needed.
+# Resolves an OmniAuth callback into a qrgenie User.
 #
-# Adapted from the cvadjustee AuthenticationService, with one deliberate hardening:
-# we only auto-link an OAuth identity to a pre-existing account when the provider asserts
-# the email is verified (see #email_verified?). This blocks the account-takeover vector
-# where an attacker asserts a victim's unverified email.
+# Security model — how a callback maps to a user:
+#   1. Known identity (provider, uid)  -> log in as that user.
+#   2. No identity, email is verified, and NO user owns that email -> create a new user.
+#   3. No identity but a user already owns that email -> AccountExists (do NOT merge).
 #
-# Lookup order:
-#   1. Known identity (provider, uid)      -> that user (log in; refresh tokens).
-#   2. Existing user with the same email    -> link a new identity (only if verified).
-#   3. Otherwise                             -> create a new user + identity.
+# Rule (3) is deliberate. This app has no email confirmation (Devise :confirmable is off),
+# so a pre-existing account's email ownership is unproven. Silently linking a verified
+# OAuth identity into it would be a pre-hijack vector (an attacker registers the victim's
+# email first, then inherits the victim's Google/Microsoft identity). Instead we refuse to
+# merge and tell the user to sign in with their original method. Cross-provider linking on
+# an authenticated session is future work (a signed-in "connect account" flow).
 #
-# Raises OauthAuthenticationService::Error (with a #code the SPA can display) on any
-# failure so the controller can redirect to /login?oauth_error=<code>.
+# Raises OauthAuthenticationService::Error (each subclass carries a #code the SPA shows)
+# so the controller can redirect to /login?oauth_error=<code>.
 class OauthAuthenticationService
   class Error < StandardError
     def code = "oauth_failed"
@@ -25,6 +27,10 @@ class OauthAuthenticationService
     def code = "email_unverified"
   end
 
+  class AccountExists < Error
+    def code = "account_exists"
+  end
+
   def initialize(auth)
     @auth = auth
   end
@@ -33,52 +39,43 @@ class OauthAuthenticationService
     raise Error if @auth.blank? || @auth.provider.blank? || @auth.uid.blank?
 
     identity = Identity.find_by(provider: @auth.provider, uid: @auth.uid)
-    return refresh_and_return(identity) if identity
+    return identity.user if identity
 
     email = normalized_email
     raise MissingEmail if email.blank?
     raise UnverifiedEmail unless email_verified?
+    raise AccountExists if User.exists?(email: email)
 
-    user = User.find_by(email: email) || create_user(email)
-    create_identity(user, email)
-    user
+    create_user_with_identity(email)
+  rescue ActiveRecord::RecordNotUnique
+    resolve_race(email)
   end
 
   private
 
-  # (1) Existing identity: update stored tokens and return the owner.
-  def refresh_and_return(identity)
-    identity.update(token_attributes)
-    identity.user
+  def create_user_with_identity(email)
+    ActiveRecord::Base.transaction do
+      user = User.create!(
+        email: email,
+        name: resolved_name(email),
+        # OAuth-only users never use this password; it just satisfies Devise validations.
+        password: Devise.friendly_token(32)
+        # plan / buyer_type / countrycode fall back to their schema defaults.
+      )
+      # after_create :set_jti runs here, so the user is immediately JWT-mintable.
+      user.identities.create!(provider: @auth.provider, uid: @auth.uid, email: email)
+      user
+    end
   end
 
-  def create_user(email)
-    User.create!(
-      email: email,
-      name: resolved_name(email),
-      # OAuth-only users never use this password; it satisfies Devise validations.
-      password: Devise.friendly_token(32)
-      # plan / buyer_type / countrycode fall back to their schema defaults.
-    )
-    # after_create :set_jti runs here, so the user is immediately JWT-mintable.
-  end
+  # A concurrent request beat us to the insert. If it created the same identity, log in as
+  # its owner; if it merely created a user with this email, surface AccountExists.
+  def resolve_race(email)
+    identity = Identity.find_by(provider: @auth.provider, uid: @auth.uid)
+    return identity.user if identity
+    raise AccountExists if email.present? && User.exists?(email: email)
 
-  def create_identity(user, email)
-    user.identities.create!(token_attributes.merge(
-      provider: @auth.provider,
-      uid: @auth.uid,
-      email: email
-    ))
-  end
-
-  def token_attributes
-    creds = @auth.credentials || {}
-    expires_at = creds["expires_at"].presence && Time.at(creds["expires_at"].to_i).utc
-    {
-      access_token: creds["token"],
-      refresh_token: creds["refresh_token"],
-      token_expires_at: expires_at
-    }
+    raise Error
   end
 
   def normalized_email
@@ -95,10 +92,14 @@ class OauthAuthenticationService
       email.split("@").first
   end
 
-  # Only auto-link/create when the provider confirms the email is verified.
-  #   - Google: exposes `email_verified` in extra.raw_info.
+  # Only proceed when the provider confirms the email is verified.
+  #   - Google: the strategy only puts a verified address in info.email; email_verified is
+  #     also exposed in extra.raw_info. We require the explicit flag.
   #   - Facebook: only returns an email at all once it's confirmed, so presence == verified.
-  #   - Entra (work/school or personal via "common"): the mailbox is provider-owned.
+  #   - Entra (work/school or personal via "common"): the account is provider-owned. NOTE:
+  #     Microsoft documents the email claim as mutable, so we never merge Entra by email
+  #     into an existing account — rule (3) blocks that. It's trusted only to create a new,
+  #     otherwise-unclaimed account.
   def email_verified?
     case @auth.provider
     when "google_oauth2"

@@ -14,6 +14,7 @@
 
 	// Surface an error bounced back from the OAuth callback (?oauth_error=…).
 	function oauthErrorMessage(code: string): string {
+		if (code === 'account_exists') return m.auth_oauth_error_account_exists();
 		if (code === 'email_unverified') return m.auth_oauth_error_email_unverified();
 		if (code === 'email_missing') return m.auth_oauth_error_email_missing();
 		return m.auth_oauth_error_generic();

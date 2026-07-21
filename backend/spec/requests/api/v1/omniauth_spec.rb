@@ -24,15 +24,17 @@ RSpec.describe "OAuth social login", type: :request do
       expect(code_from(response.location)).to be_present
     end
 
-    it "links to an existing account by verified email" do
-      user = create(:user, email: "existing@example.com")
+    it "refuses to merge into a pre-existing account and redirects with account_exists" do
+      create(:user, email: "existing@example.com")
       mock_oauth(email: "existing@example.com")
 
       expect {
         get "/api/v1/auth/google_oauth2/callback"
-      }.to change { user.identities.count }.by(1).and change(User, :count).by(0)
+      }.to change(User, :count).by(0).and change(Identity, :count).by(0)
 
-      expect(code_from(response.location)).to be_present
+      expect(response).to have_http_status(:found)
+      expect(response.location).to include("/login")
+      expect(error_from(response.location)).to eq("account_exists")
     end
 
     it "redirects to /login with an error when the email is unverified" do

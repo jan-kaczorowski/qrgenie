@@ -30,7 +30,14 @@ Rails.application.config.middleware.insert_after(
 ) do
   provider :google_oauth2,
     ENV["GOOGLE_CLIENT_ID"], ENV["GOOGLE_CLIENT_SECRET"],
-    { scope: "email,profile", prompt: "select_account" }
+    {
+      scope: "email,profile",
+      prompt: "select_account",
+      # By default omniauth-google-oauth2 lets request params override EVERY authorize
+      # option — including `state` and `redirect_uri`, which would let a crafted init URL
+      # fixate the CSRF state or redirect the token. Restrict overrides to benign options.
+      overridable_authorize_options: %i[scope prompt login_hint hd access_type]
+    }
 
   provider :facebook,
     ENV["FACEBOOK_APP_ID"], ENV["FACEBOOK_APP_SECRET"],

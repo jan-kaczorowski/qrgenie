@@ -23,16 +23,27 @@ RSpec.describe OauthAuthenticationService do
     expect(user.jti).to be_present
     identity = user.identities.first
     expect(identity).to have_attributes(provider: "google_oauth2", uid: "uid-1",
-                                        access_token: "tok", refresh_token: "ref")
-    expect(identity.token_expires_at).to be_present
+                                        email: "new@example.com")
   end
 
-  it "links to an existing account by verified email without creating a user" do
-    existing = create(:user, email: "existing@example.com")
+  it "refuses to merge into a pre-existing account with the same email" do
+    create(:user, email: "existing@example.com")
     expect {
-      result = described_class.new(auth_hash(email: "existing@example.com")).call
-      expect(result).to eq(existing)
-    }.to change { existing.identities.count }.by(1).and change(User, :count).by(0)
+      described_class.new(auth_hash(email: "existing@example.com")).call
+    }.to raise_error(OauthAuthenticationService::AccountExists)
+    expect(Identity.count).to eq(0)
+  end
+
+  it "refuses to merge even when the existing account already has another provider" do
+    existing = create(:user, email: "multi@example.com")
+    described_class.new(auth_hash(provider: "google_oauth2", uid: "g-1", email: "multi@example.com")).call \
+      rescue OauthAuthenticationService::AccountExists
+    # The Google attempt above is blocked too (existing password account); confirm a
+    # different provider with the same email is likewise blocked.
+    expect {
+      described_class.new(auth_hash(provider: "facebook", uid: "f-1", email: "multi@example.com")).call
+    }.to raise_error(OauthAuthenticationService::AccountExists)
+    expect(existing.identities.count).to eq(0)
   end
 
   it "returns the same user (no dup identity) when the identity already exists" do
@@ -43,10 +54,11 @@ RSpec.describe OauthAuthenticationService do
     }.to change(User, :count).by(0).and change(Identity, :count).by(0)
   end
 
-  it "normalizes the email (case/whitespace) when matching" do
-    existing = create(:user, email: "mixed@example.com")
-    result = described_class.new(auth_hash(email: "  MiXeD@Example.com ")).call
-    expect(result).to eq(existing)
+  it "normalizes the email (case/whitespace) — a mixed-case match hits the existing user" do
+    create(:user, email: "mixed@example.com")
+    expect {
+      described_class.new(auth_hash(email: "  MiXeD@Example.com ")).call
+    }.to raise_error(OauthAuthenticationService::AccountExists)
   end
 
   it "raises UnverifiedEmail when Google reports the email is not verified" do

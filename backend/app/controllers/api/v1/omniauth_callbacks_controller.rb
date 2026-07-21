@@ -4,14 +4,19 @@ module Api
     #
     # OmniAuth's middleware performs the request phase and the provider code exchange,
     # then routes here with request.env["omniauth.auth"] populated. Because this is a
-    # JWT/SPA app (no cookie login session), we mint a devise-jwt token for the resolved
-    # user directly and hand it to the SPA via a single-use exchange code (see
-    # Api::V1::OauthController#exchange) — keeping the 30-day token out of the redirect URL.
+    # JWT/SPA app (no cookie login session), we hand the SPA a single-use exchange code
+    # (see Api::V1::OauthController#exchange) that maps to the resolved user. The JWT
+    # itself is minted at redemption time, so no long-lived token is ever stored at rest.
     class OmniauthCallbacksController < ApplicationController
       skip_before_action :authenticate_user!
 
       # Seconds a one-time exchange code stays valid before the SPA must redeem it.
       EXCHANGE_TTL = 60
+
+      # Hosts we're willing to redirect the browser back to. Mirrors the CORS allowlist.
+      # Guards against Host-header poisoning turning the callback into an open redirect
+      # when APP_BASE_URL isn't set (Rails HostAuthorization is disabled in this app).
+      ALLOWED_REDIRECT_HOST = /\A(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|([a-z0-9-]+\.)*qrgenie\.io)\z/i
 
       def google_oauth2 = handle
       def facebook      = handle
@@ -35,22 +40,27 @@ module Api
         redirect_to spa_url("/login", oauth_error: e.code), allow_other_host: true
       end
 
-      # Mint a token identical to the one the login endpoint issues (same encoder
-      # devise-jwt uses internally), then stash it under a single-use code.
+      # Stash the user id (NOT a token) under a single-use, short-lived code.
       def issue_exchange_code(user)
-        token, _payload = Warden::JWTAuth::UserEncoder.new.call(user, :user, nil)
         code = SecureRandom.urlsafe_base64(32)
-        Rails.cache.write(self.class.exchange_cache_key(code), token, expires_in: EXCHANGE_TTL)
+        Rails.cache.write(self.class.exchange_cache_key(code), user.id, expires_in: EXCHANGE_TTL)
         code
       end
 
-      # Build an absolute SPA URL. In production the SPA is same-origin (Rails serves it),
-      # so APP_BASE_URL is optional and we fall back to the request's own origin.
+      # Build an absolute SPA URL. Prefer trusted config (APP_BASE_URL); otherwise use the
+      # request origin only when its host is allowlisted, else a safe default.
       def spa_url(path, **query)
-        base = ENV["APP_BASE_URL"].presence || request.base_url
-        uri = URI.join(base, path)
+        uri = URI.join(frontend_base, path)
         uri.query = query.to_query if query.present?
         uri.to_s
+      end
+
+      def frontend_base
+        configured = ENV["APP_BASE_URL"].presence
+        return configured if configured
+        return request.base_url if request.host.to_s.match?(ALLOWED_REDIRECT_HOST)
+
+        "https://qrgenie.io"
       end
 
       class << self
