@@ -81,6 +81,10 @@ env:
     - WFIRMA_APP_KEY
     # Scope invoices to the intended company in the account (keys are account-wide).
     - WFIRMA_COMPANY_ID
+    # Google OAuth (social login). Values come from the per-destination secrets file
+    # (.kamal/secrets[.staging]) → shell env, sourced from backend/.env (gitignored).
+    - GOOGLE_CLIENT_ID
+    - GOOGLE_CLIENT_SECRET
   clear:
     # Our image boots via Thruster, which listens on HTTP_PORT and reverse-proxies
     # to Puma (TARGET_PORT, default 3000). Miget routes to app_port 5000, so

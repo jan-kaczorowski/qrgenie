@@ -13,11 +13,6 @@ module Api
       # Seconds a one-time exchange code stays valid before the SPA must redeem it.
       EXCHANGE_TTL = 60
 
-      # Hosts we're willing to redirect the browser back to. Mirrors the CORS allowlist.
-      # Guards against Host-header poisoning turning the callback into an open redirect
-      # when APP_BASE_URL isn't set (Rails HostAuthorization is disabled in this app).
-      ALLOWED_REDIRECT_HOST = /\A(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|([a-z0-9-]+\.)*qrgenie\.io)\z/i
-
       def google_oauth2 = handle
       def facebook      = handle
       def entra_id      = handle
@@ -55,12 +50,14 @@ module Api
         uri.to_s
       end
 
+      # Keep the post-login SPA redirect on the same domain the user started from (this app
+      # serves several — qrgenie.io / skanuj.io / staging). Fall back to APP_BASE_URL only
+      # for an unrecognized/spoofed Host, guarding against open-redirect. OAUTH_ALLOWED_HOSTS
+      # is defined in config/initializers/omniauth.rb.
       def frontend_base
-        configured = ENV["APP_BASE_URL"].presence
-        return configured if configured
-        return request.base_url if request.host.to_s.match?(ALLOWED_REDIRECT_HOST)
+        return request.base_url if request.host.to_s.match?(OAUTH_ALLOWED_HOSTS)
 
-        "https://qrgenie.io"
+        ENV["APP_BASE_URL"].presence || "https://qrgenie.io"
       end
 
       class << self
