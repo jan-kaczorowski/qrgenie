@@ -85,6 +85,10 @@ env:
     # (.kamal/secrets[.staging]) → shell env, sourced from backend/.env (gitignored).
     - GOOGLE_CLIENT_ID
     - GOOGLE_CLIENT_SECRET
+    # Microsoft (Entra) OAuth. One app registration serves both envs (same client
+    # id/secret; distinct redirect URIs registered in Azure per host).
+    - MICROSOFT_CLIENT_ID
+    - MICROSOFT_CLIENT_SECRET
     # Stripe billing. Per-destination values via the secrets file → shell env:
     # staging uses TEST keys (STAGING_STRIPE_*), prod uses live keys (STRIPE_*, unset
     # until prod goes live — empty is graceful, checkout simply stays disabled).
