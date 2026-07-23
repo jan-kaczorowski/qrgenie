@@ -85,6 +85,12 @@ env:
     # (.kamal/secrets[.staging]) → shell env, sourced from backend/.env (gitignored).
     - GOOGLE_CLIENT_ID
     - GOOGLE_CLIENT_SECRET
+    # Stripe billing. Per-destination values via the secrets file → shell env:
+    # staging uses TEST keys (STAGING_STRIPE_*), prod uses live keys (STRIPE_*, unset
+    # until prod goes live — empty is graceful, checkout simply stays disabled).
+    - STRIPE_PUBLISHABLE_KEY
+    - STRIPE_SECRET_KEY
+    - STRIPE_WEBHOOK_SECRET
   clear:
     # Our image boots via Thruster, which listens on HTTP_PORT and reverse-proxies
     # to Puma (TARGET_PORT, default 3000). Miget routes to app_port 5000, so
