@@ -39,6 +39,25 @@
 	let periodEnd = $derived(sub?.current_period_end ? formatDate(sub.current_period_end) : '');
 	let currentPlanName = $derived(PLANS.find((p) => p.id === currentPlan)?.name ?? String(currentPlan));
 
+	// Tier ordering mirrors the backend PLAN_TIER — decides upgrade vs downgrade.
+	const PLAN_TIER: Record<string, number> = { free: 0, pro: 1, business: 2 };
+	function planName(planKey: string | null | undefined): string {
+		if (!planKey) return '';
+		return PLANS.find((p) => p.id === planKey)?.name ?? String(planKey);
+	}
+
+	// A scheduled change to a DIFFERENT paid plan taking effect at period end
+	// (Stripe Subscription Schedule → pending_plan_key on the backend). Distinct
+	// from pendingCancel (downgrade-to-Free), which uses cancel_at_period_end.
+	let pendingDowngrade = $derived(!!sub?.pending_plan_key);
+	let pendingPlanKey = $derived(sub?.pending_plan_key ?? null);
+	let pendingPlanName = $derived(sub?.pending_plan_name ?? planName(pendingPlanKey));
+	let pendingDowngradeDate = $derived(
+		sub?.pending_plan_effective_at ? formatDate(sub.pending_plan_effective_at) : periodEnd
+	);
+
+	let downgradeLoading = $state(false);
+
 	async function loadBillingStatus() {
 		loadError = '';
 		try {
@@ -61,6 +80,17 @@
 			await openPortal();
 			return;
 		}
+
+		// Paid→paid DOWNGRADE (target tier < current paid tier): schedule the
+		// change at period end via change_plan instead of opening Checkout (which
+		// would create a second subscription). Upgrades keep the Checkout flow.
+		const targetTier = PLAN_TIER[planId] ?? 0;
+		const currentTier = PLAN_TIER[currentPlan] ?? 0;
+		if (currentPlan !== 'free' && targetTier < currentTier) {
+			await scheduleDowngrade(planId);
+			return;
+		}
+
 		checkoutLoading = planId;
 		try {
 			const { url } = await billing.checkout({ plan: planId, interval });
@@ -69,6 +99,40 @@
 			// Reset so user can retry; surface error inline
 			loadError = e instanceof ApiError ? e.message : m.billing_load_error();
 			checkoutLoading = null;
+		}
+	}
+
+	// Schedule a downgrade to a lower PAID plan (effective at period end).
+	async function scheduleDowngrade(planId: string) {
+		loadError = '';
+		checkoutLoading = planId;
+		try {
+			const res = await billing.changePlan({ plan: planId, interval });
+			if (res.action === 'scheduled') {
+				await loadBillingStatus();
+			} else {
+				// Backend decided this was an upgrade/portal case after all.
+				window.location.href = res.url;
+				return;
+			}
+		} catch (e) {
+			loadError = e instanceof ApiError ? e.message : m.billing_load_error();
+		} finally {
+			checkoutLoading = null;
+		}
+	}
+
+	// Undo a scheduled downgrade — releases the Stripe schedule; keeps current plan.
+	async function undoDowngrade() {
+		loadError = '';
+		downgradeLoading = true;
+		try {
+			await billing.cancelDowngrade();
+			await loadBillingStatus();
+		} catch (e) {
+			loadError = e instanceof ApiError ? e.message : m.billing_load_error();
+		} finally {
+			downgradeLoading = false;
 		}
 	}
 
@@ -179,6 +243,24 @@
 	</div>
 {/if}
 
+<!-- Pending paid→paid downgrade: still on current plan, switches at period end -->
+{#if pendingDowngrade}
+	<div class="billing-notice billing-notice--pending" role="status">
+		<div class="billing-pending__text">
+			<strong>{m.billing_pending_downgrade_title({ plan: pendingPlanName })}</strong>
+			<span>{m.billing_pending_downgrade_body({ plan: pendingPlanName, date: pendingDowngradeDate })}</span>
+		</div>
+		<button
+			class="btn btn-ink btn-sm billing-pending__cta"
+			onclick={undoDowngrade}
+			disabled={downgradeLoading}
+		>
+			{#if downgradeLoading}<Loader size={14} class="spin" />{/if}
+			{m.billing_pending_downgrade_undo()}
+		</button>
+	</div>
+{/if}
+
 <!-- Subscription status strip -->
 {#if billingStatus?.subscription}
 	{@const sub = billingStatus.subscription}
@@ -231,13 +313,17 @@
 		{@const isPortalDowngrade = plan.id === 'free' && !isCurrent}
 		{@const isThisLoading = isCheckoutLoading || (isPortalDowngrade && portalLoading)}
 		{@const isScheduledFree = plan.id === 'free' && pendingCancel && !isCurrent}
+		{@const isScheduledDowngrade = pendingDowngrade && plan.id === pendingPlanKey && !isCurrent}
+		{@const isScheduled = isScheduledFree || isScheduledDowngrade}
+		{@const scheduledDate = isScheduledDowngrade ? pendingDowngradeDate : periodEnd}
+		{@const showEnds = isCurrent && (pendingCancel || pendingDowngrade)}
 		<div class="price-card" class:is-featured={plan.featured} class:is-current={isCurrent}>
 			{#if plan.featured}
 				<div class="price-badge">{m.billing_badge_popular()}</div>
 			{/if}
 			{#if isCurrent}
 				<div class="current-badge">{m.billing_badge_current()}</div>
-			{:else if isScheduledFree}
+			{:else if isScheduled}
 				<div class="current-badge current-badge--scheduled">{m.billing_badge_scheduled()}</div>
 			{/if}
 
@@ -247,16 +333,16 @@
 				<b>{plan.price}</b>
 				<span>{plan.period}</span>
 			</div>
-			{#if isCurrent && pendingCancel}
+			{#if showEnds}
 				<div class="price-card__ends">{m.billing_card_ends({ date: periodEnd })}</div>
 			{/if}
 
 			<button
 				class="btn"
-				class:btn-gradient={!isCurrent && !isScheduledFree && plan.featured}
+				class:btn-gradient={!isCurrent && !isScheduled && plan.featured}
 				class:btn-ink={!isCurrent && !plan.featured && !isPortalDowngrade}
-				class:btn-secondary={isCurrent || isPortalDowngrade}
-				disabled={isCurrent || isScheduledFree || checkoutLoading !== null || portalLoading}
+				class:btn-secondary={isCurrent || isPortalDowngrade || isScheduled}
+				disabled={isCurrent || isScheduled || checkoutLoading !== null || portalLoading}
 				onclick={() => startCheckout(plan.id)}
 				style="width:100%;margin:16px 0"
 			>
@@ -265,8 +351,8 @@
 					{m.billing_portal_loading()}
 				{:else if isCurrent}
 					{m.billing_cta_current()}
-				{:else if isScheduledFree}
-					{m.billing_cta_scheduled({ date: periodEnd })}
+				{:else if isScheduled}
+					{m.billing_cta_scheduled({ date: scheduledDate })}
 				{:else if isPortalDowngrade}
 					{m.billing_cta_downgrade()}
 				{:else}

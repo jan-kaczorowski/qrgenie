@@ -47,6 +47,11 @@ class PaymentEventHandler
       handle_subscription_upsert
     when "customer.subscription.deleted"
       handle_subscription_deleted
+    when "subscription_schedule.updated", "customer.subscription_schedule.updated"
+      handle_schedule_changed
+    when "subscription_schedule.released", "customer.subscription_schedule.released",
+         "subscription_schedule.canceled", "customer.subscription_schedule.canceled"
+      handle_schedule_ended
     when "invoice.payment_succeeded"
       handle_invoice_payment_succeeded
     when "invoice.payment_failed"
@@ -109,6 +114,14 @@ class PaymentEventHandler
       Rails.logger.info "[PaymentEventHandler] InvoicingJob enqueued for order=#{order.id}"
     end
 
+    UserLog.record(user, "checkout.completed", {
+      session_id:   event_data["id"],
+      order_id:     order&.id,
+      plan_key:     product&.plan_key,
+      amount_cents: event_data["amount_total"].to_i,
+      currency:     (event_data["currency"] || "pln").upcase
+    })
+
     Rails.logger.info "[PaymentEventHandler] checkout.session.completed — user=#{user.id}"
     { status: :ok, user_id: user.id }
   end
@@ -147,9 +160,48 @@ class PaymentEventHandler
     end
 
     subscription.update!(status: "canceled")
+    UserLog.record(subscription.user, "subscription.canceled", {
+      external_id: subscription.external_id,
+      plan_key:    subscription.product&.plan_key
+    })
     recompute_user_plan(subscription.user)
 
     Rails.logger.info "[PaymentEventHandler] subscription.deleted — sub=#{event_data["id"]}, user=#{subscription.user_id}"
+    { status: :ok, subscription_id: subscription.id }
+  end
+
+  # subscription_schedule.updated
+  # -----------------------------
+  # A Subscription Schedule was created/updated in Stripe. Re-derive the pending
+  # downgrade target from the schedule's upcoming phase and sync it onto the
+  # matching Subscription row.  Missing subscription is terminal (:ignored).
+  def handle_schedule_changed
+    subscription = subscription_for_schedule(event_data)
+    unless subscription
+      Rails.logger.warn "[PaymentEventHandler] Subscription not found for schedule #{event_data["id"]}"
+      return { status: :ignored, error: "Subscription not found" }
+    end
+
+    sync_pending_plan_from_schedule(subscription, event_data)
+
+    Rails.logger.info "[PaymentEventHandler] subscription_schedule.updated — schedule=#{event_data["id"]}, sub=#{subscription.external_id}"
+    { status: :ok, subscription_id: subscription.id }
+  end
+
+  # subscription_schedule.released / .canceled
+  # ------------------------------------------
+  # The schedule was released (subscription keeps its current price) or canceled.
+  # Either way there is no pending plan change anymore → clear it.
+  def handle_schedule_ended
+    subscription = subscription_for_schedule(event_data)
+    unless subscription
+      Rails.logger.warn "[PaymentEventHandler] Subscription not found for released/canceled schedule #{event_data["id"]}"
+      return { status: :ignored, error: "Subscription not found" }
+    end
+
+    clear_pending_plan(subscription)
+
+    Rails.logger.info "[PaymentEventHandler] #{event.type} — schedule=#{event_data["id"]}, sub=#{subscription.external_id}"
     { status: :ok, subscription_id: subscription.id }
   end
 
@@ -194,6 +246,13 @@ class PaymentEventHandler
       subscription.update!(status: "active")
       recompute_user_plan(subscription.user)
     end
+
+    UserLog.record(subscription.user, "invoice.paid", {
+      invoice_id:      event_data["id"],
+      subscription_id: event_data["subscription"],
+      amount_paid:     event_data["amount_paid"],
+      currency:        event_data["currency"]&.upcase
+    })
 
     Rails.logger.info "[PaymentEventHandler] invoice.payment_succeeded — sub=#{event_data["subscription"]}"
     { status: :ok, subscription_id: subscription.id }
@@ -255,6 +314,11 @@ class PaymentEventHandler
         status:                "refunded",
         refunded_amount_cents: refunded_cents
       )
+      UserLog.record(pa.user, "refund.processed", {
+        order_id:              order.id,
+        payment_intent:        payment_intent_id,
+        refunded_amount_cents: refunded_cents
+      })
       Rails.logger.info "[PaymentEventHandler] charge.refunded — order=#{order.id} refunded=#{refunded_cents}"
     else
       Rails.logger.warn "[PaymentEventHandler] charge.refunded — no order found for payment_intent=#{payment_intent_id}"
@@ -361,26 +425,191 @@ class PaymentEventHandler
     product_id = metadata["product_id"] || sub_data.dig("metadata", "product_id")
     product    = Product.find_by(id: product_id)
 
-    sub = user.subscriptions.find_or_initialize_by(external_id: sub_data["id"])
+    sub          = user.subscriptions.find_or_initialize_by(external_id: sub_data["id"])
+    is_new       = sub.new_record?
+    was_cancel   = sub.cancel_at_period_end
 
     # Quantity from the first subscription item, defaulting to 1.
     items_data = sub_data.dig("items", "data")
     quantity   = items_data.is_a?(Array) ? (items_data.first&.dig("quantity") || 1) : 1
+
+    cancel_at_period_end = sub_data["cancel_at_period_end"] || false
 
     sub.assign_attributes(
       product:              product,
       status:               sub_data["status"],
       current_period_start: timestamp(sub_data["current_period_start"]),
       current_period_end:   timestamp(sub_data["current_period_end"]) || Time.current + 30.days,
-      cancel_at_period_end: sub_data["cancel_at_period_end"] || false,
+      cancel_at_period_end: cancel_at_period_end,
       quantity:             quantity
     )
     sub.save!
+
+    # Sync the scheduled-downgrade-to-a-different-paid-plan state from any Stripe
+    # Subscription Schedule attached to this subscription (see #sync_pending_plan).
+    sync_pending_plan(sub, sub_data)
+
+    # Audit the meaningful subscription transition.
+    if is_new
+      UserLog.record(user, "subscription.created", {
+        external_id: sub.external_id,
+        plan_key:    product&.plan_key,
+        status:      sub.status
+      })
+    else
+      UserLog.record(user, "subscription.updated", {
+        external_id: sub.external_id,
+        plan_key:    product&.plan_key,
+        status:      sub.status
+      })
+    end
+
+    # cancel-at-period-end just flipped on → downgrade-to-Free scheduled.
+    if cancel_at_period_end && !was_cancel
+      UserLog.record(user, "subscription.cancel_scheduled", {
+        external_id: sub.external_id,
+        plan_key:    product&.plan_key,
+        effective_at: sub.current_period_end&.iso8601
+      })
+    end
 
     # past_due is a grace period — leave user.plan unchanged while Stripe retries.
     recompute_user_plan(user) unless sub_data["status"] == "past_due"
 
     sub
+  end
+
+  # ── Scheduled downgrade (Stripe Subscription Schedule) sync ──────────────────
+
+  # Called from upsert_subscription on customer.subscription.created/.updated.
+  #
+  # If the Stripe subscription references a `schedule` id, retrieve the schedule
+  # and derive the pending plan from its upcoming phase.  If there is no schedule
+  # (or retrieval fails), clear any tracked pending plan — the schedule was
+  # released/removed.
+  def sync_pending_plan(subscription, sub_data)
+    schedule_id = sub_data["schedule"]
+    unless schedule_id.present?
+      clear_pending_plan(subscription)
+      return
+    end
+
+    schedule =
+      begin
+        normalise(Stripe::SubscriptionSchedule.retrieve(schedule_id))
+      rescue Stripe::StripeError => e
+        Rails.logger.warn "[PaymentEventHandler] SubscriptionSchedule.retrieve(#{schedule_id}) failed: #{e.message}"
+        nil
+      end
+
+    unless schedule
+      clear_pending_plan(subscription)
+      return
+    end
+
+    sync_pending_plan_from_schedule(subscription, schedule, sub_data: sub_data)
+  end
+
+  # Given a normalised schedule Hash, find the upcoming phase, resolve its plan,
+  # and set/clear pending_plan_key on the subscription accordingly.
+  #
+  # `sub_data` (optional) is the subscription payload used to source the current
+  # period end when the phase boundary isn't otherwise available.
+  def sync_pending_plan_from_schedule(subscription, schedule, sub_data: nil)
+    # A released/canceled schedule carries no forward-looking phase.
+    status = schedule["status"]
+    if %w[released canceled].include?(status)
+      clear_pending_plan(subscription)
+      return
+    end
+
+    phase = upcoming_schedule_phase(schedule)
+    unless phase
+      clear_pending_plan(subscription)
+      return
+    end
+
+    plan_key = plan_key_for_phase(phase)
+    current_plan = subscription.product&.plan_key
+
+    if plan_key.blank? || plan_key == current_plan
+      clear_pending_plan(subscription)
+      return
+    end
+
+    effective_at =
+      timestamp(phase["start_date"]) ||
+      timestamp(sub_data && sub_data["current_period_end"]) ||
+      subscription.current_period_end
+
+    set_pending_plan(subscription, plan_key, effective_at)
+  end
+
+  # The upcoming phase is the one that starts in the future (i.e. after the phase
+  # currently in effect).  Stripe orders phases chronologically; we pick the
+  # earliest phase whose start_date is strictly after "now".
+  def upcoming_schedule_phase(schedule)
+    phases = schedule["phases"]
+    return nil unless phases.is_a?(Array)
+
+    now = Time.current.to_i
+    phases
+      .select { |p| p["start_date"].to_i > now }
+      .min_by { |p| p["start_date"].to_i }
+  end
+
+  # Resolve a schedule phase's plan_key.  Products in this app use dynamic Stripe
+  # price_data (no stored Stripe Price IDs — see Product#to_stripe_line_item), so
+  # the canonical resolution path is the phase item's metadata.product_id, mirroring
+  # how upsert_subscription resolves the subscription's product.  As a fallback we
+  # also honour a plan_key set directly in phase metadata.
+  def plan_key_for_phase(phase)
+    items = phase["items"]
+    item  = items.is_a?(Array) ? items.first : nil
+
+    product_id = item && (item.dig("metadata", "product_id") || item["metadata"]&.fetch("product_id", nil))
+    product_id ||= phase.dig("metadata", "product_id")
+
+    if product_id.present?
+      product = Product.find_by(id: product_id)
+      return product.plan_key if product
+    end
+
+    phase.dig("metadata", "plan_key").presence
+  end
+
+  # Persist the pending plan and audit it (only when it actually changes).
+  def set_pending_plan(subscription, plan_key, effective_at)
+    return if subscription.pending_plan_key == plan_key
+
+    from_plan = subscription.product&.plan_key
+    subscription.update!(pending_plan_key: plan_key, pending_plan_effective_at: effective_at)
+    UserLog.record(subscription.user, "subscription.downgrade_scheduled", {
+      external_id:  subscription.external_id,
+      from_plan:    from_plan,
+      to_plan:      plan_key,
+      effective_at: effective_at&.iso8601
+    })
+  end
+
+  # Clear any tracked pending plan and audit it (only when one was present).
+  def clear_pending_plan(subscription)
+    return if subscription.pending_plan_key.blank?
+
+    cleared = subscription.pending_plan_key
+    subscription.update!(pending_plan_key: nil, pending_plan_effective_at: nil)
+    UserLog.record(subscription.user, "subscription.downgrade_canceled", {
+      external_id: subscription.external_id,
+      to_plan:     cleared
+    })
+  end
+
+  # Locate the Subscription a schedule event refers to, via the schedule's
+  # `subscription` id (matches Subscription#external_id).
+  def subscription_for_schedule(schedule_data)
+    external_id = schedule_data["subscription"]
+    return nil unless external_id.present?
+    Subscription.find_by(external_id: external_id)
   end
 
   # Recompute user.plan from the user's current active/trialing subscriptions.
@@ -397,7 +626,11 @@ class PaymentEventHandler
 
     new_plan = active_plan_keys.max_by { |k| PLAN_TIER.fetch(k, 0) } || "free"
 
-    user.update!(plan: new_plan) unless user.plan == new_plan
+    return if user.plan == new_plan
+
+    old_plan = user.plan
+    user.update!(plan: new_plan)
+    UserLog.record(user, "plan.changed", { from: old_plan, to: new_plan })
   end
 
   # Build the point-in-time billing snapshot stored on the Order for wFirma

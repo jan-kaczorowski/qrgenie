@@ -10,6 +10,11 @@ class PaymentService
     end
   end
   class PortalSessionError < PaymentError; end
+  class PlanChangeError < PaymentError; end
+
+  # Tier rank shared with PaymentEventHandler::PLAN_TIER — used to decide
+  # upgrade vs downgrade for an in-app plan change.
+  PLAN_TIER = { "free" => 0, "pro" => 1, "business" => 2 }.freeze
 
   class << self
     # Returns the Stripe Checkout Session URL for the given user + product.
@@ -72,6 +77,84 @@ class PaymentService
       session.url
     rescue Stripe::StripeError => e
       raise PortalSessionError.new("Failed to create billing portal session: #{e.message}", e)
+    end
+
+    # Schedule a downgrade from the user's active PAID subscription to a lower
+    # PAID plan (target_product), taking effect at current_period_end with NO
+    # immediate proration/charge.
+    #
+    # Implemented with a Stripe Subscription Schedule wrapping the existing
+    # subscription:
+    #   phase 1 — the CURRENT price, from the subscription's current_period_start
+    #             until current_period_end (unchanged, no proration);
+    #   phase 2 — the TARGET plan's price, starting at current_period_end.
+    #
+    # end_behavior: "release" leaves the subscription standalone (not schedule-
+    # bound) once phase 2 begins. proration_behavior: "none" guarantees no
+    # mid-cycle charge.
+    #
+    # The webhook (customer.subscription.updated with schedule set) then records
+    # pending_plan_key on the Subscription. Returns the created/updated
+    # Stripe::SubscriptionSchedule.
+    #
+    # `local_subscription` is the app's Subscription row (external_id → Stripe
+    # subscription id, current_period_end → a Time). The live Stripe subscription
+    # is retrieved here to discover any existing schedule id.
+    def schedule_downgrade(local_subscription, target_product)
+      raise PlanChangeError, "No target plan" unless target_product&.active?
+
+      stripe_sub  = retrieve_stripe_subscription(local_subscription)
+      period_end  = local_subscription.current_period_end.to_i
+
+      # Create (or reuse) a schedule anchored to the live subscription.
+      schedule =
+        if stripe_sub.respond_to?(:schedule) && stripe_sub.schedule.present?
+          Stripe::SubscriptionSchedule.retrieve(stripe_sub.schedule)
+        else
+          Stripe::SubscriptionSchedule.create(from_subscription: local_subscription.external_id)
+        end
+
+      current_phase = schedule.phases.first
+
+      Stripe::SubscriptionSchedule.update(
+        schedule.id,
+        end_behavior: "release",
+        proration_behavior: "none",
+        phases: [
+          {
+            items: current_phase.items.map { |i| { price: i.price, quantity: i.quantity || 1 } },
+            start_date: current_phase.start_date,
+            end_date: period_end
+          },
+          {
+            items: [ target_product.to_stripe_schedule_phase_item ],
+            start_date: period_end
+          }
+        ]
+      )
+    rescue Stripe::StripeError => e
+      raise PlanChangeError.new("Failed to schedule downgrade: #{e.message}", e)
+    end
+
+    # Release any Subscription Schedule attached to the local subscription, so the
+    # subscription keeps its current plan and no pending change remains.
+    # Idempotent: a missing schedule is a no-op success.
+    def release_scheduled_downgrade(local_subscription)
+      stripe_sub  = retrieve_stripe_subscription(local_subscription)
+      schedule_id = stripe_sub.respond_to?(:schedule) ? stripe_sub.schedule : nil
+      return nil if schedule_id.blank?
+
+      Stripe::SubscriptionSchedule.release(schedule_id)
+    rescue Stripe::StripeError => e
+      # "cannot be released" (already released/no schedule) is benign here.
+      raise PlanChangeError.new("Failed to release scheduled downgrade: #{e.message}", e)
+    end
+
+    # Retrieve the live Stripe Subscription object for a local Subscription row.
+    def retrieve_stripe_subscription(local_subscription)
+      Stripe::Subscription.retrieve(local_subscription.external_id)
+    rescue Stripe::StripeError => e
+      raise PlanChangeError.new("Failed to retrieve subscription: #{e.message}", e)
     end
 
     private

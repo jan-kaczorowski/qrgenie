@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_07_19_120000) do
+ActiveRecord::Schema[8.0].define(version: 2026_08_09_120100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -340,10 +340,23 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_19_120000) do
     t.integer "quantity", default: 1, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "pending_plan_key"
+    t.datetime "pending_plan_effective_at"
     t.index ["external_id"], name: "index_subscriptions_on_external_id", unique: true
     t.index ["product_id"], name: "index_subscriptions_on_product_id"
     t.index ["status"], name: "index_subscriptions_on_status"
     t.index ["user_id"], name: "index_subscriptions_on_user_id"
+  end
+
+  create_table "user_logs", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "action", null: false
+    t.jsonb "data", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["action"], name: "index_user_logs_on_action"
+    t.index ["user_id", "created_at"], name: "index_user_logs_on_user_id_and_created_at"
+    t.index ["user_id"], name: "index_user_logs_on_user_id"
   end
 
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -401,4 +414,5 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_19_120000) do
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "subscriptions", "products"
   add_foreign_key "subscriptions", "users"
+  add_foreign_key "user_logs", "users"
 end

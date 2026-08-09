@@ -13,6 +13,7 @@ class User < ApplicationRecord
   has_many :orders, dependent: :destroy
   has_many :subscriptions, dependent: :destroy
   has_many :payment_accounts, dependent: :destroy
+  has_many :user_logs, dependent: :destroy
 
   BUYER_TYPES = %w[person company].freeze
 

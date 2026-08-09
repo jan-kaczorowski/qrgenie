@@ -28,13 +28,13 @@ Rails.application.routes.draw do
       get  "auth/google_oauth2/callback" => "omniauth_callbacks#google_oauth2"
       get  "auth/facebook/callback"      => "omniauth_callbacks#facebook"
       get  "auth/entra_id/callback"      => "omniauth_callbacks#entra_id"
-      match "auth/failure",              to: "omniauth_callbacks#failure", via: [:get, :post]
+      match "auth/failure",              to: "omniauth_callbacks#failure", via: [ :get, :post ]
       post "oauth/exchange"              => "oauth#exchange"
 
       # QR image rendering (public, no auth)
-      match "qr.svg",  to: "qr_images#svg",  via: [:get, :post]
-      match "qr.png",  to: "qr_images#png",  via: [:get, :post]
-      match "qr.pdf",  to: "qr_images#pdf",  via: [:get, :post]
+      match "qr.svg",  to: "qr_images#svg",  via: [ :get, :post ]
+      match "qr.png",  to: "qr_images#png",  via: [ :get, :post ]
+      match "qr.pdf",  to: "qr_images#pdf",  via: [ :get, :post ]
 
       # QR codes
       resources :qr_codes do
@@ -61,12 +61,14 @@ Rails.application.routes.draw do
       post "webhooks/stripe" => "webhooks#stripe"
 
       # Billing — JWT-authed
-      get  "billing"         => "billing#show"
-      post "checkout"        => "billing#checkout"
-      post "billing_portal"  => "billing#billing_portal"
+      get  "billing"                 => "billing#show"
+      post "checkout"                => "billing#checkout"
+      post "billing_portal"          => "billing#billing_portal"
+      post "billing/change_plan"     => "billing#change_plan"
+      post "billing/cancel_downgrade" => "billing#cancel_downgrade"
 
       # Invoices — JWT-authed; document routes never expose raw Storage URLs
-      resources :invoices, only: [:index] do
+      resources :invoices, only: [ :index ] do
         member do
           get :document
           get :correction_document

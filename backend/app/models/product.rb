@@ -47,6 +47,31 @@ class Product < ApplicationRecord
     }
   end
 
+  # Build a Stripe Subscription Schedule phase item for this product.
+  #
+  # Mirrors #to_stripe_line_item (inline price_data — this app stores no Stripe
+  # Price IDs) but is shaped for subscription_schedules phases[].items[]:
+  #   - price_data.recurring.interval drives the phase cadence,
+  #   - metadata.product_id lets PaymentEventHandler resolve the phase back to a
+  #     Product → plan_key when Stripe emits customer.subscription.updated with
+  #     the schedule attached.
+  #
+  # [VERIFY against live Stripe] Subscription Schedule phase items accept inline
+  # price_data with product_data (per the inline-price docs); confirm in the
+  # Stripe sandbox that product_data is honoured here as it is for Checkout.
+  def to_stripe_schedule_phase_item
+    {
+      price_data: {
+        currency: currency.downcase,
+        unit_amount: amount_cents,
+        recurring: { interval: interval },
+        product_data: { name: name }
+      },
+      quantity: 1,
+      metadata: { product_id: id }
+    }
+  end
+
   def amount_in_currency
     amount_cents / 100.0
   end

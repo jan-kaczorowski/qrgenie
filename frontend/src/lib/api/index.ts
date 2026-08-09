@@ -97,6 +97,11 @@ export interface BillingSubscription {
 	status: string;
 	current_period_end: string;
 	cancel_at_period_end: boolean;
+	// A scheduled change to a DIFFERENT paid plan (via a Stripe Subscription
+	// Schedule) that takes effect at period end. Null when none is pending.
+	pending_plan_key: string | null;
+	pending_plan_effective_at: string | null;
+	pending_plan_name?: string | null;
 	product: {
 		name: string;
 		plan_key: string;
@@ -109,9 +114,20 @@ export interface BillingStatus {
 	subscription: BillingSubscription | null;
 }
 
+// change_plan is tier-aware on the backend and returns one of:
+//   { action: 'checkout' | 'portal', url }  → redirect the browser
+//   { action: 'scheduled', subscription }    → downgrade scheduled at period end
+export type ChangePlanResult =
+	| { action: 'checkout' | 'portal'; url: string }
+	| { action: 'scheduled'; subscription: BillingSubscription };
+
 export const billing = {
 	checkout: (body: { plan: string; interval: BillingInterval }) =>
 		request<{ url: string }>('checkout', { method: 'POST', body }),
 	billingStatus: () => request<BillingStatus>('billing'),
-	billingPortal: () => request<{ url: string }>('billing_portal', { method: 'POST' })
+	billingPortal: () => request<{ url: string }>('billing_portal', { method: 'POST' }),
+	changePlan: (body: { plan: string; interval: BillingInterval }) =>
+		request<ChangePlanResult>('billing/change_plan', { method: 'POST', body }),
+	cancelDowngrade: () =>
+		request<{ subscription: BillingSubscription }>('billing/cancel_downgrade', { method: 'POST' })
 };

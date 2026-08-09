@@ -189,5 +189,165 @@ RSpec.describe "Checkout API", type: :request do
         expect(body["subscription"]).to be_nil
       end
     end
+
+    context "with a scheduled paid→paid downgrade" do
+      let!(:sub) do
+        create(:subscription, :active, user: user, product: product,
+          pending_plan_key: "free", pending_plan_effective_at: 1.month.from_now)
+      end
+
+      it "serializes pending_plan_key + effective_at" do
+        authed_get "/api/v1/billing", user: user
+        sub_data = JSON.parse(response.body)["subscription"]
+        expect(sub_data["pending_plan_key"]).to eq("free")
+        expect(sub_data).to have_key("pending_plan_effective_at")
+        expect(sub_data["pending_plan_effective_at"]).to be_present
+      end
+    end
+  end
+
+  # ── POST /api/v1/billing/change_plan ──────────────────────────────────────
+
+  describe "POST /api/v1/billing/change_plan" do
+    let!(:business) { create(:product, :business_monthly) }
+    let!(:pa) { create(:payment_account, user: user, external_customer_id: "cus_cp_1") }
+    let!(:sub) do
+      create(:subscription, :active, user: user, product: business,
+        external_id: "sub_cp_1", current_period_end: 1.month.from_now)
+    end
+
+    before { user.update!(plan: "business") }
+
+    context "when the target is a higher tier (upgrade)" do
+      before do
+        allow(Stripe::Checkout::Session).to receive(:create)
+          .and_return(double(url: "https://checkout.stripe.com/pay/cs_up"))
+        # downgrade from business — flip user to pro so business is an upgrade
+        user.update!(plan: "pro")
+        sub.update!(product: product) # pro
+      end
+
+      it "returns an immediate checkout action + url (no schedule)" do
+        expect(Stripe::SubscriptionSchedule).not_to receive(:create)
+        authed_post "/api/v1/billing/change_plan", user: user,
+          params: { plan: "business", interval: "month" }.to_json
+
+        expect(response).to have_http_status(:ok)
+        body = JSON.parse(response.body)
+        expect(body["action"]).to eq("checkout")
+        expect(body["url"]).to eq("https://checkout.stripe.com/pay/cs_up")
+      end
+    end
+
+    context "when the target is a lower PAID tier (downgrade)" do
+      let(:fake_schedule) do
+        double(
+          "Stripe::SubscriptionSchedule",
+          id: "sub_sched_cp",
+          phases: [ double(start_date: 1.day.ago.to_i,
+                           items: [ double(price: "price_biz", quantity: 1) ]) ]
+        )
+      end
+
+      before do
+        # No pre-existing schedule on the live subscription.
+        allow(Stripe::Subscription).to receive(:retrieve)
+          .and_return(double("Stripe::Subscription", schedule: nil,
+                             current_period_end: 1.month.from_now.to_i))
+        allow(Stripe::SubscriptionSchedule).to receive(:create).and_return(fake_schedule)
+        allow(Stripe::SubscriptionSchedule).to receive(:update).and_return(fake_schedule)
+      end
+
+      it "creates a subscription schedule and returns action=scheduled" do
+        expect(Stripe::SubscriptionSchedule).to receive(:create)
+          .with(from_subscription: "sub_cp_1").and_return(fake_schedule)
+        expect(Stripe::SubscriptionSchedule).to receive(:update)
+
+        expect {
+          authed_post "/api/v1/billing/change_plan", user: user,
+            params: { plan: "pro", interval: "month" }.to_json
+        }.to change { user.user_logs.where(action: "subscription.downgrade_scheduled").count }.by(1)
+
+        expect(response).to have_http_status(:ok)
+        expect(JSON.parse(response.body)["action"]).to eq("scheduled")
+      end
+    end
+
+    context "when the target is Free (downgrade to free)" do
+      before do
+        create(:product, :pro_yearly) # noise
+        allow(Stripe::BillingPortal::Session).to receive(:create)
+          .and_return(double(url: "https://billing.stripe.com/portal"))
+      end
+
+      let!(:free_product) { create(:product, plan_key: "free", interval: "month", amount_cents: 0) }
+
+      it "returns a portal action instead of scheduling" do
+        expect(Stripe::SubscriptionSchedule).not_to receive(:create)
+        authed_post "/api/v1/billing/change_plan", user: user,
+          params: { plan: "free", interval: "month" }.to_json
+
+        expect(response).to have_http_status(:ok)
+        expect(JSON.parse(response.body)["action"]).to eq("portal")
+      end
+    end
+
+    context "when the target equals the current plan" do
+      it "returns 422" do
+        authed_post "/api/v1/billing/change_plan", user: user,
+          params: { plan: "business", interval: "month" }.to_json
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+    end
+
+    context "without authentication" do
+      it "returns 401" do
+        post "/api/v1/billing/change_plan",
+          headers: { "Content-Type" => "application/json" },
+          params: { plan: "pro", interval: "month" }.to_json
+        expect(response).to have_http_status(:unauthorized)
+      end
+    end
+  end
+
+  # ── POST /api/v1/billing/cancel_downgrade ─────────────────────────────────
+
+  describe "POST /api/v1/billing/cancel_downgrade" do
+    let!(:business) { create(:product, :business_monthly) }
+    let!(:pa) { create(:payment_account, user: user, external_customer_id: "cus_cd_1") }
+    let!(:sub) do
+      create(:subscription, :active, user: user, product: business,
+        external_id: "sub_cd_1",
+        pending_plan_key: "pro", pending_plan_effective_at: 1.month.from_now)
+    end
+
+    before do
+      allow(Stripe::Subscription).to receive(:retrieve)
+        .and_return(double("Stripe::Subscription", schedule: "sub_sched_cd"))
+      allow(Stripe::SubscriptionSchedule).to receive(:release).and_return(double(id: "sub_sched_cd"))
+    end
+
+    it "releases the schedule, clears pending_plan_key, and logs downgrade_canceled" do
+      expect(Stripe::SubscriptionSchedule).to receive(:release).with("sub_sched_cd")
+
+      expect {
+        authed_post "/api/v1/billing/cancel_downgrade", user: user,
+          params: {}.to_json
+      }.to change { user.user_logs.where(action: "subscription.downgrade_canceled").count }.by(1)
+
+      expect(response).to have_http_status(:ok)
+      expect(sub.reload.pending_plan_key).to be_nil
+      body = JSON.parse(response.body)
+      expect(body["subscription"]["pending_plan_key"]).to be_nil
+    end
+
+    context "with no active subscription" do
+      before { sub.update!(status: "canceled") }
+
+      it "returns 422" do
+        authed_post "/api/v1/billing/cancel_downgrade", user: user, params: {}.to_json
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+    end
   end
 end

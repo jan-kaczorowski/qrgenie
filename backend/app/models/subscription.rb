@@ -30,4 +30,10 @@ class Subscription < ApplicationRecord
   def canceled?
     status == "canceled"
   end
+
+  # True when a scheduled change to a DIFFERENT paid plan (taking effect at the
+  # end of the current period, via a Stripe Subscription Schedule) is tracked.
+  def pending_downgrade?
+    pending_plan_key.present?
+  end
 end
