@@ -116,6 +116,13 @@ class PaymentService
 
       current_phase = schedule.phases.first
 
+      # A schedule phase item can only reference an existing Price id (inline
+      # product_data is Checkout-only), so mint a Price for the target plan first
+      # — Stripe::Price.create accepts product_data. The phase item also carries
+      # metadata.product_id so PaymentEventHandler can resolve the plan on the
+      # resulting customer.subscription.updated / subscription_schedule.updated.
+      target_price = Stripe::Price.create(target_product.to_stripe_price_params)
+
       Stripe::SubscriptionSchedule.update(
         schedule.id,
         end_behavior: "release",
@@ -127,7 +134,7 @@ class PaymentService
             end_date: period_end
           },
           {
-            items: [ target_product.to_stripe_schedule_phase_item ],
+            items: [ { price: target_price.id, quantity: 1, metadata: { product_id: target_product.id } } ],
             start_date: period_end
           }
         ]

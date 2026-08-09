@@ -47,27 +47,21 @@ class Product < ApplicationRecord
     }
   end
 
-  # Build a Stripe Subscription Schedule phase item for this product.
+  # Params for minting a standalone Stripe Price for this product.
   #
-  # Mirrors #to_stripe_line_item (inline price_data — this app stores no Stripe
-  # Price IDs) but is shaped for subscription_schedules phases[].items[]:
-  #   - price_data.recurring.interval drives the phase cadence,
-  #   - metadata.product_id lets PaymentEventHandler resolve the phase back to a
-  #     Product → plan_key when Stripe emits customer.subscription.updated with
-  #     the schedule attached.
-  #
-  # [VERIFY against live Stripe] Subscription Schedule phase items accept inline
-  # price_data with product_data (per the inline-price docs); confirm in the
-  # Stripe sandbox that product_data is honoured here as it is for Checkout.
-  def to_stripe_schedule_phase_item
+  # Subscription and Subscription Schedule *item* price_data only accept an
+  # existing `product` id — NOT inline product_data (that shape is Checkout-only;
+  # Stripe rejects it on schedule phases with "unknown parameter … product_data").
+  # Stripe::Price.create, however, DOES accept product_data, so this is how we
+  # mint a price for a schedule phase without storing Stripe Price IDs. The
+  # metadata.product_id rides along so the created Price is traceable back to a
+  # Product; PaymentService also stamps it on the phase item for the webhook.
+  def to_stripe_price_params
     {
-      price_data: {
-        currency: currency.downcase,
-        unit_amount: amount_cents,
-        recurring: { interval: interval },
-        product_data: { name: name }
-      },
-      quantity: 1,
+      currency: currency.downcase,
+      unit_amount: amount_cents,
+      recurring: { interval: interval },
+      product_data: { name: name },
       metadata: { product_id: id }
     }
   end

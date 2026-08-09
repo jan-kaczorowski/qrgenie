@@ -256,6 +256,8 @@ RSpec.describe "Checkout API", type: :request do
                              current_period_end: 1.month.from_now.to_i))
         allow(Stripe::SubscriptionSchedule).to receive(:create).and_return(fake_schedule)
         allow(Stripe::SubscriptionSchedule).to receive(:update).and_return(fake_schedule)
+        # Target-plan Price minted for the schedule's upcoming phase.
+        allow(Stripe::Price).to receive(:create).and_return(double(id: "price_pro"))
       end
 
       it "creates a subscription schedule and returns action=scheduled" do
