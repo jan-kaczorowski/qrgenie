@@ -33,8 +33,13 @@
 	// (A scheduled downgrade to a *different paid* plan would need Stripe
 	// Subscription Schedules on the backend — not tracked yet.)
 	let sub = $derived(billingStatus?.subscription ?? null);
+	// Avoid mixing && / || here: `&&` binds tighter than `||`, and the minifier
+	// drops the grouping parens, so `A && (C || D)` becomes `A && C || D` — which
+	// both changes the logic AND, without optional chaining, dereferenced a null
+	// `sub` on initial render (the "spinner forever" crash). `.includes` sidesteps
+	// the precedence trap entirely.
 	let pendingCancel = $derived(
-		!!sub && sub.cancel_at_period_end && (sub.status === 'active' || sub.status === 'trialing')
+		!!sub?.cancel_at_period_end && ['active', 'trialing'].includes(sub?.status ?? '')
 	);
 	let periodEnd = $derived(sub?.current_period_end ? formatDate(sub.current_period_end) : '');
 	let currentPlanName = $derived(PLANS.find((p) => p.id === currentPlan)?.name ?? String(currentPlan));
