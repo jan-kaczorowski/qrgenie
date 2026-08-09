@@ -26,6 +26,19 @@
 	// Derived: which plan is active (from billing API, fallback to auth store)
 	let currentPlan = $derived(billingStatus?.plan ?? authStore.user?.plan ?? 'free');
 
+	// A cancellation (or downgrade-to-free) that has been made in Stripe but is
+	// NOT yet effective: Stripe keeps the subscription `active` until period end,
+	// so the paid plan is still rolling. We surface the current plan AND the
+	// pending end, rather than prematurely showing the user as downgraded.
+	// (A scheduled downgrade to a *different paid* plan would need Stripe
+	// Subscription Schedules on the backend — not tracked yet.)
+	let sub = $derived(billingStatus?.subscription ?? null);
+	let pendingCancel = $derived(
+		!!sub && sub.cancel_at_period_end && (sub.status === 'active' || sub.status === 'trialing')
+	);
+	let periodEnd = $derived(sub?.current_period_end ? formatDate(sub.current_period_end) : '');
+	let currentPlanName = $derived(PLANS.find((p) => p.id === currentPlan)?.name ?? String(currentPlan));
+
 	async function loadBillingStatus() {
 		loadError = '';
 		try {
@@ -148,11 +161,33 @@
 	</div>
 {/if}
 
+<!-- Pending cancellation / downgrade-to-free: still active, ends at period end -->
+{#if pendingCancel}
+	<div class="billing-notice billing-notice--pending" role="status">
+		<div class="billing-pending__text">
+			<strong>{m.billing_pending_title({ plan: currentPlanName })}</strong>
+			<span>{m.billing_pending_body({ date: periodEnd })}</span>
+		</div>
+		<button
+			class="btn btn-ink btn-sm billing-pending__cta"
+			onclick={openPortal}
+			disabled={portalLoading}
+		>
+			{#if portalLoading}<Loader size={14} class="spin" />{/if}
+			{m.billing_pending_resume()}
+		</button>
+	</div>
+{/if}
+
 <!-- Subscription status strip -->
 {#if billingStatus?.subscription}
 	{@const sub = billingStatus.subscription}
 	<div class="sub-status">
-		<span class="sub-status__badge" class:sub-status__badge--active={sub.status === 'active'}>
+		<span
+			class="sub-status__badge"
+			class:sub-status__badge--active={sub.status === 'active' && !sub.cancel_at_period_end}
+			class:sub-status__badge--ending={sub.cancel_at_period_end}
+		>
 			{#if sub.status === 'active'}{m.billing_sub_status_active()}
 			{:else if sub.status === 'trialing'}{m.billing_sub_status_trialing()}
 			{:else if sub.status === 'past_due'}{m.billing_sub_status_past_due()}
@@ -195,12 +230,15 @@
 		{@const isCheckoutLoading = checkoutLoading === plan.id}
 		{@const isPortalDowngrade = plan.id === 'free' && !isCurrent}
 		{@const isThisLoading = isCheckoutLoading || (isPortalDowngrade && portalLoading)}
+		{@const isScheduledFree = plan.id === 'free' && pendingCancel && !isCurrent}
 		<div class="price-card" class:is-featured={plan.featured} class:is-current={isCurrent}>
 			{#if plan.featured}
 				<div class="price-badge">{m.billing_badge_popular()}</div>
 			{/if}
 			{#if isCurrent}
 				<div class="current-badge">{m.billing_badge_current()}</div>
+			{:else if isScheduledFree}
+				<div class="current-badge current-badge--scheduled">{m.billing_badge_scheduled()}</div>
 			{/if}
 
 			<div class="price-card__name">{plan.name}</div>
@@ -209,13 +247,16 @@
 				<b>{plan.price}</b>
 				<span>{plan.period}</span>
 			</div>
+			{#if isCurrent && pendingCancel}
+				<div class="price-card__ends">{m.billing_card_ends({ date: periodEnd })}</div>
+			{/if}
 
 			<button
 				class="btn"
-				class:btn-gradient={!isCurrent && plan.featured}
+				class:btn-gradient={!isCurrent && !isScheduledFree && plan.featured}
 				class:btn-ink={!isCurrent && !plan.featured && !isPortalDowngrade}
 				class:btn-secondary={isCurrent || isPortalDowngrade}
-				disabled={isCurrent || checkoutLoading !== null || portalLoading}
+				disabled={isCurrent || isScheduledFree || checkoutLoading !== null || portalLoading}
 				onclick={() => startCheckout(plan.id)}
 				style="width:100%;margin:16px 0"
 			>
@@ -224,6 +265,8 @@
 					{m.billing_portal_loading()}
 				{:else if isCurrent}
 					{m.billing_cta_current()}
+				{:else if isScheduledFree}
+					{m.billing_cta_scheduled({ date: periodEnd })}
 				{:else if isPortalDowngrade}
 					{m.billing_cta_downgrade()}
 				{:else}
@@ -340,6 +383,46 @@
 		background: var(--danger-subtle);
 		border-color: rgba(200, 50, 75, 0.2);
 		color: var(--danger);
+	}
+	/* Pending cancellation / downgrade-to-free banner */
+	.billing-notice--pending {
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 14px 16px;
+	}
+	.billing-pending__text {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		line-height: 1.4;
+	}
+	.billing-pending__text strong {
+		font-weight: 700;
+	}
+	.billing-pending__cta {
+		flex-shrink: 0;
+	}
+	.sub-status__badge--ending {
+		background: var(--warning-subtle);
+		color: var(--warning);
+	}
+	.current-badge--scheduled {
+		color: var(--warning);
+		background: var(--warning-subtle);
+		border-color: rgba(199, 122, 10, 0.3);
+	}
+	.price-card__ends {
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--warning);
+		margin-top: 4px;
+	}
+	@media (max-width: 560px) {
+		.billing-notice--pending {
+			flex-direction: column;
+			align-items: flex-start;
+		}
 	}
 	.billing-notice__dot {
 		width: 7px;
