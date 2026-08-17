@@ -976,6 +976,8 @@
 	"appui_builder_color_green": "Zielony",
 	"appui_builder_color_red": "Czerwony",
 	"appui_builder_preview_live": "Podgląd na żywo",
+	"appui_builder_dynamic_pending_title": "Zapisz, aby wygenerować kod QR",
+	"appui_builder_dynamic_pending_body": "Kody dynamiczne kodują krótki link śledzący, tworzony przy zapisie. Zapisz kod, aby zobaczyć podgląd i pobrać skanowalny kod QR — wydrukowany kod pozostaje taki sam, nawet gdy zmienisz adres docelowy.",
 	"appnav_nav_dashboard": "Pulpit",
 	"appnav_nav_create": "Utwórz",
 	"appnav_nav_qr_codes": "Kody QR",

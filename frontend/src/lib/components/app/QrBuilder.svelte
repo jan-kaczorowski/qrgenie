@@ -18,7 +18,8 @@
 		Type,
 		Download,
 		Zap,
-		Lock
+		Lock,
+		QrCode
 	} from '@lucide/svelte';
 
 	const iconMap: Record<QrType, typeof Link> = {
@@ -387,41 +388,54 @@
 				<div class="qb__preview-head">
 					<span class="builder__live"><span class="dot"></span> {m.appui_builder_preview_live()}</span>
 				</div>
-				<div class="qb__preview-qr">
-					<QrPreview
-						data={encodedValue}
-						style={design.style}
-						fg={design.fg}
-						logo={design.logo}
-						size={200}
-					/>
-				</div>
-				{#if design.frame_label}
-					<div class="qb__frame-label">{design.frame_label}</div>
+				{#if mode === 'dynamic'}
+					<!-- A dynamic code's real QR encodes a short tracking link that only
+					     exists after the code is saved (it needs a slug). Showing/downloading
+					     a QR of the raw content here would print a code that bypasses tracking
+					     — or, with an empty content field, a blank code that scans as gibberish.
+					     So gate it: the scannable QR + downloads live on the code detail page. -->
+					<div class="qb__pending">
+						<QrCode size={30} class="qb__pending-ic" />
+						<div class="qb__pending-title">{m.appui_builder_dynamic_pending_title()}</div>
+						<p class="qb__pending-body">{m.appui_builder_dynamic_pending_body()}</p>
+					</div>
+				{:else}
+					<div class="qb__preview-qr">
+						<QrPreview
+							data={encodedValue}
+							style={design.style}
+							fg={design.fg}
+							logo={design.logo}
+							size={200}
+						/>
+					</div>
+					{#if design.frame_label}
+						<div class="qb__frame-label">{design.frame_label}</div>
+					{/if}
+					<div class="qb__dl">
+						<a
+							href={downloadUrl('png', { data: encodedValue, style: design.style, fg: design.fg, logo: design.logo, frame: design.frame_label })}
+							class="btn btn-ink btn-sm"
+							download
+						>
+							<Download size={14} /> PNG
+						</a>
+						<a
+							href={downloadUrl('svg', { data: encodedValue, style: design.style, fg: design.fg, logo: design.logo, frame: design.frame_label })}
+							class="btn btn-secondary btn-sm"
+							download
+						>
+							SVG
+						</a>
+						<a
+							href={downloadUrl('pdf', { data: encodedValue, style: design.style, fg: design.fg, logo: design.logo, frame: design.frame_label })}
+							class="btn btn-secondary btn-sm"
+							download
+						>
+							PDF
+						</a>
+					</div>
 				{/if}
-				<div class="qb__dl">
-					<a
-						href={downloadUrl('png', { data: encodedValue, style: design.style, fg: design.fg, logo: design.logo, frame: design.frame_label })}
-						class="btn btn-ink btn-sm"
-						download
-					>
-						<Download size={14} /> PNG
-					</a>
-					<a
-						href={downloadUrl('svg', { data: encodedValue, style: design.style, fg: design.fg, logo: design.logo, frame: design.frame_label })}
-						class="btn btn-secondary btn-sm"
-						download
-					>
-						SVG
-					</a>
-					<a
-						href={downloadUrl('pdf', { data: encodedValue, style: design.style, fg: design.fg, logo: design.logo, frame: design.frame_label })}
-						class="btn btn-secondary btn-sm"
-						download
-					>
-						PDF
-					</a>
-				</div>
 			</div>
 		</div>
 	</div>
@@ -480,6 +494,33 @@
 		align-items: center;
 		justify-content: center;
 		overflow: hidden;
+	}
+
+	.qb__pending {
+		width: 200px;
+		border-radius: var(--r-lg);
+		border: 1px dashed var(--border-default);
+		background: var(--bg-sunken);
+		padding: 22px 18px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 8px;
+	}
+	.qb__pending :global(.qb__pending-ic) {
+		color: var(--fg-3);
+	}
+	.qb__pending-title {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--ink);
+	}
+	.qb__pending-body {
+		font-size: 12px;
+		line-height: 1.45;
+		color: var(--fg-3);
+		margin: 0;
 	}
 
 	.qb__frame-label {

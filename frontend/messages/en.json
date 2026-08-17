@@ -966,6 +966,8 @@
 	"appui_builder_color_green": "Green",
 	"appui_builder_color_red": "Red",
 	"appui_builder_preview_live": "Live preview",
+	"appui_builder_dynamic_pending_title": "Save to generate your QR",
+	"appui_builder_dynamic_pending_body": "Dynamic codes encode a short tracking link that's created when you save. Save the code to preview and download your scannable QR — the printed code stays the same even if you change the destination.",
 	"appnav_nav_dashboard": "Dashboard",
 	"appnav_nav_create": "Create",
 	"appnav_nav_qr_codes": "QR Codes",
