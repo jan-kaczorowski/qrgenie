@@ -290,22 +290,26 @@
 							<span>{m.codedetail_edit_update_dest()}</span>
 							<span>{m.codedetail_edit_changes({ count: code.redirect_histories?.length ?? 0 })}</span>
 						</div>
+						<!-- The input stays editable at all times. Replacing it with the
+						     old→new diff on first keystroke made in-place edits (e.g. fixing a
+						     typo) impossible — the field vanished after one character. -->
+						<input
+							class="field__input"
+							type="url"
+							placeholder={m.codedetail_edit_placeholder()}
+							value={newDest}
+							oninput={(e) => (newDest = e.currentTarget.value)}
+						/>
 						{#if code.destination && code.destination !== newDest}
-							<div class="redirect-old">{code.destination}</div>
-							<div class="redirect-arrow">
-								<ArrowRight size={14} />
+							<div class="redirect-diff">
+								<div class="redirect-old">{code.destination}</div>
+								<div class="redirect-arrow">
+									<ArrowRight size={14} />
+								</div>
+								<div class="redirect-new">
+									<span>{newDest}</span>
+								</div>
 							</div>
-							<div class="redirect-new">
-								<span>{newDest}</span>
-							</div>
-						{:else}
-							<input
-								class="field__input"
-								type="url"
-								placeholder={m.codedetail_edit_placeholder()}
-								value={newDest}
-								oninput={(e) => (newDest = e.currentTarget.value)}
-							/>
 						{/if}
 					</div>
 
@@ -442,6 +446,13 @@
 {/if}
 
 <style>
+	.redirect-diff {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin-top: 8px;
+	}
+
 	.page-title {
 		font-size: 22px;
 		font-weight: 600;
